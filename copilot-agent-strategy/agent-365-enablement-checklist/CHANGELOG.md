@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.4 - 2026-11-30
+
+A more compact sidebar, so the workstream list stays visible on laptop screens. Task content, numbers, workstreams, and saved plans are unchanged.
+
+- **Shorter footer.** The save status is now one line ("Saved on this device" with the time of the last save, or "Sample data, Not saved"), and the profile row is slimmer. The footer is about 70 pixels shorter on every screen. A storage problem still shows its full explanation.
+- **Short screens.** On screens under about 860 pixels tall, the brand, plan, search, and menu rows are tighter. Under about 740 pixels, the "Start here" and "Track progress" headings are hidden, so the Workstreams list is visible without scrolling. On a 700-pixel-tall window, the list area grows from 259 to 352 pixels. Under 600 pixels, the sidebar scrolls as a whole, so Help, the save status, and your name stay reachable.
+- **Narrow windows.** Below 1060 pixels wide, the slide-out sidebar now fits the window height. Before, it was taller than the screen, which pushed Help and links, the save status, and the profile row out of reach.
+
 ## 1.2.3 - 2026-11-30
 
 Rechecked the Defender and Frontier tasks against Microsoft Learn on 2026-11-30 and aligned with Customer Implementation Guide 1.5.1. Task numbers, workstreams, and saved plans are unchanged.

@@ -182,15 +182,20 @@ svg { display: block; flex: none; }
 .nav-off .nav-text, .nav-off .nav-count { color: var(--muted); }
 .nav-label.nav-sub { padding-top: 12px; }
 
-.side-foot { padding: 8px 0 6px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.side-foot { padding: 6px 0 6px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .side-foot > * { min-width: 0; } /* keep Help and links, the save status, and long names inside the sidebar */
 .status-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px 14px; box-shadow: var(--shadow-sm); }
 .status-card .row { display: flex; align-items: center; gap: 9px; font-weight: 560; font-size: 14px; }
 .status-card p { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+/* A one-line status for the normal and sample-data states. Storage problems keep their explanation. */
+.status-card.status-line { padding: 9px 12px; border-radius: 14px; }
+.status-line .row { font-size: 13.5px; }
+.status-line .lbl { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.status-line .when { font-size: 12px; font-weight: 400; color: var(--muted); white-space: nowrap; }
 .pulse { width: 8px; height: 8px; border-radius: 50%; background: #1fa463; box-shadow: 0 0 0 3px rgba(31, 164, 99, .18); flex: none; }
 .pulse.warn { background: #d99a14; box-shadow: 0 0 0 3px rgba(217, 154, 20, .2); }
-.user-row { display: flex; align-items: center; gap: 12px; padding: 6px 6px 8px; }
-.user-row .av { width: 40px; height: 40px; font-size: 12.5px; }
+.user-row { display: flex; align-items: center; gap: 12px; padding: 2px 6px 4px; }
+.user-row .av { width: 36px; height: 36px; font-size: 12px; }
 .user-row .who { flex: 1; min-width: 0; line-height: 1.25; }
 .user-row .who b { display: block; font-weight: 600; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .user-row .who span { font-size: 12.5px; color: var(--muted); }
@@ -200,6 +205,30 @@ svg { display: block; flex: none; }
 .app.collapsed .plan-card, .app.collapsed .search-btn { justify-content: center; padding: 0; height: 44px; }
 .app.collapsed .nav-item { justify-content: center; padding: 0; }
 .app.collapsed .nav-item .ring-mini { margin: 0; }
+
+/* Shorter screens (most laptops): tighten the chrome so the workstream list gets the room. */
+@media (max-height: 860px) {
+  .brand { padding-bottom: 8px; }
+  .brand-mark { width: 34px; height: 34px; }
+  .brand-mark img { width: 30px; height: 30px; }
+  .collapse-btn { width: 36px; height: 36px; border-radius: 11px; }
+  .plan-card { padding: 7px 10px; margin-bottom: 8px; border-radius: 16px; }
+  .plan-avatar { width: 34px; height: 34px; border-radius: 10px; }
+  .search-btn { height: 38px; }
+  .nav-label { padding: 12px 12px 6px; }
+  .nav-label.nav-sub { padding-top: 8px; }
+  .nav-item { height: 36px; }
+  .side-foot { gap: 4px; }
+}
+@media (max-height: 740px) {
+  .nav-label.nav-top { display: none; }
+  .nav + .nav-label.nav-top + .nav { margin-top: 6px; }
+  .nav-label { padding-top: 10px; }
+}
+@media (max-height: 600px) {
+  .sidebar { overflow-y: auto; }
+  .side-scroll { flex: 1 0 150px; }
+}
 
 /* ---------- Top bar ---------- */
 .topbar { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; min-height: 42px; }
@@ -664,7 +693,7 @@ dialog.palette[open] { display: block; }
 @media (max-width: 1060px) {
   .app, .app.collapsed { grid-template-columns: minmax(0, 1fr); padding: 0; gap: 0; }
   .panel { border-radius: 0; min-height: 100vh; padding: 16px 18px 40px; box-shadow: none; }
-  .sidebar { position: fixed; z-index: 80; top: 0; left: 0; bottom: 0; height: auto; width: min(330px, 88vw); background: var(--shell); padding: 14px 12px 6px; transform: translateX(-102%); transition: transform .22s ease; box-shadow: var(--shadow-md); }
+  .sidebar { position: fixed; z-index: 80; top: 0; left: 0; bottom: 0; height: 100vh; height: 100dvh; align-self: stretch; width: min(330px, 88vw); background: var(--shell); padding: 14px 12px 6px; transform: translateX(-102%); transition: transform .22s ease; box-shadow: var(--shadow-md); }
   .app.nav-open .sidebar { transform: none; }
   .app.nav-open .scrim { display: block; position: fixed; inset: 0; z-index: 75; background: rgba(10, 10, 16, .5); }
   .collapse-btn { display: none; }
@@ -953,7 +982,7 @@ button.feat-chip.is-on { border-color: var(--pc); color: var(--ink); }
    Workstreams are appended by the data-ws-*.js files.
    ========================================================================== */
 
-var CONTENT_VERSION = "1.2.3";
+var CONTENT_VERSION = "1.2.4";
 var CONTENT_REVIEWED = "2026-11-30";
 /* Microsoft logo (four-square symbol, brand colors), embedded as a PNG so the file stays self-contained. */
 var MS_LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKgAAACoCAYAAAB0S6W0AAACkUlEQVR42u3avW0UURiG0fdjZyz+ZK9FAQgaoBRIqIWQPkgowBG5JWqgASwKQF47QeDZ/QjAIjLsjAMkOCee6NWje7WzU5cvnnaYpZMeq2rq3mx7++T43adNJ1VJJ0l3qir9+n3W/S1nqyHr7ZSuSllvnjsmQKAgUAQKAgWBIlAQKAIFgYJAESgIFIGCQEGgCBQEikBBoCBQBAoCRaAgUBAoAgWBgkARKAgUgYJAQaAIFASKQEGgIFAECgJFoCBQECgCBYEiUBAoCBSBgkBBoAgUBIpAQaAgUAQKAkWgIFAQKAIFgSJQECgIFIGCQBEoCBQEikBBoCBQBAq3NHTSZpitf47Wez3b6U7a0gsCHavKDDPrTGqsynbX4x6Pj6shlcTSSwKdujdmmN9oJZXkog9WN56L96b0l+Tzbsq026XTkehMdf788doMCys9WPXxycfLuumq79Sr0xzeHVLZJLE0/GMnaMe1c6sB//BDqV3rAPylG6rbFXSrBcsVD//vCfr2fG2GhR505+Xx5U2naHcqpznM9WsmZhsy9pkZZup0hrHydbrIm/NnSS7SXdehdqeq0jnJYY7yIVOOcj8db0wWBLoanaCzA+1kNSTbacjBb/7AHFNJHmXIw0zyXBbodOUThiVn6I8fmFd7VHeVKZ2tE3RZoD5hWHaCVlVqr+B+PVcCncv3oAgUBIpAQaAgUAQKAkWgIFAQKAIFgSJQECgIFIGCQBEoCBQEikBBoAjUBAgUBIpAQaAgUAQKAkWgIFAQKAIFgSJQECgIFIGCQBEoCBQEikBBoAgUBAoCRaAgUBAoAgWBIlAQKAgUgYJAESgIFASKQEGgCBQECgJFoCBQBAoCBYEiUBAoCBSBwm19B32IgcD0RnF6AAAAAElFTkSuQmCC";
@@ -9645,9 +9674,12 @@ function sidebarHtml(r) {
     return html`<a class="nav-item${active ? " active" : ""}" href="${href}" ${active ? raw('aria-current="page"') : ""} data-act="closeNav"><span class="nav-ico">${ico(icon, 19)}</span><span class="nav-text">${label}</span>${extra || ""}</a>`;
   };
   var status;
-  if (DEMO) status = html`<div class="status-card"><div class="row"><span class="pulse warn"></span>Sample data</div><p>You're exploring sample data. Changes aren't saved.</p></div>`;
+  if (DEMO) status = html`<div class="status-card status-line" title="You're exploring sample data. Changes aren't saved."><div class="row"><span class="pulse warn"></span><span class="lbl">Sample data</span><span class="when">Not saved</span></div></div>`;
   else if (!CAN_SAVE) status = html`<div class="status-card"><div class="row"><span class="pulse warn"></span>Not saving</div><p>Browser storage is blocked. Export a backup to keep your work.</p></div>`;
-  else status = html`<div class="status-card"><div class="row"><span class="pulse"></span>Saved on this device</div><p>${S.savedAt ? "Autosaves in your browser. Last saved " + agoText(S.savedAt) + "." : "Autosaves in your browser as you work."}</p></div>`;
+  else {
+    var ago = S.savedAt ? agoText(S.savedAt) : "";
+    status = html`<div class="status-card status-line" title="${"Autosaves in your browser." + (ago ? " Last saved " + ago + "." : "")}"><div class="row"><span class="pulse"></span><span class="lbl">Saved on this device</span>${ago ? html`<span class="when">${ago}</span>` : ""}</div></div>`;
+  }
   var lead = S.org.lead;
   return html`
     <div class="brand">
@@ -9662,11 +9694,11 @@ function sidebarHtml(r) {
     </button>
     <button class="search-btn" data-act="palette" aria-label="Search tasks and commands">${ico("search", 18)}<span>Search</span><span class="kbd" aria-hidden="true">${/Mac|iPhone|iPad/.test(navigator.platform || "") ? "\u2318K" : "Ctrl K"}</span></button>
     <div class="side-scroll">
-      <div class="nav-label">Start here</div>
+      <div class="nav-label nav-top">Start here</div>
       <nav class="nav" aria-label="Start here">
         ${nav("#/plan", "sliders", "Plan setup", r.name === "plan", setupDone() ? html`<span class="nav-step ok" title="Customer, deployment lead, and go-live date are set">${ico("check", 12)}Done</span>` : html`<span class="nav-step" title="Add the customer, deployment lead, and go-live date">To do</span>`)}
       </nav>
-      <div class="nav-label">Track progress</div>
+      <div class="nav-label nav-top">Track progress</div>
       <nav class="nav" aria-label="Track progress">
         ${nav("#/", "grid", "Overview", r.name === "dash")}
         ${nav("#/tasks", "list", "All tasks", r.name === "tasks", html`<span class="nav-count" title="${T.done} of ${plural(T.applicable, "task")} in your plan done">${T.done}/${T.applicable}</span>`)}
@@ -9682,7 +9714,7 @@ function sidebarHtml(r) {
       <nav class="nav" aria-label="Help">${nav("#/help", "help", "Help and links", r.name === "help")}</nav>
       ${status}
       <div class="user-row">
-        <span class="av av-${hue(lead || "A")}" style="width:40px;height:40px;font-size:12.5px">${initials(lead) || "?"}</span>
+        <span class="av av-${hue(lead || "A")}">${initials(lead) || "?"}</span>
         <div class="who"><b>${lead || "Add your name"}</b><span>${lead ? "Deployment lead" : "In Plan details"}</span></div>
         <button class="icon-btn more" data-act="userMenu" aria-haspopup="menu" aria-label="More actions" style="width:36px;height:36px;border:0;box-shadow:none;background:transparent">${ico("more", 18)}</button>
       </div>
