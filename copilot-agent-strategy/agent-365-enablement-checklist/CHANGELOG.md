@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.3 - 2026-11-30
+
+Rechecked the Defender and Frontier tasks against Microsoft Learn on 2026-11-30 and aligned with Customer Implementation Guide 1.5.1. Task numbers, workstreams, and saved plans are unchanged.
+
+- **Copilot Studio real-time protection wording.** Defender tasks 2 and 8 no longer say that new customers can't onboard through the Copilot Studio step on the Get started page, because Microsoft Learn doesn't state that. They now say that tenant-level onboarding (Preview) replaces connecting each environment, and keep the December 23, 2026 deadline for tenants that onboarded earlier.
+- **Frontier.** Foundations task 13 adds a last step to confirm that Billing → Licenses shows 25 active Microsoft 365 Frontier for AI Teammates licenses after the terms are accepted, as the Frontier article describes.
+- **Guide 1.5.1 alignment.** M365 Admin Center task 19 uses the exact plugin path (Agents → Tools → Plugins, then Users → Specific users and groups), and Defender task 10 notes that incident cases (preview) are the recommended experience while the legacy incident experience stays available.
+
 ## 1.2.2 - 2026-11-25
 
 Rechecked the Defender real-time protection tasks against Microsoft Learn on 2026-11-25. Task numbers, workstreams, and saved plans are unchanged.
