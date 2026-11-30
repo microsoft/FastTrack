@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T06:03:27.734Z",
+  "generatedAt": "2026-11-30T06:05:13.522Z",
   "sources": {
     "views": "clarity+github-traffic",
     "downloads": "clarity",
@@ -11,8 +11,8 @@
       "viewsUniques": 0
     },
     "agent-365-enablement-checklist": {
-      "views": 227,
-      "viewsUniques": 132,
+      "views": 230,
+      "viewsUniques": 134,
       "downloads": 33,
       "upvotes": 1,
       "discussion": {
@@ -21,8 +21,8 @@
       }
     },
     "agent-365-lifecycle-atlas": {
-      "views": 184,
-      "viewsUniques": 108,
+      "views": 185,
+      "viewsUniques": 109,
       "upvotes": 1,
       "discussion": {
         "number": 535,
@@ -32,7 +32,7 @@
     "agent-brainstorming-template": {
       "views": 14,
       "viewsUniques": 0,
-      "downloads": 4
+      "downloads": 5
     },
     "agents-cost-calculator": {
       "views": 177,
@@ -53,16 +53,16 @@
       "viewsUniques": 0
     },
     "autoreply-agent": {
-      "views": 93,
-      "viewsUniques": 58
+      "views": 94,
+      "viewsUniques": 60
     },
     "comparedocs": {
       "views": 1,
       "viewsUniques": 0
     },
     "copilot-agents-guide": {
-      "views": 53,
-      "viewsUniques": 16,
+      "views": 55,
+      "viewsUniques": 19,
       "downloads": 5
     },
     "copilot-analytics-reports-navigator": {
@@ -143,8 +143,8 @@
       "viewsUniques": 0
     },
     "get-engagegroupinfo": {
-      "views": 8,
-      "viewsUniques": 1,
+      "views": 10,
+      "viewsUniques": 2,
       "downloads": 3
     },
     "get-groupsmembersmanagers": {
@@ -177,8 +177,8 @@
       }
     },
     "microsoft-agent-365-technical-advisory": {
-      "views": 126,
-      "viewsUniques": 74,
+      "views": 127,
+      "viewsUniques": 82,
       "downloads": 15,
       "upvotes": 1,
       "discussion": {
@@ -191,8 +191,8 @@
       "viewsUniques": 0
     },
     "powerclaw-agent": {
-      "views": 1658,
-      "viewsUniques": 975,
+      "views": 1661,
+      "viewsUniques": 978,
       "upvotes": 1,
       "discussion": {
         "number": 479,
@@ -205,7 +205,7 @@
     },
     "productquote-agent": {
       "views": 12,
-      "viewsUniques": 6
+      "viewsUniques": 3
     },
     "purview-audit-copilot-report": {
       "views": 683,
