@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-30",
+  "lastRun": "2026-12-01",
   "days": {
     "2026-07-25": {
       "autoreply-agent": {
@@ -3782,7 +3782,8 @@
     "2026-11-29": {
       "agent-365-enablement-checklist": {
         "views": 3,
-        "uniques": 2
+        "uniques": 2,
+        "downloads": 0
       },
       "agent-365-lifecycle-atlas": {
         "views": 0,
@@ -3790,6 +3791,10 @@
       },
       "agent-brainstorming-template": {
         "downloads": 0
+      },
+      "agents-cost-calculator": {
+        "views": 0,
+        "uniques": 0
       },
       "autoreply-agent": {
         "views": 0,
@@ -3799,7 +3804,19 @@
         "views": 1,
         "uniques": 1
       },
+      "export-copilotinteractions": {
+        "views": 0,
+        "uniques": 0
+      },
       "get-engagegroupinfo": {
+        "views": 0,
+        "uniques": 0
+      },
+      "get-m365copilotreadiness": {
+        "views": 0,
+        "uniques": 0
+      },
+      "microsoft-agent-365-customer-implementation-guide": {
         "views": 0,
         "uniques": 0
       },
@@ -3812,40 +3829,139 @@
         "uniques": 1
       },
       "productquote-agent": {
-        "views": 3
+        "views": 3,
+        "uniques": 3
+      },
+      "tenant-pool-draw-control": {
+        "views": 0,
+        "uniques": 0
+      },
+      "update-vivaengagelicensingtoggle": {
+        "views": 0,
+        "uniques": 0
+      },
+      "viva-insights-copilot-dashboard": {
+        "views": 0,
+        "uniques": 0
       }
     },
     "2026-11-30": {
       "agent-365-enablement-checklist": {
         "views": 3,
-        "uniques": 3
+        "uniques": 3,
+        "downloads": 0
       },
       "agent-365-lifecycle-atlas": {
-        "views": 1,
+        "views": 3,
         "uniques": 1
       },
       "agent-brainstorming-template": {
         "downloads": 1
       },
+      "agents-cost-calculator": {
+        "views": 0,
+        "uniques": 0
+      },
       "autoreply-agent": {
-        "views": 1,
-        "uniques": 1
+        "views": 1
       },
       "copilot-agents-guide": {
-        "views": 1,
-        "uniques": 1
+        "views": 1
+      },
+      "export-copilotinteractions": {
+        "views": 0,
+        "uniques": 0
       },
       "get-engagegroupinfo": {
         "views": 2,
-        "uniques": 1
+        "uniques": 0
+      },
+      "get-m365copilotreadiness": {
+        "views": 0,
+        "uniques": 0
+      },
+      "microsoft-agent-365-customer-implementation-guide": {
+        "views": 0,
+        "uniques": 0
       },
       "microsoft-agent-365-technical-advisory": {
-        "views": 1,
-        "uniques": 1
+        "views": 3,
+        "uniques": 2
       },
       "powerclaw-agent": {
         "views": 3,
         "uniques": 3
+      },
+      "productquote-agent": {
+        "views": 0,
+        "uniques": 0
+      },
+      "tenant-pool-draw-control": {
+        "views": 0,
+        "uniques": 0
+      },
+      "update-vivaengagelicensingtoggle": {
+        "views": 0,
+        "uniques": 0
+      },
+      "viva-insights-copilot-dashboard": {
+        "views": 0,
+        "uniques": 0
+      }
+    },
+    "2026-12-01": {
+      "agent-365-enablement-checklist": {
+        "views": 25,
+        "uniques": 19,
+        "downloads": 3
+      },
+      "agent-365-lifecycle-atlas": {
+        "views": 1,
+        "uniques": 1
+      },
+      "agents-cost-calculator": {
+        "views": 8,
+        "uniques": 8
+      },
+      "export-copilotinteractions": {
+        "views": 1,
+        "uniques": 1
+      },
+      "get-engagegroupinfo": {
+        "views": 1,
+        "uniques": 1
+      },
+      "get-m365copilotreadiness": {
+        "views": 1,
+        "uniques": 1
+      },
+      "microsoft-agent-365-customer-implementation-guide": {
+        "views": 6,
+        "uniques": 6
+      },
+      "microsoft-agent-365-technical-advisory": {
+        "views": 9,
+        "uniques": 6
+      },
+      "powerclaw-agent": {
+        "views": 3,
+        "uniques": 3
+      },
+      "productquote-agent": {
+        "views": 1,
+        "uniques": 1
+      },
+      "tenant-pool-draw-control": {
+        "views": 2,
+        "uniques": 2
+      },
+      "update-vivaengagelicensingtoggle": {
+        "views": 2,
+        "uniques": 2
+      },
+      "viva-insights-copilot-dashboard": {
+        "views": 1,
+        "uniques": 1
       }
     }
   }
