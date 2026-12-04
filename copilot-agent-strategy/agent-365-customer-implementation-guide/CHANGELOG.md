@@ -2,6 +2,17 @@
 
 All notable changes to the Microsoft Agent 365 Customer Implementation Guide are documented here.
 
+## 1.5.1 - 2026-11-30
+
+Rechecked Defender real-time protection, incident management, Business Analytics prerequisites, Admin plugin scoping, and Agent 365 service description licensing against Microsoft Learn on 2026-11-30 to align with Enablement Checklist 1.2.2, which already links to step 2.02.
+
+- **Defender Copilot Studio real-time protection (2.02, PP2, 2.01, and Simple view).** Step 2.02 now reflects automatic tenant-level onboarding (Preview, rolling out since November 22, 2026) for Copilot Studio agents built on the standard agent harness and keeps the December 23, 2026 deadline to disable the earlier onboarding and re-create blocking rules under Policies & rules. The per-environment Entra app and Power Platform steps now appear only as the earlier onboarding that retires on December 23, 2026, and related text in 2.01, 2.06, 2.10, PP2, section 07, Defender quick wins, and the Simple view setup-assistant row and procedure follows.
+- **Defender real-time protection scope (2.06).** The Applies to line no longer lists local agents, which are onboarded separately through Defender for Endpoint AI agent runtime protection (13j).
+- **Defender incidents (2.09).** Added a note that incident cases (Preview) are the recommended experience for managing incidents, while the legacy incident experience remains available during the preview.
+- **Business Analytics licensing prerequisite (14f).** Noted that an Agent 365 license isn't required to open Agent 365 Business Analytics, but is required to view data for third-party agents.
+- **Admin plugin path (15g).** Updated item ④ to the exact Microsoft 365 admin center path (`Agents → Tools → Plugins`, select the plugin, then `Users → Specific users and groups`).
+- **Baseline licensing table (1b).** Added multi-tenant agent management to the Baseline core capabilities row, and noted that Intune OpenClaw blocking and Microsoft Defender shadow-AI endpoint agent sync require Microsoft 365 E5 or E7.
+
 ## 1.5.0 - 2026-11-23
 
 Updated for the Agent 365 announcements from Microsoft Ignite and rechecked against Microsoft Learn on 2026-11-23. The Detailed view gains six steps (13m, 13n, 14d, 14e, 14f, and 15g), and the Enablement Checklist 1.2.1 links to them.
