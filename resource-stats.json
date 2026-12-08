@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T06:03:37.036Z",
+  "generatedAt": "2026-12-08T06:04:15.367Z",
   "sources": {
     "views": "clarity+github-traffic",
     "downloads": "clarity",
@@ -11,9 +11,9 @@
       "viewsUniques": 0
     },
     "agent-365-enablement-checklist": {
-      "views": 326,
-      "viewsUniques": 208,
-      "downloads": 47,
+      "views": 359,
+      "viewsUniques": 237,
+      "downloads": 54,
       "upvotes": 1,
       "discussion": {
         "number": 566,
@@ -21,8 +21,8 @@
       }
     },
     "agent-365-lifecycle-atlas": {
-      "views": 192,
-      "viewsUniques": 110,
+      "views": 195,
+      "viewsUniques": 111,
       "upvotes": 1,
       "discussion": {
         "number": 535,
@@ -35,8 +35,8 @@
       "downloads": 5
     },
     "agents-cost-calculator": {
-      "views": 206,
-      "viewsUniques": 133,
+      "views": 210,
+      "viewsUniques": 136,
       "downloads": 5
     },
     "ai-council": {
@@ -53,8 +53,8 @@
       "viewsUniques": 0
     },
     "autoreply-agent": {
-      "views": 95,
-      "viewsUniques": 60
+      "views": 98,
+      "viewsUniques": 63
     },
     "comparedocs": {
       "views": 1,
@@ -66,16 +66,17 @@
       "downloads": 6
     },
     "copilot-analytics-reports-navigator": {
-      "views": 36,
-      "viewsUniques": 10
+      "views": 37,
+      "viewsUniques": 10,
+      "downloads": 1
     },
     "copilot-interaction-report": {
       "views": 4,
       "viewsUniques": 0
     },
     "copilot-spending-policy-planner": {
-      "views": 10,
-      "viewsUniques": 5,
+      "views": 15,
+      "viewsUniques": 6,
       "downloads": 1
     },
     "copilot-studio-workflow": {
@@ -123,8 +124,8 @@
       "downloads": 1
     },
     "export-m365copilotreports": {
-      "views": 1,
-      "viewsUniques": 0
+      "views": 2,
+      "viewsUniques": 1
     },
     "export-simpleplacesvisual": {
       "views": 1,
@@ -167,8 +168,8 @@
       "viewsUniques": 0
     },
     "microsoft-agent-365-customer-implementation-guide": {
-      "views": 173,
-      "viewsUniques": 96,
+      "views": 181,
+      "viewsUniques": 103,
       "downloads": 9,
       "upvotes": 1,
       "discussion": {
@@ -177,8 +178,8 @@
       }
     },
     "microsoft-agent-365-technical-advisory": {
-      "views": 164,
-      "viewsUniques": 101,
+      "views": 187,
+      "viewsUniques": 120,
       "downloads": 16,
       "upvotes": 1,
       "discussion": {
@@ -208,8 +209,8 @@
       "viewsUniques": 7
     },
     "purview-audit-copilot-report": {
-      "views": 684,
-      "viewsUniques": 398,
+      "views": 685,
+      "viewsUniques": 399,
       "downloads": 3,
       "upvotes": 0,
       "discussion": {
