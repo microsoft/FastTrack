@@ -2,12 +2,12 @@
 title: "Agent 365 Enablement Checklist"
 type: strategy
 category: "Interactive"
-summary: "A sample Agent 365 deployment plan in one HTML file: scope by agent type, pillar, or feature, track tasks to go-live, and export to Excel."
+summary: "A sample Agent 365 deployment plan in one HTML file: guided setup, 30-day trial quick start, pillar or feature scoping, and Excel export."
 author:
   - "Alejandro Lopez"
-version: 1.2.4
+version: 1.3.0
 published: 2026-10-28
-updated: 2026-11-30
+updated: 2026-12-07
 tags:
   - agent-365
   - deployment
@@ -25,6 +25,7 @@ whatItIs: >-
   to Excel, CSV, or JSON. It opens with a made-up plan for Contoso so you can explore before you start
   your own.
 whyUseIt:
+  - "Start fast with guided setup (including a focused, week-by-week 30-day trial quick start) or configure your scope directly in Plan setup."
   - "Scope the plan by agent type, pillar (Management, Governance, Security, or Business Value), or feature so each team sees the tasks that apply to it."
   - "Plan AI spend, model choices, chargeback, and business value reporting alongside the technical rollout."
   - "Track every task through to the go-live baseline, with owners, dates, and notes, and watch readiness on the dashboard."
@@ -32,8 +33,8 @@ whyUseIt:
   - "Work entirely offline: it is a single file with no server, sign-in, tracking, or network requests."
 howToUse: |-
   1. Open `index.html` in a modern browser, or use the hosted copy from the catalog.
-  2. Explore the sample plan, then start your own: set the customer name, deployment lead, sponsor, and go-live date.
-  3. Scope the plan, then work through the tasks by workstream and role, marking status, owners, dates, and notes as you go.
+  2. Choose **Guide me** to answer four plain-language questions (including a 30-day trial quick start), **Configure myself** to scope the plan directly in Plan setup, or **Explore sample data** to preview a Contoso plan.
+  3. Work through the trial weeks or workstream tasks by role, marking status, owners, dates, and notes as you go. Move from a trial to a broader rollout anytime while keeping everything you recorded.
   4. Export to Excel, CSV, or a JSON backup, or print or save a report. Your plan autosaves in your browser on that device, so use the JSON backup to move it or share it.
 prerequisites:
   - "Modern web browser"
@@ -49,6 +50,8 @@ Open [`index.html`](index.html) in a modern browser. It opens with a made-up pla
 
 ## What it does
 
+- **Meet customers where they are.** Start with a four-question guided setup (for a 30-day trial, pilot after purchase, enterprise rollout, or adding a capability) or go straight to Plan setup to configure everything directly.
+- **30-day trial quick start.** Trial customers get a focused, five-stage (Before trial plus Weeks 1 to 4) track right on Overview with inline completion toggles, weekly target dates, and a seamless Move to rollout path that keeps all progress.
 - **Scope the plan.** Include only the agent types, pillars, and features that apply to your tenant. The pillars follow Microsoft's Agent 365 messaging: Management, Governance, Security, and Business Value, each built on shared observability.
 - **Work the tasks.** Tasks are grouped into workstreams and assigned to roles, with status, owner, dates, and notes. Tasks link to Microsoft Learn documentation.
 - **See readiness.** A dashboard summarizes progress toward the go-live baseline.
