@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T06:04:15.367Z",
+  "generatedAt": "2026-12-09T06:04:06.232Z",
   "sources": {
     "views": "clarity+github-traffic",
     "downloads": "clarity",
@@ -11,9 +11,9 @@
       "viewsUniques": 0
     },
     "agent-365-enablement-checklist": {
-      "views": 359,
-      "viewsUniques": 237,
-      "downloads": 54,
+      "views": 378,
+      "viewsUniques": 250,
+      "downloads": 56,
       "upvotes": 1,
       "discussion": {
         "number": 566,
@@ -21,8 +21,8 @@
       }
     },
     "agent-365-lifecycle-atlas": {
-      "views": 195,
-      "viewsUniques": 111,
+      "views": 196,
+      "viewsUniques": 112,
       "upvotes": 1,
       "discussion": {
         "number": 535,
@@ -36,7 +36,7 @@
     },
     "agents-cost-calculator": {
       "views": 210,
-      "viewsUniques": 136,
+      "viewsUniques": 133,
       "downloads": 5
     },
     "ai-council": {
@@ -53,8 +53,8 @@
       "viewsUniques": 0
     },
     "autoreply-agent": {
-      "views": 98,
-      "viewsUniques": 63
+      "views": 103,
+      "viewsUniques": 66
     },
     "comparedocs": {
       "views": 1,
@@ -71,12 +71,12 @@
       "downloads": 1
     },
     "copilot-interaction-report": {
-      "views": 4,
-      "viewsUniques": 0
+      "views": 5,
+      "viewsUniques": 1
     },
     "copilot-spending-policy-planner": {
       "views": 15,
-      "viewsUniques": 6,
+      "viewsUniques": 5,
       "downloads": 1
     },
     "copilot-studio-workflow": {
@@ -110,8 +110,8 @@
       "viewsUniques": 1
     },
     "export-copilotinteractions": {
-      "views": 22,
-      "viewsUniques": 10,
+      "views": 23,
+      "viewsUniques": 11,
       "downloads": 1
     },
     "export-engagefiles": {
@@ -124,8 +124,8 @@
       "downloads": 1
     },
     "export-m365copilotreports": {
-      "views": 2,
-      "viewsUniques": 1
+      "views": 4,
+      "viewsUniques": 2
     },
     "export-simpleplacesvisual": {
       "views": 1,
@@ -144,8 +144,8 @@
       "viewsUniques": 0
     },
     "get-engagegroupinfo": {
-      "views": 12,
-      "viewsUniques": 2,
+      "views": 13,
+      "viewsUniques": 3,
       "downloads": 3
     },
     "get-groupsmembersmanagers": {
@@ -168,9 +168,9 @@
       "viewsUniques": 0
     },
     "microsoft-agent-365-customer-implementation-guide": {
-      "views": 181,
-      "viewsUniques": 103,
-      "downloads": 9,
+      "views": 187,
+      "viewsUniques": 109,
+      "downloads": 11,
       "upvotes": 1,
       "discussion": {
         "number": 534,
@@ -178,9 +178,9 @@
       }
     },
     "microsoft-agent-365-technical-advisory": {
-      "views": 187,
-      "viewsUniques": 120,
-      "downloads": 16,
+      "views": 191,
+      "viewsUniques": 122,
+      "downloads": 18,
       "upvotes": 1,
       "discussion": {
         "number": 568,
@@ -192,8 +192,8 @@
       "viewsUniques": 0
     },
     "powerclaw-agent": {
-      "views": 1664,
-      "viewsUniques": 981,
+      "views": 1665,
+      "viewsUniques": 982,
       "upvotes": 1,
       "discussion": {
         "number": 479,
@@ -210,7 +210,7 @@
     },
     "purview-audit-copilot-report": {
       "views": 685,
-      "viewsUniques": 399,
+      "viewsUniques": 398,
       "downloads": 3,
       "upvotes": 0,
       "discussion": {
