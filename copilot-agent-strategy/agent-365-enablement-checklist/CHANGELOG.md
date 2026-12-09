@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.1 - 2026-12-09
+
+UX polish for workstream navigation, collapsed sidebar discovery, and sample data visibility. Task content, numbers, workstreams, and saved plans are unchanged.
+
+- **Clear empty-workstream state.** Opening a workstream with zero tasks in the current trial, pillar, or feature scope (such as Purview or SharePoint in the starter trial) now explains why it's empty and offers one-click **Show tasks not in plan** and **Change trial goals** (or **Adjust Plan setup**) actions instead of a misleading "No tasks match / Clear filters" message.
+- **Collapsed sidebar tooltips.** All navigation links, workstream items, and sidebar actions now include descriptive `title` and `aria-label` attributes so collapsed sidebar icons remain easy to identify and switch between.
+- **Sample data button on Plan setup.** Added an **Explore sample data** (or **Exit sample data**) action in the Plan setup header so it stays visible whether Guided setup is open or closed.
+
 ## 1.3.0 - 2026-12-07
 
 Adds a guided setup flow and a focused 30-day trial quick start so new and trial customers know where to start without getting overwhelmed, while keeping full manual control in Plan setup. Task numbers, workstreams, and saved plans are unchanged.

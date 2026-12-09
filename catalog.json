@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07",
+  "generatedAt": "2026-12-09",
   "count": 60,
   "resources": [
     {
@@ -67,13 +67,13 @@
       "preview": "copilot-agent-strategy/agent-365-enablement-checklist/preview.webp",
       "download": "copilot-agent-strategy/agent-365-enablement-checklist/index.html",
       "downloadName": "agent-365-enablement-checklist.html",
-      "downloadSize": 812242,
+      "downloadSize": 814303,
       "author": [
         "Alejandro Lopez"
       ],
-      "version": "1.3.0",
+      "version": "1.3.1",
       "published": "2026-10-28",
-      "updated": "2026-12-07",
+      "updated": "2026-12-09",
       "whatItIs": "A self-contained, offline tracker for planning and tracking a Microsoft Agent 365 enablement. It organizes the work into workstreams with role-based tasks, shows a readiness dashboard, and exports to Excel, CSV, or JSON. It opens with a made-up plan for Contoso so you can explore before you start your own.",
       "whyUseIt": [
         "Start fast with guided setup (including a focused, week-by-week 30-day trial quick start) or configure your scope directly in Plan setup.",

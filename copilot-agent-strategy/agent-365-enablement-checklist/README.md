@@ -5,9 +5,9 @@ category: "Interactive"
 summary: "A sample Agent 365 deployment plan in one HTML file: guided setup, 30-day trial quick start, pillar or feature scoping, and Excel export."
 author:
   - "Alejandro Lopez"
-version: 1.3.0
+version: 1.3.1
 published: 2026-10-28
-updated: 2026-12-07
+updated: 2026-12-09
 tags:
   - agent-365
   - deployment
