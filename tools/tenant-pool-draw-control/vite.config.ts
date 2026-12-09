@@ -349,7 +349,6 @@ export default defineConfig(({ mode }) => {
         "sql.js",
         "tailwind-merge",
         "unpdf",
-        "xlsx",
       ],
     },
   };
