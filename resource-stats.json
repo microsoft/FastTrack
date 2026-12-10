@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T06:04:20.508Z",
+  "generatedAt": "2026-12-01T06:05:10.609Z",
   "sources": {
     "views": "clarity+github-traffic",
     "downloads": "clarity",
@@ -11,9 +11,9 @@
       "viewsUniques": 0
     },
     "agent-365-enablement-checklist": {
-      "views": 217,
-      "viewsUniques": 125,
-      "downloads": 32,
+      "views": 255,
+      "viewsUniques": 153,
+      "downloads": 36,
       "upvotes": 1,
       "discussion": {
         "number": 566,
@@ -21,8 +21,8 @@
       }
     },
     "agent-365-lifecycle-atlas": {
-      "views": 184,
-      "viewsUniques": 108,
+      "views": 188,
+      "viewsUniques": 110,
       "upvotes": 1,
       "discussion": {
         "number": 535,
@@ -32,11 +32,11 @@
     "agent-brainstorming-template": {
       "views": 14,
       "viewsUniques": 0,
-      "downloads": 4
+      "downloads": 5
     },
     "agents-cost-calculator": {
-      "views": 175,
-      "viewsUniques": 113,
+      "views": 185,
+      "viewsUniques": 121,
       "downloads": 4
     },
     "ai-council": {
@@ -53,17 +53,17 @@
       "viewsUniques": 0
     },
     "autoreply-agent": {
-      "views": 92,
-      "viewsUniques": 58
+      "views": 94,
+      "viewsUniques": 59
     },
     "comparedocs": {
       "views": 1,
       "viewsUniques": 0
     },
     "copilot-agents-guide": {
-      "views": 52,
-      "viewsUniques": 16,
-      "downloads": 4
+      "views": 55,
+      "viewsUniques": 18,
+      "downloads": 5
     },
     "copilot-analytics-reports-navigator": {
       "views": 36,
@@ -74,8 +74,9 @@
       "viewsUniques": 0
     },
     "copilot-spending-policy-planner": {
-      "views": 5,
-      "viewsUniques": 5
+      "views": 7,
+      "viewsUniques": 5,
+      "downloads": 1
     },
     "copilot-studio-workflow": {
       "views": 48,
@@ -108,7 +109,7 @@
       "viewsUniques": 1
     },
     "export-copilotinteractions": {
-      "views": 17,
+      "views": 18,
       "viewsUniques": 10,
       "downloads": 1
     },
@@ -142,8 +143,8 @@
       "viewsUniques": 0
     },
     "get-engagegroupinfo": {
-      "views": 8,
-      "viewsUniques": 5,
+      "views": 11,
+      "viewsUniques": 2,
       "downloads": 3
     },
     "get-groupsmembersmanagers": {
@@ -151,8 +152,8 @@
       "viewsUniques": 0
     },
     "get-m365copilotreadiness": {
-      "views": 16,
-      "viewsUniques": 12
+      "views": 17,
+      "viewsUniques": 11
     },
     "get-recurringteamsmeetings": {
       "views": 1,
@@ -166,9 +167,9 @@
       "viewsUniques": 0
     },
     "microsoft-agent-365-customer-implementation-guide": {
-      "views": 135,
-      "viewsUniques": 66,
-      "downloads": 8,
+      "views": 144,
+      "viewsUniques": 72,
+      "downloads": 9,
       "upvotes": 1,
       "discussion": {
         "number": 534,
@@ -176,9 +177,9 @@
       }
     },
     "microsoft-agent-365-technical-advisory": {
-      "views": 119,
-      "viewsUniques": 70,
-      "downloads": 14,
+      "views": 138,
+      "viewsUniques": 89,
+      "downloads": 15,
       "upvotes": 1,
       "discussion": {
         "number": 568,
@@ -190,8 +191,8 @@
       "viewsUniques": 0
     },
     "powerclaw-agent": {
-      "views": 1657,
-      "viewsUniques": 974,
+      "views": 1664,
+      "viewsUniques": 981,
       "upvotes": 1,
       "discussion": {
         "number": 479,
@@ -203,8 +204,8 @@
       "viewsUniques": 0
     },
     "productquote-agent": {
-      "views": 9,
-      "viewsUniques": 3
+      "views": 13,
+      "viewsUniques": 7
     },
     "purview-audit-copilot-report": {
       "views": 683,
@@ -241,12 +242,12 @@
       "viewsUniques": 0
     },
     "tenant-pool-draw-control": {
-      "views": 82,
-      "viewsUniques": 59
+      "views": 85,
+      "viewsUniques": 61
     },
     "update-vivaengagelicensingtoggle": {
-      "views": 225,
-      "viewsUniques": 139
+      "views": 227,
+      "viewsUniques": 141
     },
     "vibewriting-agent": {
       "views": 4,
@@ -257,8 +258,8 @@
       "viewsUniques": 0
     },
     "viva-insights-copilot-dashboard": {
-      "views": 134,
-      "viewsUniques": 75,
+      "views": 135,
+      "viewsUniques": 76,
       "upvotes": 1,
       "discussion": {
         "number": 508,
