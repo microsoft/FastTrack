@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.3.1 - 2026-12-09
+
+UX polish for workstream navigation, collapsed sidebar discovery, and sample data visibility. Task content, numbers, workstreams, and saved plans are unchanged.
+
+- **Clear empty-workstream state.** Opening a workstream with zero tasks in the current trial, pillar, or feature scope (such as Purview or SharePoint in the starter trial) now explains why it's empty and offers one-click **Show tasks not in plan** and **Change trial goals** (or **Adjust Plan setup**) actions instead of a misleading "No tasks match / Clear filters" message.
+- **Collapsed sidebar tooltips.** All navigation links, workstream items, and sidebar actions now include descriptive `title` and `aria-label` attributes so collapsed sidebar icons remain easy to identify and switch between.
+- **Sample data button on Plan setup.** Added an **Explore sample data** (or **Exit sample data**) action in the Plan setup header so it stays visible whether Guided setup is open or closed.
+
+## 1.3.0 - 2026-12-07
+
+Adds a guided setup flow and a focused 30-day trial quick start so new and trial customers know where to start without getting overwhelmed, while keeping full manual control in Plan setup. Task numbers, workstreams, and saved plans are unchanged.
+
+- **Guided vs. DIY starting choice.** Blank plans open with a clear Start here fork on Overview: **Guide me** (four plain-language questions) or **Configure myself** (direct manual Plan setup), plus **Explore sample data**.
+- **Four-question guided setup.** Walks through where you are with Agent 365 (30-day trial, pilot after purchase, enterprise rollout, or adding a capability), which agent types you run (split into Microsoft 365 defaults and optional types), what you want to prove first, and your lead and dates, with a live preview before applying. Manual settings stay out of the way while the wizard is open, with a quick switch back to manual setup anytime.
+- **30-day trial quick start on Overview.** Trial plans land directly on Overview with a five-stage schedule (Before trial plus Weeks 1 to 4), weekly target dates, inline completion checkboxes, contextual back-to-trial navigation on workstream and All tasks views, and **Group by trial week** in All tasks. Shadow AI trial goals clearly note that M365 admin center Shadow AI and Local agents pages are Frontier previews, so the trial covers the GA Defender discovery steps.
+- **Customizable trials and smooth transition to rollout.** Teams can pull extra tasks into a trial from **All tasks** (Show not in plan) or add custom tasks, and **Move to rollout** carries forward their goals and preserves all completed tasks, owners, dates, and notes.
+- **Exports, printing, merge, and Help.** Excel and CSV exports add a Trial stage column and populate weekly target due dates during a trial, Print includes a 30-day trial schedule summary, JSON backup merge supports guided setup state, and Help and links documents guided setup and the trial quick start.
+
 ## 1.2.4 - 2026-11-30
 
 A more compact sidebar, so the workstream list stays visible on laptop screens. Task content, numbers, workstreams, and saved plans are unchanged.

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30",
+  "generatedAt": "2026-12-09",
   "count": 60,
   "resources": [
     {
@@ -50,8 +50,8 @@
       "type": "strategy",
       "subcategory": "Interactive",
       "category": "Interactive",
-      "description": "A sample Agent 365 deployment plan in one HTML file: scope by agent type, pillar, or feature, track tasks to go-live, and export to Excel.",
-      "summary": "A sample Agent 365 deployment plan in one HTML file: scope by agent type, pillar, or feature, track tasks to go-live, and export to Excel.",
+      "description": "A sample Agent 365 deployment plan in one HTML file: guided setup, 30-day trial quick start, pillar or feature scoping, and Excel export.",
+      "summary": "A sample Agent 365 deployment plan in one HTML file: guided setup, 30-day trial quick start, pillar or feature scoping, and Excel export.",
       "tags": [
         "agent-365",
         "deployment",
@@ -67,22 +67,23 @@
       "preview": "copilot-agent-strategy/agent-365-enablement-checklist/preview.webp",
       "download": "copilot-agent-strategy/agent-365-enablement-checklist/index.html",
       "downloadName": "agent-365-enablement-checklist.html",
-      "downloadSize": 758288,
+      "downloadSize": 814303,
       "author": [
         "Alejandro Lopez"
       ],
-      "version": "1.2.4",
+      "version": "1.3.1",
       "published": "2026-10-28",
-      "updated": "2026-11-30",
+      "updated": "2026-12-09",
       "whatItIs": "A self-contained, offline tracker for planning and tracking a Microsoft Agent 365 enablement. It organizes the work into workstreams with role-based tasks, shows a readiness dashboard, and exports to Excel, CSV, or JSON. It opens with a made-up plan for Contoso so you can explore before you start your own.",
       "whyUseIt": [
+        "Start fast with guided setup (including a focused, week-by-week 30-day trial quick start) or configure your scope directly in Plan setup.",
         "Scope the plan by agent type, pillar (Management, Governance, Security, or Business Value), or feature so each team sees the tasks that apply to it.",
         "Plan AI spend, model choices, chargeback, and business value reporting alongside the technical rollout.",
         "Track every task through to the go-live baseline, with owners, dates, and notes, and watch readiness on the dashboard.",
         "Share the plan with your steering group as an Excel workbook (a dashboard plus one sheet per workstream), a CSV task list for Planner, DevOps, or Jira, or a printable report.",
         "Work entirely offline: it is a single file with no server, sign-in, tracking, or network requests."
       ],
-      "howToUse": "1. Open `index.html` in a modern browser, or use the hosted copy from the catalog.\n2. Explore the sample plan, then start your own: set the customer name, deployment lead, sponsor, and go-live date.\n3. Scope the plan, then work through the tasks by workstream and role, marking status, owners, dates, and notes as you go.\n4. Export to Excel, CSV, or a JSON backup, or print or save a report. Your plan autosaves in your browser on that device, so use the JSON backup to move it or share it.",
+      "howToUse": "1. Open `index.html` in a modern browser, or use the hosted copy from the catalog.\n2. Choose **Guide me** to answer four plain-language questions (including a 30-day trial quick start), **Configure myself** to scope the plan directly in Plan setup, or **Explore sample data** to preview a Contoso plan.\n3. Work through the trial weeks or workstream tasks by role, marking status, owners, dates, and notes as you go. Move from a trial to a broader rollout anytime while keeping everything you recorded.\n4. Export to Excel, CSV, or a JSON backup, or print or save a report. Your plan autosaves in your browser on that device, so use the JSON backup to move it or share it.",
       "prerequisites": [
         "Modern web browser",
         "Appropriate Microsoft 365, Agent 365, security, compliance, identity, and endpoint licenses for the features you plan to enable",

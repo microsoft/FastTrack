@@ -5,13 +5,13 @@
   <subtitle>The 20 most recently updated tools, guides, agents, and scripts in the FastTrack catalog.</subtitle>
   <link href="https://microsoft.github.io/FastTrack/feed.xml" rel="self"/>
   <link href="https://microsoft.github.io/FastTrack/"/>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-09T00:00:00Z</updated>
   <entry>
     <id>https://microsoft.github.io/FastTrack/r/agent-365-enablement-checklist/</id>
-    <title>Agent 365 Enablement Checklist (v1.2.4)</title>
+    <title>Agent 365 Enablement Checklist (v1.3.1)</title>
     <link href="https://microsoft.github.io/FastTrack/r/agent-365-enablement-checklist/"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>A sample Agent 365 deployment plan in one HTML file: scope by agent type, pillar, or feature, track tasks to go-live, and export to Excel.</summary>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>A sample Agent 365 deployment plan in one HTML file: guided setup, 30-day trial quick start, pillar or feature scoping, and Excel export.</summary>
   </entry>
   <entry>
     <id>https://microsoft.github.io/FastTrack/r/microsoft-agent-365-customer-implementation-guide/</id>

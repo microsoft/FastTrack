@@ -433,6 +433,8 @@ a.sq:hover, button.sq:hover { transform: scale(1.25); }
 .empty { text-align: center; padding: 22px 12px; color: var(--muted); }
 .empty .empty-title { color: var(--ink); font-size: 16px; font-weight: 600; margin-bottom: 6px; }
 .empty p { font-size: 14.5px; margin-bottom: 14px; }
+.task-list .empty p { max-width: 62ch; margin-inline: auto; }
+.empty-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .cov-card .empty { text-align: left; padding: 8px 0 0; }
 .cov-card .empty p { margin-bottom: 12px; }
 .cov-card .empty .empty-title { margin-bottom: 6px; }
@@ -955,6 +957,104 @@ button.stat:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px;
 button.feat-chip { cursor: pointer; white-space: normal; height: auto; min-height: 22px; padding: 3px 9px; text-align: start; }
 button.feat-chip:hover { background: var(--hover); }
 button.feat-chip.is-on { border-color: var(--pc); color: var(--ink); }
+/* ---------- Guided setup and trial quick start ---------- */
+.welcome-fork { padding: 24px 28px; display: grid; gap: 18px; }
+.welcome-fork-head h2 { font-size: 22px; font-weight: 600; letter-spacing: -.025em; margin-top: 8px; line-height: 1.2; }
+.welcome-fork-head p { color: var(--muted); font-size: 14.5px; margin-top: 4px; max-width: 72ch; }
+.fork-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fork-opt { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.fork-opt.is-rec { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.fork-opt-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.fork-opt h3 { font-size: 16px; font-weight: 600; letter-spacing: -.015em; }
+.fork-opt p { color: var(--muted); font-size: 13.5px; line-height: 1.5; margin-top: 6px; }
+.fork-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+.guide-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 28px; align-items: center; padding: 22px 28px; }
+.guide-intro h2, .guide-head h2 { font-size: 22px; font-weight: 600; letter-spacing: -.025em; margin-top: 10px; line-height: 1.2; }
+.guide-intro p, .guide-head p { color: var(--muted); font-size: 14.5px; margin-top: 4px; max-width: 76ch; }
+.guide-intro .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.guide-wrap { margin-bottom: 12px; scroll-margin-top: 16px; }
+.guide-card { padding: 22px 28px 20px; }
+.guide-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.guide-steps { list-style: none; display: flex; gap: 6px; flex-wrap: wrap; margin: 18px 0; padding: 0; }
+.guide-steps button { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 5px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.guide-steps button > span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--soft-2); font: 600 11px/1 var(--mono); color: var(--ink-2); }
+.guide-steps button:hover:not(:disabled) { background: var(--hover); }
+.guide-steps button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.guide-steps button:disabled { cursor: default; opacity: .5; }
+.guide-steps .is-now button { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+.guide-steps .is-now button > span { background: var(--ink); color: var(--on-ink); }
+.guide-steps .is-done button > span { background: var(--green-bg); color: var(--green); }
+.choice-group + .choice-group { margin-top: 18px; }
+.choice-group-lbl { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.choice-group-lbl b { font: 600 11.5px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.choice-group-lbl span { font-size: 12.5px; color: var(--muted); }
+.choice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.choice { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 20px minmax(0, 1fr) 20px; gap: 4px 12px; align-items: start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); }
+.choice:hover:not(:disabled) { background: var(--hover); }
+.choice:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.choice > .ico:first-child { color: var(--muted); margin-top: 1px; }
+.choice b { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.choice .sub { display: block; font-size: 12.5px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+.choice .sub.warn { color: var(--amber); }
+.choice .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.choice .ck { color: var(--on-ink); background: var(--ink); border-radius: 50%; padding: 2px; }
+.choice.is-on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.choice.is-on > .ico:first-child { color: var(--ink); }
+.choice:disabled { cursor: not-allowed; opacity: .65; }
+.lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; color: var(--muted); font-size: 13.5px; flex-wrap: wrap; }
+.guide-foot { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.guide-foot .gf-hint { color: var(--muted); font-size: 13px; flex: 1 1 220px; }
+.guide-manual-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 18px; margin-top: 12px; border: 1px dashed var(--line-strong); border-radius: 14px; background: var(--soft); font-size: 13.5px; color: var(--muted); }
+.rv-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.rv-box { border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; min-width: 0; }
+.rv-box h3 { font: 600 11.5px/1.2 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.rv-big { font-size: 36px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1.1; margin-bottom: 6px; }
+.rv-big small { font-size: 14px; color: var(--muted); letter-spacing: 0; margin-left: 8px; }
+.rv-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 7px; font-size: 13.5px; }
+.rv-list li { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; }
+.rv-list .ws-tag { flex: none; }
+.trial-section { margin-bottom: 22px; scroll-margin-top: 16px; }
+.trial-card { padding: 22px 24px 20px; }
+.trial-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.trial-head h2 { font-size: 22px; font-weight: 600; letter-spacing: -.025em; margin-top: 6px; line-height: 1.2; }
+.trial-head p { color: var(--muted); font-size: 14px; margin-top: 4px; max-width: 78ch; }
+.trial-head .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.trial-tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.trial-tip { display: flex; gap: 10px; align-items: flex-start; padding: 11px 13px; border: 1px dashed var(--line-strong); border-radius: 14px; background: var(--soft); font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+.trial-tip .ico { flex: none; color: var(--blue); margin-top: 1px; }
+.trial-tip b { color: var(--ink); font-weight: 600; }
+.trial-tip a { color: var(--blue); }
+.trial-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.trial-week { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 15px 13px 12px; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.trial-week.is-now { border-color: var(--blue-line); box-shadow: 0 0 0 3px var(--blue-bg); }
+.tw-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 0 2px; }
+.tw-head b { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.tw-head .due { display: block; font: 500 11.5px/1.4 var(--mono); color: var(--muted); margin-top: 3px; }
+.trial-week .pt-track { margin: 0 2px; }
+.tw-blurb { font-size: 12.5px; color: var(--muted); line-height: 1.45; padding: 0 2px; }
+.tw-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.tw-item { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 6px; align-items: start; padding: 2px 2px; border-radius: 10px; }
+.tw-item:hover { background: var(--hover); }
+.tw-ck { all: unset; box-sizing: border-box; cursor: pointer; width: 18px; height: 18px; margin-top: 5px; margin-left: 2px; border-radius: 50%; border: 1.5px solid var(--hairline); display: grid; place-items: center; color: #fff; background: transparent; transition: background .15s, border-color .15s; }
+.tw-ck:hover { border-color: var(--ink); }
+.tw-ck:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.tw-ck.done { background: var(--green); border-color: var(--green); color: #fff; }
+.tw-ck.doing { background: var(--amber-bg); border-color: var(--amber); }
+.tw-ck.blocked { background: var(--red-bg); border-color: var(--red); }
+.tw-ck.na { background: var(--soft-2); border-color: var(--line-strong); }
+.tw-task { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: baseline; width: 100%; padding: 4px 5px 4px 2px; border-radius: 8px; font-size: 13px; color: var(--ink); line-height: 1.35; }
+.tw-task:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.tw-task.is-done .tw-title { color: var(--muted); text-decoration: line-through; }
+.tw-notes { margin: 2px 0 0; padding: 10px 2px 0 20px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-2); display: grid; gap: 4px; line-height: 1.45; }
+.tw-extra { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--soft); }
+.tw-extra-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-size: 13px; color: var(--muted); }
+.tw-extra-head b { color: var(--ink); font-weight: 600; }
+.trial-context-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 14px; margin-bottom: 14px; border: 1px solid var(--blue-line); border-radius: 14px; background: var(--blue-bg); font-size: 13px; color: var(--ink-2); }
+.trial-context-bar > span { display: inline-flex; align-items: center; gap: 8px; }
+.trial-context-bar b { color: var(--ink); font-weight: 600; }
+.trial-context-bar .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 1180px) { .guide-intro, .fork-grid, .rv-grid { grid-template-columns: minmax(0, 1fr); } .trial-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); } }
+@media print { .guide-wrap, .guide-intro, .guide-manual-bar, .trial-context-bar, .welcome-fork, .trial-tips { display: none !important; } }
 </style>
 </head>
 <body>
@@ -982,7 +1082,7 @@ button.feat-chip.is-on { border-color: var(--pc); color: var(--ink); }
    Workstreams are appended by the data-ws-*.js files.
    ========================================================================== */
 
-var CONTENT_VERSION = "1.2.4";
+var CONTENT_VERSION = "1.3.1";
 var CONTENT_REVIEWED = "2026-11-30";
 /* Microsoft logo (four-square symbol, brand colors), embedded as a PNG so the file stays self-contained. */
 var MS_LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKgAAACoCAYAAAB0S6W0AAACkUlEQVR42u3avW0UURiG0fdjZyz+ZK9FAQgaoBRIqIWQPkgowBG5JWqgASwKQF47QeDZ/QjAIjLsjAMkOCee6NWje7WzU5cvnnaYpZMeq2rq3mx7++T43adNJ1VJJ0l3qir9+n3W/S1nqyHr7ZSuSllvnjsmQKAgUAQKAgWBIlAQKAIFgYJAESgIFIGCQEGgCBQEikBBoCBQBAoCRaAgUBAoAgWBgkARKAgUgYJAQaAIFASKQEGgIFAECgJFoCBQECgCBYEiUBAoCBSBgkBBoAgUBIpAQaAgUAQKAkWgIFAQKAIFgSJQECgIFIGCQBEoCBQEikBBoCBQBAq3NHTSZpitf47Wez3b6U7a0gsCHavKDDPrTGqsynbX4x6Pj6shlcTSSwKdujdmmN9oJZXkog9WN56L96b0l+Tzbsq026XTkehMdf788doMCys9WPXxycfLuumq79Sr0xzeHVLZJLE0/GMnaMe1c6sB//BDqV3rAPylG6rbFXSrBcsVD//vCfr2fG2GhR505+Xx5U2naHcqpznM9WsmZhsy9pkZZup0hrHydbrIm/NnSS7SXdehdqeq0jnJYY7yIVOOcj8db0wWBLoanaCzA+1kNSTbacjBb/7AHFNJHmXIw0zyXBbodOUThiVn6I8fmFd7VHeVKZ2tE3RZoD5hWHaCVlVqr+B+PVcCncv3oAgUBIpAQaAgUAQKAkWgIFAQKAIFgSJQECgIFIGCQBEoCBQEikBBoAjUBAgUBIpAQaAgUAQKAkWgIFAQKAIFgSJQECgIFIGCQBEoCBQEikBBoAgUBAoCRaAgUBAoAgWBIlAQKAgUgYJAESgIFASKQEGgCBQECgJFoCBQBAoCBYEiUBAoCBSBwm19B32IgcD0RnF6AAAAAElFTkSuQmCC";
@@ -1232,6 +1332,66 @@ FEATURES.forEach(function (f, i) {
   f.keys = Object.keys(seen);
 });
 
+
+
+/* Guided setup and 30-day trial quick start.
+   Four plain-language questions fill in Plan setup for the customer: where they are with Agent 365, the agent
+   types they run, what they want to prove first, and their lead and dates. A trial gets a focused, week-by-week track
+   built from a fixed base plus a few tasks for each goal; other modes set pillars, features, and plan depth.
+   Content only: a plan saves just S.guide (mode, goals, stage, start), so task keys, progress, and backups are unaffected. */
+var GUIDE_MODES = [
+  { id: "trial", name: "Trial or evaluation", hint: "You have 30 days and 25 seats. Get a focused, week-by-week plan that shows value fast.", icon: "clock" },
+  { id: "pilot", name: "Pilot after purchase", hint: "You've bought Agent 365 or E7. Start with a pilot group and widen in stages.", icon: "flag" },
+  { id: "rollout", name: "Enterprise rollout", hint: "Plan the full go-live baseline across every pillar.", icon: "grid" },
+  { id: "adding", name: "Add a capability", hint: "Agent 365 is already running. Plan just what a new capability needs.", icon: "plus" }
+];
+var GUIDE_MODE_BY_ID = {}; GUIDE_MODES.forEach(function (m) { GUIDE_MODE_BY_ID[m.id] = m; });
+var GUIDE_STAGES = [
+  { id: "all", name: "Everything at once", hint: "Every pillar in your plan: Management, Governance, Security, and Business Value.", icon: "grid" },
+  { id: "manage", name: "Start with Management", hint: "See and manage every agent first, then turn on Governance, Security, and Business Value as you go.", icon: "eye" },
+  { id: "goals", name: "Pick goals", hint: "Plan only what your chosen goals need, plus their prerequisites.", icon: "flag" }
+];
+var GUIDE_STAGE_BY_ID = {}; GUIDE_STAGES.forEach(function (x) { GUIDE_STAGE_BY_ID[x.id] = x; });
+/* Goals in customer language. features: what a goal turns on outside a trial. trial: the few tasks it adds to weeks 2 and 3
+   of a trial. Tasks for an agent type that's off stay out of the plan, so the track follows the customer's agent selection. */
+var GOALS = [
+  { id: "see", short: "See every agent", name: "See every agent, its owner, and what it does", blurb: "The registry, Agent Map, agent identities, and activity for the agents you already run.", features: ["registry", "usage", "context"],
+    trial: { 2: ["entra:1", "lowcode:5"], 3: ["defender:4", "entra:10"] } },
+  { id: "ownerless", short: "Fix ownerless agents", name: "Find and fix ownerless and inactive agents", blurb: "Assign owners and sponsors, then block or retire what no one claims.", features: ["ownerless", "lifecycle"],
+    trial: { 2: ["admin:11", "entra:2"], 3: ["admin:13", "operate:5"] } },
+  { id: "risk", short: "Spot risky agents", name: "Spot risky agents and stop threats", blurb: "Risk signals from Defender, Entra, and Purview, triaged from the registry.", features: ["risk", "runtime"],
+    trial: { 2: ["defender:2", "defender:3"], 3: ["defender:5", "admin:15"] } },
+  { id: "access", short: "Control access and sharing", name: "Control who builds, shares, and installs agents", blurb: "Install and access settings, sharing limits, and an approval flow for agent requests.", features: ["access", "templates"],
+    trial: { 2: ["foundations:5", "admin:2", "admin:3"], 3: ["admin:8", "admin:4", "lowcode:11"] } },
+  { id: "tools", short: "Govern tools and MCP", name: "Govern tools, plugins, and MCP servers", blurb: "Approve the tools agents can use, block the rest, and keep Work IQ MCP read-only.", features: ["tools"],
+    trial: { 2: ["tools:2", "tools:10"], 3: ["tools:12", "tools:7"] } },
+  { id: "data", short: "Protect data", name: "Protect the data agents can reach", blurb: "Audit agent interactions, find oversharing, and run DLP for agents in simulation.", features: ["dataprotect", "overshare"],
+    trial: { 2: ["purview:1", "purview:3", "purview:5"], 3: ["purview:4", "purview:26"] } },
+  { id: "identity", short: "Agent identity and access", name: "Give agents an identity and access controls", blurb: "Entra Agent ID, owners and sponsors, and Conditional Access for agents in report-only mode.", features: ["agentid", "ca"],
+    trial: { 2: ["entra:13", "entra:2", "foundations:11"], 3: ["entra:5", "entra:12"] } },
+  { id: "spend", short: "Control AI spend", name: "Control AI spend and show business value", blurb: "Forecast spend, set spending policies, choose model providers, and report value.", features: ["finops", "valuerpt"],
+    trial: { 2: ["operate:13", "operate:8"], 3: ["operate:14", "operate:17"] } },
+  { id: "custom", short: "Custom and external agents", name: "Bring custom and external agents into one registry", blurb: "Pro-code, Foundry, partner, and external-cloud agents in the same registry and telemetry.", features: ["unified", "agentid"], types: ["foundry", "custom", "external", "partner"], need: "Foundry, custom pro-code, external-cloud, or partner agents",
+    trial: { 2: ["custom:1", "custom:10", "custom:11"], 3: ["custom:4", "custom:12"] } },
+  { id: "shadow", short: "Shadow AI discovery", name: "Discover shadow AI and local agents", blurb: "Find unmanaged AI apps, local agents, and MCP servers on devices.", features: ["shadow"], types: ["shadow", "thirdparty", "publicai"], need: "shadow and local agents, third-party AI apps, or public AI websites", frontier: true,
+    trial: { 2: ["shadow:3", "defender:11"], 3: ["shadow:5"] } }
+];
+var GOAL_BY_ID = {}; GOALS.forEach(function (g) { GOAL_BY_ID[g.id] = g; });
+var STARTER_GOALS = ["see", "ownerless", "risk"];
+/* Every trial plan: get ready before the clock starts, see your agents in week 1, and read out in week 4. */
+var TRIAL_BASE = {
+  0: ["foundations:1", "foundations:2", "foundations:3", "foundations:9", "foundations:8"],
+  1: ["foundations:6", "foundations:7", "foundations:12", "admin:1", "lowcode:2", "tools:1"],
+  4: ["operate:4"]
+};
+var TRIAL_DAYS = 30;
+var TRIAL_WEEKS = [
+  { n: 0, short: "Before trial", name: "Before you start the trial", blurb: "The 30 days start when you activate the trial, so line up your people, success measures, and sign-off first.", day: 0 },
+  { n: 1, short: "Week 1", name: "Week 1: Start the trial and see your agents", blurb: "Activate the trial, license up to 25 pilot users, and open the registry, Agent Map, and Tools.", day: 6 },
+  { n: 2, short: "Week 2", name: "Week 2: Act on your goals", blurb: "Put the first controls for your goals in place on the agents you found.", day: 13 },
+  { n: 3, short: "Week 3", name: "Week 3: Prove it works", blurb: "Validate what you set up and collect what you'll show at the readout.", day: 20 },
+  { n: 4, short: "Week 4", name: "Week 4: Read out and decide", blurb: "Use your first governance review as the trial readout.", day: 27 }
+];
 
 /* Shared link catalog: [label, url]. Every URL is public. */
 var L = {
@@ -8769,6 +8929,7 @@ var XLSX = (function () {
       ["ID", 9], ["Stage", 12], ["Role", 24], ["Task", 46], ["Priority", 12], ["Pillar", 12], ["Requires", 24], ["Description", 62],
       ["Done when", 42], ["Where", 38], ["More info", 22], ["Also see", 22], ["Owner", 20], ["Due date", 13], ["Status", 15], ["Notes", 36], ["FastTrack guidance", 14], ["Features", 44]
     ];
+    if (snap.trial) TASK_COLS.push(["Trial stage", 32]);
     var FIRST_COL = 2; // column B
     var statusCol = FIRST_COL + 14; // Status
     var ranges = {};
@@ -8817,6 +8978,7 @@ var XLSX = (function () {
         sh.set(r, c++, S(t.notes, "tdInput"));
         sh.set(r, c++, S(t.ft || "", "tdCenter"));
         sh.set(r, c++, S(t.features || "", "td"));
+        if (snap.trial) sh.set(r, c++, S(t.trialStage || "", "td"));
       });
       if (n) {
         sh.autoFilter = ref(4, FIRST_COL) + ":" + ref(r1, lastCol);
@@ -8932,6 +9094,7 @@ var XLSX = (function () {
       ["Stages", "Plan, Configure, Validate, Go live, Operate"],
       ["Pillars", "Foundation (always in the plan), Management, Governance, Security, and Business Value. Management covers discovering, connecting, and managing agents and tools; Governance covers ownership, permissions, and accountability; Security covers risk, enforcement, and protection; Business Value covers AI spend and the outcomes it delivers."],
       ["Pillar plan", (snap.pillars || []).map(function (p) { return p.name + ": " + p.when; }).join("; ")],
+      ["Trial quick start", snap.trial ? "30-day trial from " + snap.trial.start + " to " + snap.trial.end + ". Goals: " + snap.trial.goals.join(", ") + ". Each workstream sheet includes a Trial stage column and weekly due dates." : "Not running a trial quick start."],
       ["Feature plan", snap.features && snap.features.length ? "Scoped to these features, plus the Foundation tasks every feature relies on: " + snap.features.join("; ") + ". The Features column lists every feature each task supports." : "Not scoped by feature. The Features column lists the features each task supports, so you can filter by one."],
       ["FastTrack guidance", "Marks tasks within the published FastTrack for Microsoft Agent 365 scope, where eligible customers can get remote guidance. FastTrack guides, and your teams or partner do the hands-on work. A blank cell doesn't make a task less important."],
       ["Disclaimer", DISCLAIMER],
@@ -8962,11 +9125,14 @@ var XLSX = (function () {
 
   function buildCsv(snap) {
     var head = ["ID", "Workstream", "In scope", "Stage", "Onboarding step", "Role", "Task", "Priority", "Pillar", "Observability stage", "Team", "Requires", "Preview", "Description", "Done when", "Where", "More info", "Owner", "Due date", "Status", "Notes", "FastTrack guidance", "Features"];
+    if (snap.trial) head.push("Trial stage");
     var lines = [head.map(csvCell).join(",")];
     snap.workstreams.forEach(function (w) {
       w.tasks.forEach(function (t) {
-        lines.push([t.id, w.name, w.on ? "Yes" : "No", t.phase, t.step, t.role, t.title, t.pri, t.pillar || "", t.stage || "", t.team || "", t.req, t.preview ? "Yes" : "", t.desc, t.done, t.where,
-          t.link1 ? t.link1[1] : "", t.owner, t.due, t.status, t.notes, t.ft || "", t.features || ""].map(csvCell).join(","));
+        var row = [t.id, w.name, w.on ? "Yes" : "No", t.phase, t.step, t.role, t.title, t.pri, t.pillar || "", t.stage || "", t.team || "", t.req, t.preview ? "Yes" : "", t.desc, t.done, t.where,
+          t.link1 ? t.link1[1] : "", t.owner, t.due, t.status, t.notes, t.ft || "", t.features || ""];
+        if (snap.trial) row.push(t.trialStage || "");
+        lines.push(row.map(csvCell).join(","));
       });
     });
     return "\uFEFF" + lines.join("\r\n") + "\r\n";
@@ -9012,6 +9178,7 @@ var ICONS = {
   chevUD: '<path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"/>',
   arrowUR: '<path d="M7 17L17 7M8.5 7H17v8.5"/>',
   arrowR: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  arrowL: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
@@ -9123,7 +9290,7 @@ var PKEY = BASE_KEY + ".prefs";
 var APP_ID = "agent365-enablement-checklist";
 
 function blankState() {
-  return { v: 1, org: { customer: "", lead: "", sponsor: "", golive: "", p2: "" }, levels: DEFAULT_LEVELS.slice(), pillars: {}, features: [], scope: {}, tasks: {}, custom: [], platforms: {}, metrics: {}, history: [], savedAt: 0 };
+  return { v: 1, org: { customer: "", lead: "", sponsor: "", golive: "", p2: "" }, levels: DEFAULT_LEVELS.slice(), pillars: {}, features: [], scope: {}, tasks: {}, custom: [], platforms: {}, metrics: {}, history: [], guide: { mode: "", goals: [], stage: "", start: "" }, savedAt: 0 };
 }
 function blankPrefs() { return { theme: "system", collapsed: false, window: 14, sort: "golive", size: "auto" }; }
 
@@ -9207,6 +9374,11 @@ function sanitizeState(raw) {
   h.forEach(function (e) {
     if (e && isoOrEmpty(e.d) && isFinite(e.p) && isFinite(e.done) && isFinite(e.n)) st.history.push({ d: e.d, p: Math.max(0, Math.min(100, +e.p)), done: clampInt(e.done), n: clampInt(e.n) });
   });
+  /* Guided setup answers. A trial requires a valid start date. */
+  var gd = raw.guide && typeof raw.guide === "object" ? raw.guide : {};
+  st.guide = { mode: GUIDE_MODE_BY_ID[gd.mode] ? gd.mode : "", goals: Array.isArray(gd.goals) ? GOALS.filter(function (g) { return gd.goals.indexOf(g.id) >= 0; }).map(function (g) { return g.id; }) : [],
+    stage: GUIDE_STAGE_BY_ID[gd.stage] ? gd.stage : "", start: isoOrEmpty(gd.start) };
+  if (st.guide.mode === "trial" && !st.guide.start) st.guide.mode = "";
   st.savedAt = Number(raw.savedAt) > 0 ? Number(raw.savedAt) : 0;
   return st;
 }
@@ -9291,6 +9463,11 @@ function andList(n) { return n.length > 1 ? n.slice(0, -1).join(", ") + " and " 
 function effPri(t, assumeOn, key) { return t.pri === "Optional" && (optInBoost(t.platforms, assumeOn) || (key && inChosen(key))) ? "Recommended" : t.pri; }
 function typeTaskCount(id, shared) {
   var n = 0;
+  if (trialMode()) {
+    var tm = trialMap(S.guide.goals);
+    Object.keys(tm).forEach(function (k) { var d = TASK_DEF[k], pl = d ? d.t.platforms || [] : []; if (pl.indexOf(id) < 0) return; if (!shared && pl.some(function (q) { return q !== id && platOn(q); })) return; n++; });
+    return n;
+  }
   WORKSTREAMS.forEach(function (w) {
     if (!TYPE_WS[w.id] && !wsOn(w)) return;
     w.tasks.forEach(function (t) { var pl = t.platforms || [], k = w.id + ":" + t.n; if (pl.indexOf(id) < 0 || !inFeatures(k) || !levelOn(effPri(t, id, k)) || pillarPhase(taskPillar(w.id, t.n)) === "off") return; if (!shared && pl.some(function (q) { return q !== id && platOn(q); })) return; n++; });
@@ -9298,8 +9475,8 @@ function typeTaskCount(id, shared) {
   return n;
 }
 function levelOn(p) { var l = S.levels || DEFAULT_LEVELS; return p === "Required" || l.indexOf(p) >= 0; }
-/* While a plan is scoped by feature, pillar switches are paused: every pillar reads as on, and the saved choice comes back when features are cleared. */
-function pillarPhase(id) { var p = PILLAR_BY_ID[id]; if (!p || p.locked || featMode()) return "1"; var v = S.pillars && S.pillars[id]; return v === "off" ? "off" : "1"; }
+/* While a plan is scoped by feature or running a trial quick start, pillar switches are paused: every pillar reads as on, and the saved choice comes back when features are cleared or the trial moves to rollout. */
+function pillarPhase(id) { var p = PILLAR_BY_ID[id]; if (!p || p.locked || featMode() || trialMode()) return "1"; var v = S.pillars && S.pillars[id]; return v === "off" ? "off" : "1"; }
 function pillarOn(id) { return pillarPhase(id) === "1"; }
 /* Tasks that turning a pillar back on adds to the plan (applicable tasks only), and how many of them already have progress recorded. */
 function pillarAdds(m, id) { return m.hidden.filter(function (t) { return t.pillar === id && t.pillarOff && !((t.platOff || t.levelOff) && !t.has) && t.status !== "na"; }); }
@@ -9363,6 +9540,7 @@ function computeModel() {
   PILLARS.forEach(function (p) { m.pillarCounts[p.id] = 0; m.pillarC[p.id] = { n: 0, done: 0, req: 0, reqDone: 0 }; });
   var T = { total: 0, done: 0, doing: 0, blocked: 0, todo: 0, na: 0, applicable: 0, open: 0, req: 0, reqDone: 0, unowned: 0, overdue: 0, pct: 0 };
   m.featC = {}; FEATURES.forEach(function (f) { m.featC[f.id] = { n: 0, done: 0, req: 0, reqDone: 0 }; });
+  var TM = trialMode() ? trialMap(S.guide.goals) : null;   // trial quick start: key -> week
   WORKSTREAMS.forEach(function (w) {
     var st = S.scope[w.id] || {}, on = wsOn(w);
     var vw = { def: w, id: w.id, on: on, owner: st.owner || "", golive: st.golive || "", tasks: [], hidden: [], c: { total: 0, done: 0, doing: 0, blocked: 0, todo: 0, na: 0, open: 0, req: 0, reqDone: 0, reqLater: 0, reqLaterDone: 0, rec: 0, recDone: 0, opt: 0, optDone: 0, unowned: 0, overdue: 0 } };
@@ -9375,14 +9553,17 @@ function computeModel() {
       t.waveDef = defaultWave(t, w.id); t.wave = ts.wave === "1" || ts.wave === "2" ? ts.wave : t.waveDef;
       t.levelOff = !t.custom && !levelOn(t.pri);
       t.pillarOff = pillarPhase(t.pillar) === "off"; t.has = has;
-      t.featOff = !t.custom && !inFeatures(t.key);   // outside the chosen features: hidden like a pillar that is off, with everything recorded kept
+      t.featOff = !t.custom && !trialMode() && !inFeatures(t.key);   // outside the chosen features: hidden like a pillar that is off, with everything recorded kept
+      t.trialWeek = TM && !t.custom && TM[t.key] != null ? TM[t.key] : null;   // in a trial, the plan is the trial track
+      t.trialOff = !!TM && !t.custom && t.trialWeek == null;
+      if (t.trialWeek != null || (t.trialOff && has)) { t.levelOff = false; t.pillarOff = false; t.featOff = false; }
       t.later = false;
-      t.hidden = t.pillarOff || t.featOff || ((t.platOff || t.levelOff) && !has); // a pillar that is off hides all its tasks; their status, owner, and notes are kept
-      if (on && !t.custom && !t.platOff && !t.pillarOff && !t.featOff) m.levelCounts[t.pri]++;
-      if (on && !t.custom && !t.platOff && !t.levelOff && !t.featOff) m.pillarCounts[t.pillar]++;
-      if (on && !t.custom && !t.pillarOff && !t.featOff && (!t.levelOff || has)) (t.platforms || []).forEach(function (p) { if (!t.platforms.some(function (q) { return q !== p && platOn(q); })) m.platCounts[p] = (m.platCounts[p] || 0) + 1; });
+      t.hidden = (t.trialOff && !has) || t.pillarOff || t.featOff || ((t.platOff || t.levelOff) && !has); // in a trial, starting an extra task adds it to the plan
+      if (on && !t.custom && !t.platOff && !t.pillarOff && !t.featOff && !t.trialOff) m.levelCounts[t.pri]++;
+      if (on && !t.custom && !t.platOff && !t.levelOff && !t.featOff && !t.trialOff) m.pillarCounts[t.pillar]++;
+      if (on && !t.custom && !t.pillarOff && !t.featOff && !t.trialOff && (!t.levelOff || has)) (t.platforms || []).forEach(function (p) { if (!t.platforms.some(function (q) { return q !== p && platOn(q); })) m.platCounts[p] = (m.platCounts[p] || 0) + 1; });
       t.effOwner = t.owner || vw.owner; t.wsName = w.name; t.wsCode = w.code; t.wsId = w.id; t.on = on;
-      t.effDue = t.due || (t.phase !== "operate" ? vw.golive : "");
+      t.effDue = t.due || (t.trialWeek != null ? trialDue(t.trialWeek) : "") || (t.phase !== "operate" ? vw.golive : "");
       t.open = t.status !== "done" && t.status !== "na";
       t.daysTo = t.effDue ? daysFromToday(t.effDue) : null;
       t.overdue = t.open && t.daysTo != null && t.daysTo < 0;
@@ -9453,6 +9634,7 @@ function nextTasks(m, n) {
       if (t.later) s -= 600; // Phase 2 work comes after the current rollout
       if (t.status === "doing") s += 60;
       s += Math.max(0, 14 - vw.def.order) * 5;
+      if (t.trialWeek != null) s += (5 - t.trialWeek) * 160;   // trial track: earlier weeks first
       cand.push({ t: t, s: s });
     });
   });
@@ -9560,7 +9742,9 @@ function sampleState() {
 var UI = { tab: "active", showAll: false, expanded: null, open: {}, animated: false, f: {}, scrollTo: null };
 
 function filt(key) {
-  return UI.f[key] || (UI.f[key] = { q: "", pri: "", status: "", role: "", phase: "", owner: "", ws: "", due: "", hideDone: false, hidePreview: false, hideOptional: false, showHidden: false, step: "", part: "", wave: "", pillar: "", feat: "", team: "", more: false, group: "step" });
+  var f = UI.f[key] || (UI.f[key] = { q: "", pri: "", status: "", role: "", phase: "", owner: "", ws: "", due: "", hideDone: false, hidePreview: false, hideOptional: false, showHidden: false, step: "", part: "", wave: "", pillar: "", feat: "", team: "", more: false, group: key === "tasks" && trialMode() ? "trial" : "step" });
+  if (f.group === "trial" && !trialMode()) f.group = "step";
+  return f;
 }
 
 function parseRoute() {
@@ -9663,15 +9847,16 @@ function emptyState(title, text, btn) { return html`<div class="empty"><p class=
 function planInitials() { return S.org.customer ? (initials(S.org.customer) || "A3") : "A3"; }
 
 function wsNavHtml(vw, active) {
-  return html`<a class="nav-item${active ? " active" : ""}${vw.on ? "" : " nav-off"}" href="#/w/${vw.id}" ${active ? raw('aria-current="page"') : ""} data-act="closeNav"><span class="nav-ico">${miniRing(vw)}</span><span class="nav-text">${vw.def.name}</span><span class="nav-count">${vw.on ? vw.c.done + "/" + vw.c.applicable : "Off"}</span></a>`;
+  var tip = vw.def.name + (vw.on ? " (" + vw.c.done + "/" + vw.c.applicable + ")" : " (Out of scope)");
+  return html`<a class="nav-item${active ? " active" : ""}${vw.on ? "" : " nav-off"}" href="#/w/${vw.id}" ${active ? raw('aria-current="page"') : ""} title="${tip}" aria-label="${tip}" data-act="closeNav"><span class="nav-ico">${miniRing(vw)}</span><span class="nav-text">${vw.def.name}</span><span class="nav-count">${vw.on ? vw.c.done + "/" + vw.c.applicable : "Off"}</span></a>`;
 }
 
-/* Plan setup counts as done once the basics that feed the dashboard and exports are filled in. */
-function setupDone() { return !!(S.org.customer && S.org.lead && S.org.golive); }
+/* Plan setup counts as done once the customer and deployment lead are named and there's a go-live date or a guided setup plan. */
+function setupDone() { return !!(S.org.customer && S.org.lead && (S.org.golive || guideMode())); }
 function sidebarHtml(r) {
   var m = model(), T = m.totals;
   var nav = function (href, icon, label, active, extra) {
-    return html`<a class="nav-item${active ? " active" : ""}" href="${href}" ${active ? raw('aria-current="page"') : ""} data-act="closeNav"><span class="nav-ico">${ico(icon, 19)}</span><span class="nav-text">${label}</span>${extra || ""}</a>`;
+    return html`<a class="nav-item${active ? " active" : ""}" href="${href}" ${active ? raw('aria-current="page"') : ""} title="${label}" aria-label="${label}" data-act="closeNav"><span class="nav-ico">${ico(icon, 19)}</span><span class="nav-text">${label}</span>${extra || ""}</a>`;
   };
   var status;
   if (DEMO) status = html`<div class="status-card status-line" title="You're exploring sample data. Changes aren't saved."><div class="row"><span class="pulse warn"></span><span class="lbl">Sample data</span><span class="when">Not saved</span></div></div>`;
@@ -9687,20 +9872,20 @@ function sidebarHtml(r) {
       <div class="brand-text"><div class="brand-name">Agent 365</div><div class="brand-sub">Sample deployment plan</div></div>
       <button class="collapse-btn" data-act="collapse" aria-label="${P.collapsed ? "Expand sidebar" : "Collapse sidebar"}" title="${P.collapsed ? "Expand sidebar" : "Collapse sidebar"}">${ico("panel", 18)}</button>
     </div>
-    <button class="plan-card" data-act="planMenu" aria-haspopup="menu" aria-label="Plan menu">
+    <button class="plan-card" data-act="planMenu" aria-haspopup="menu" aria-label="Plan menu" title="Plan menu">
       <span class="plan-avatar" aria-hidden="true">${planInitials()}</span>
-      <span class="plan-text"><span class="plan-name" style="display:block">${S.org.customer || "Your organization"}</span><span class="plan-sub" style="display:block">${DEMO ? "Sample plan" : "Agent 365 rollout"}</span></span>
+      <span class="plan-text"><span class="plan-name" style="display:block">${S.org.customer || "Your organization"}</span><span class="plan-sub" style="display:block">${DEMO ? "Sample plan" : trialMode() ? "30-day trial" : "Agent 365 rollout"}</span></span>
       <span class="plan-edit">${ico("chevUD", 16)}</span>
     </button>
-    <button class="search-btn" data-act="palette" aria-label="Search tasks and commands">${ico("search", 18)}<span>Search</span><span class="kbd" aria-hidden="true">${/Mac|iPhone|iPad/.test(navigator.platform || "") ? "\u2318K" : "Ctrl K"}</span></button>
+    <button class="search-btn" data-act="palette" aria-label="Search tasks and commands" title="Search tasks and commands">${ico("search", 18)}<span>Search</span><span class="kbd" aria-hidden="true">${/Mac|iPhone|iPad/.test(navigator.platform || "") ? "\u2318K" : "Ctrl K"}</span></button>
     <div class="side-scroll">
       <div class="nav-label nav-top">Start here</div>
       <nav class="nav" aria-label="Start here">
-        ${nav("#/plan", "sliders", "Plan setup", r.name === "plan", setupDone() ? html`<span class="nav-step ok" title="Customer, deployment lead, and go-live date are set">${ico("check", 12)}Done</span>` : html`<span class="nav-step" title="Add the customer, deployment lead, and go-live date">To do</span>`)}
+        ${nav("#/plan", "sliders", "Plan setup", r.name === "plan", setupDone() ? html`<span class="nav-step ok" title="${guideMode() ? "Guided setup complete. Edit anytime." : "Customer, deployment lead, and go-live date are set"}">${ico("check", 12)}Done</span>` : html`<span class="nav-step" title="${guideMode() ? "Add your organization and deployment lead in Plan setup" : "Add the customer and deployment lead, then run guided setup or set a go-live date"}">To do</span>`)}
       </nav>
       <div class="nav-label nav-top">Track progress</div>
       <nav class="nav" aria-label="Track progress">
-        ${nav("#/", "grid", "Overview", r.name === "dash")}
+        ${nav("#/", "grid", "Overview", r.name === "dash", trialMode() ? html`<span class="nav-count" title="30-day trial quick start">Trial</span>` : "")}
         ${nav("#/tasks", "list", "All tasks", r.name === "tasks", html`<span class="nav-count" title="${T.done} of ${plural(T.applicable, "task")} in your plan done">${T.done}/${T.applicable}</span>`)}
       </nav>
       <div class="nav-label">Workstreams</div>
@@ -9745,13 +9930,17 @@ function demoBanner() {
 
 /* ---------- Dashboard ---------- */
 function ledeHtml() {
+  if (!DEMO && isBlankPlan()) return html`Choose how you'd like to start below. Answer four quick questions for a focused plan, or configure your scope yourself in Plan setup.`;
   var m = model(), T = m.totals, win = P.window;
   var upcoming = m.on.filter(function (vw) { var d = vw.golive ? daysFromToday(vw.golive) : null; return vw.status.id !== "done" && d != null && d >= 0 && d <= win; });
   var late = m.on.filter(function (vw) { var d = vw.golive ? daysFromToday(vw.golive) : null; return vw.status.id !== "done" && d != null && d < 0; });
   var anyDates = m.on.some(function (vw) { return vw.golive; });
   var a;
-  if (T.open === 0 && T.applicable > 0) return html`Everything in scope is complete. Schedule your first monthly governance review and keep an eye on Message center.`;
-  if (upcoming.length) a = html`${plural(upcoming.length, "workstream")} ${upcoming.length === 1 ? "goes" : "go"} live in the next ${win} days.`;
+  if (T.open === 0 && T.applicable > 0) return html`Everything in scope is complete. ${trialMode() ? "Capture your readout evidence and choose Move to rollout when you're ready." : "Schedule your first monthly governance review and keep an eye on Message center."}`;
+  if (trialMode()) {
+    var now = trialNow();
+    a = html`${now ? now.text + ". " : ""}Your trial plan dates each task by week.`;
+  } else if (upcoming.length) a = html`${plural(upcoming.length, "workstream")} ${upcoming.length === 1 ? "goes" : "go"} live in the next ${win} days.`;
   else if (late.length) a = html`${plural(late.length, "workstream")} ${late.length === 1 ? "has" : "have"} passed ${late.length === 1 ? "its" : "their"} go-live date.`;
   else if (!anyDates) a = html`No go-live dates are set yet.`;
   else a = html`Nothing goes live in the next ${win} days.`;
@@ -9771,19 +9960,40 @@ function ledeHtml() {
   return html`${a}${b}${c}`;
 }
 
-function isBlankPlan() { return !S.org.customer && !S.org.lead && !Object.keys(S.tasks).length && !Object.keys(S.scope).length && !S.custom.length; }
+function isBlankPlan() {
+  return !S.org.customer && !S.org.lead && !S.org.golive && !guideMode() && !featMode()
+    && !Object.keys(S.pillars || {}).length && !Object.keys(S.tasks).length
+    && !Object.keys(S.scope).length && !S.custom.length;
+}
 
 function welcomeHtml() {
   if (DEMO || !isBlankPlan()) return html``;
-  return html`<section class="bezel" aria-label="Get started" style="margin-bottom:22px"><div class="card welcome-card">
-    <div><div class="eyebrow accent">${ico("sparkle", 16)}Start here</div><h2>Set up your Agent 365 rollout</h2></div>
-    <ol class="steps">
-      <li><b>Name your plan.</b> Add your organization and deployment lead.</li>
-      <li><b>Choose agent types.</b> Turn on the kinds of agents you run.</li>
-      <li><b>Choose pillars or features.</b> Start with Management to see every agent and its signals, then turn on Governance, Security, and Business Value. Or choose specific features, such as Conditional Access or AI spend controls, to get just the tasks they need.</li>
-      <li><b>Follow the onboarding order.</b> Work through steps 1 to 11, Required tasks first, starting with licenses and roles.</li>
-    </ol>
-    <div class="actions"><a class="btn btn-primary" href="#/plan">Set up plan${ico("arrowR", 16)}</a><button class="btn" data-act="demo">Explore sample data</button></div>
+  return html`<section class="bezel" aria-label="Get started" style="margin-bottom:22px"><div class="card welcome-fork">
+    <div class="welcome-fork-head">
+      <div class="eyebrow accent">${ico("sparkle", 16)}Start here</div>
+      <h2>How do you want to set up your plan?</h2>
+      <p>Every organization starts in a different place. Pick the path that fits. You can change any setting later, and everything you record is kept.</p>
+    </div>
+    <div class="fork-grid">
+      <div class="fork-opt is-rec">
+        <div>
+          <div class="fork-opt-top"><h3>Guide me</h3>${chip("Recommended", "green")}</div>
+          <p>Answer four plain-language questions: whether you're running a 30-day trial, piloting, rolling out, or adding a capability, which agents you run, and what you want to prove first. Get a focused plan right away.</p>
+        </div>
+        <div><button class="btn btn-primary" data-act="guideOpen">Start guided setup${ico("arrowR", 16)}</button></div>
+      </div>
+      <div class="fork-opt">
+        <div>
+          <div class="fork-opt-top"><h3>Configure myself</h3></div>
+          <p>Go straight to Plan setup to pick your agent types, pillars, specific features, plan depth, owners, and target dates directly.</p>
+        </div>
+        <div><button class="btn" data-act="guideSkip">Open Plan setup${ico("arrowR", 16)}</button></div>
+      </div>
+    </div>
+    <div class="fork-foot">
+      <span>Want to see a completed rollout before you start?</span>
+      <button class="btn btn-sm" data-act="demo">${ico("eye", 15)}Explore sample data</button>
+    </div>
   </div></section>`;
 }
 
@@ -9794,16 +10004,16 @@ function waveTiles(m) {
 }
 function pillarsCardHtml() {
   var m = model(), off = PILLARS.filter(function (p) { return !pillarOn(p.id); });
-  var sub = featMode() ? "Your plan is scoped by feature, so each pillar counts the tasks your chosen features need." : off.length ? pillarNames(off) + (off.length === 1 ? " is" : " are") + " off, so " + (off.length === 1 ? "its" : "their") + " tasks aren't in your plan." : "Every pillar is in your plan.";
+  var sub = trialMode() ? "Your plan follows the trial track, so each pillar counts its trial tasks." : featMode() ? "Your plan is scoped by feature, so each pillar counts the tasks your chosen features need." : off.length ? pillarNames(off) + (off.length === 1 ? " is" : " are") + " off, so " + (off.length === 1 ? "its" : "their") + " tasks aren't in your plan." : "Every pillar is in your plan.";
   return html`<section class="bezel onb-wrap" aria-labelledby="pilHead"><div class="card onb-card">
-    <div class="side-head"><div><h2 id="pilHead">Readiness by pillar</h2><p>${sub} Select a pillar to see its tasks.</p></div>${featMode() ? "" : html`<a class="btn btn-sm" href="#/plan#pillars">Choose pillars</a>`}</div>
+    <div class="side-head"><div><h2 id="pilHead">Readiness by pillar</h2><p>${sub} Select a pillar to see its tasks.</p></div>${featMode() || trialMode() ? "" : html`<a class="btn btn-sm" href="#/plan#pillars">Choose pillars</a>`}</div>
     <div class="part-grid pil-tiles">${PILLARS.map(function (p) { var c = m.pillarC[p.id];
       if (!pillarOn(p.id)) return html`<a class="part-tile is-off" href="#/plan#pillars" aria-label="${p.name} is off. Turn it on in Plan setup."><span class="pdot lg" data-p="${p.id}" aria-hidden="true"></span><span class="pt-txt"><b>${p.name}</b><span>Off \u00B7 turn on in Plan setup</span></span><span class="pt-num"></span>${ptTrack(c)}</a>`;
       return html`<button class="part-tile" data-act="openPillar" data-pillar="${p.id}" aria-label="${p.name}: ${c.done} of ${c.n} tasks done"><span class="pdot lg" data-p="${p.id}" aria-hidden="true"></span><span class="pt-txt"><b>${p.name}</b><span>${c.req ? c.reqDone + " of " + c.req + " required done" : "No required tasks"}</span></span><span class="pt-num">${c.done}/${c.n}</span>${ptTrack(c)}</button>`; })}</div>
   </div></section>`;
 }
 function featuresCardHtml() {
-  if (!featMode()) return "";
+  if (!featMode() || trialMode()) return "";
   var m = model(), list = FEATURES.filter(function (f) { return featOn(f.id); });
   return html`<section class="bezel onb-wrap" aria-labelledby="featHead"><div class="card onb-card">
     <div class="side-head"><div><h2 id="featHead">Readiness by feature</h2><p>Your plan is scoped to ${plural(list.length, "feature")}. Each count includes the prerequisite tasks the feature needs, so a shared task counts toward every feature it supports. Select a feature to see its tasks.</p></div><a class="btn btn-sm" href="#/plan#features">Choose features</a></div>
@@ -9846,7 +10056,7 @@ function kpiStatsHtml(m) {
     return html`<button class="stat ${cls}" type="button" data-act="${act}" ${raw(attrs)} title="${title}"><span class="eyebrow">${label}</span><b>${val}</b></button>`;
   }
   return html`<div class="stats" role="group" aria-label="Key numbers">
-    ${st(gl && dd < 0 ? "blocked" : "", "To go-live", goVal, "gotoPlan", "", gl ? "Target go-live " + fmtDate(gl, true) + ". Change it in Plan setup." : "Set a target go-live date in Plan setup")}
+    ${st(gl && dd < 0 ? "blocked" : "", trialMode() ? "Trial ends" : "To go-live", goVal, "gotoPlan", "", gl ? (trialMode() ? "Trial ends " : "Target go-live ") + fmtDate(gl, true) + ". Change it in Plan setup." : "Set a target go-live date in Plan setup")}
     ${st(T.blocked ? "blocked" : "zero", "Blocked", T.blocked, "statFilter", 'data-k="status" data-v="blocked"', "Show blocked tasks")}
     ${st(T.overdue ? "doing" : "zero", "Overdue", T.overdue, "statFilter", 'data-k="due" data-v="overdue"', "Show overdue tasks")}
     ${st(T.unowned ? "" : "zero", "Needs owner", T.unowned, "statFilter", 'data-k="owner" data-v="(none)"', "Show open tasks without an owner")}
@@ -9855,7 +10065,7 @@ function kpiStatsHtml(m) {
 function viewDash() {
   var m = model(), T = m.totals, d = progressDelta(), next = m.next[0];
   var name = firstName(S.org.lead), reqPct = T.req ? T.reqDone / T.req * 100 : 0;
-  var cta = next
+  var cta = (!DEMO && isBlankPlan()) ? html`` : next
     ? html`<button class="btn btn-primary" data-act="focusTask" data-key="${next.key}">Continue ${m.byId[next.wsId].def.name}${ico("arrowR", 16)}</button>`
     : html`<button class="btn btn-primary" data-act="exportXlsx">Export report${ico("download", 16)}</button>`;
   var aria = T.done + " of " + T.applicable + " tasks completed, " + T.doing + " in progress, " + T.blocked + " blocked, " + T.todo + " not started";
@@ -9865,18 +10075,19 @@ function viewDash() {
     ${demoBanner()}
     <section class="hero">
       <div class="hero-text"><h1>${greeting()}${name ? ", " + name : ""}</h1><p class="lede">${ledeHtml()}</p></div>
-      <div class="hero-actions">
+      ${(!DEMO && isBlankPlan()) ? "" : html`<div class="hero-actions">
         <div class="sort has-lead"><span class="lead">${ico("calendar", 17)}</span><select data-f="window" data-fk="win" aria-label="Look-ahead window">${[7, 14, 30, 90].map(function (n) { return html`<option value="${n}" ${P.window === n ? raw("selected") : ""}>Next ${n} days</option>`; })}</select>${ico("chevD", 16)}</div>
         ${cta}
-      </div>
+      </div>`}
     </section>
     ${welcomeHtml()}
+    ${trialMode() ? trialSectionHtml() : ""}
     <section class="bezel" aria-label="Deployment readiness">
       <div class="card kpi${anim ? " anim" : ""}">
         <div class="kpi-main">
-          <div class="eyebrow">Go-live readiness</div>
+          <div class="eyebrow">${trialMode() ? "Trial readiness" : "Go-live readiness"}</div>
           <div class="kpi-num" aria-label="${pctText(reqPct)} percent"><span id="kpiNum" data-to="${reqPct}">${pctText(reqPct)}</span><small>%</small></div>
-          <div class="kpi-delta"><span>${T.reqDone} of ${T.req} required tasks done${(function () { if (featMode()) return " \u00B7 " + plural(S.features.length, "feature") + " chosen"; var l = PILLARS.filter(function (p) { return !pillarOn(p.id); }); return l.length ? " \u00B7 " + pillarNames(l) + " off" : ""; })()}</span></div>
+          <div class="kpi-delta"><span>${T.reqDone} of ${T.req} required tasks done${(function () { if (trialMode()) return " \u00B7 30-day trial (" + plural((S.guide.goals || []).length, "goal") + ")"; if (featMode()) return " \u00B7 " + plural(S.features.length, "feature") + " chosen"; var l = PILLARS.filter(function (p) { return !pillarOn(p.id); }); return l.length ? " \u00B7 " + pillarNames(l) + " off" : ""; })()}</span></div>
         </div>
         <div class="kpi-side">
           ${kpiStatsHtml(m)}
@@ -9890,7 +10101,7 @@ function viewDash() {
     </section>
     ${featuresCardHtml()}
     ${pillarsCardHtml()}
-    ${onboardingHtml()}
+    ${trialMode() ? "" : onboardingHtml()}
     <div class="dash-grid">
       <div class="col-main">
         <section class="bezel" aria-labelledby="wsHead"><div class="card ws-card">${wsCardHtml()}</div></section>
@@ -10125,6 +10336,7 @@ function groupTasks(tasks, by) {
     else if (by === "stage") { if (t.stage && STAGE_BY_ID[t.stage]) { var sg = STAGE_BY_ID[t.stage]; id = "s" + sg.order; title = "Observability \u00B7 " + sg.name; blurb = sg.blurb; order = sg.order; } else { var po = PILLAR_BY_ID[t.pillar]; id = "x" + po.order; title = po.name; blurb = (pillarOn(t.pillar) ? "" : "Off \u00B7 ") + po.blurb; order = po.id === "foundation" ? -1 : 10 + po.order; } }
     else if (by === "team") { var tm = TEAM_BY_ID[t.team]; id = "t" + tm.order; title = tm.name; blurb = tm.where; order = tm.order; }
     else if (by === "pri") { id = t.pri; title = t.pri; order = PRIORITIES.indexOf(t.pri); }
+    else if (by === "trial") { if (t.trialWeek != null && TRIAL_WEEKS[t.trialWeek]) { var tw = TRIAL_WEEKS[t.trialWeek], td = trialDue(tw.n); id = "tr" + tw.n; title = tw.name; blurb = (td ? "By " + fmtDate(td) + " \u00B7 " : "") + tw.blurb; order = tw.n; } else { id = "tr9"; title = "Added to your trial"; blurb = "Custom tasks and extra tasks you brought into your trial plan."; order = 9; } }
     else if (by === "step") { var ob = ONB_BY_N[t.step]; id = "s" + (t.step || 99); title = ob ? "Step " + ob.n + ": " + ob.name : "Your own tasks"; blurb = ob ? ob.blurb : ""; order = t.step || 99; }
     else if (by === "owner") { id = t.effOwner || "\u0000"; title = t.effOwner || "Unassigned"; order = t.effOwner ? 1 : 0; }
     else if (by === "due") { var b = dueBucket(t); id = b[0]; title = b[1]; order = 0; }
@@ -10145,6 +10357,7 @@ function taskRow(t, ctx) {
   sub.push(html`<span>${t.role}</span>`);
   if (ctx.showWs) sub.push(html`<span>${t.wsName}</span>`);
   if (t.step && ONB_BY_N[t.step]) sub.push(html`<span>Step ${t.step}</span>`);
+  if (!t.due && t.trialWeek != null && t.effDue) sub.push(html`<span>Target ${fmtDate(t.effDue)}</span>`);
   if (t.req) sub.push(html`<span class="req">Requires ${t.req}</span>`);
   var meta = sub.map(function (x, i) { return i ? html`<span class="sep" aria-hidden="true">\u00B7</span>${x}` : x; });
   var lastUpd = t.updated ? "Updated " + agoText(t.updated) : "";
@@ -10153,7 +10366,7 @@ function taskRow(t, ctx) {
     <button class="check" role="checkbox" aria-checked="${String(t.status === "done")}" aria-label="Mark complete: ${t.title}" data-act="toggleDone" data-key="${t.key}" data-fk="ck:${t.key}">${t.status === "done" ? ico("check", 15) : ""}</button>
     <div class="task-main">
       <div class="t-title"><button class="txt" data-act="toggleOpen" data-key="${t.key}" aria-expanded="${String(open)}" aria-controls="${did}" data-fk="tt:${t.key}">${t.title}</button>
-        ${t.pri !== t.basePri && !t.custom ? html`<span title="${optInBoost(t.platforms) ? "Recommended because an agent type it applies to is turned on in Plan setup" : "Recommended because a feature you chose in Plan setup includes it"}">${priChip(t.pri)}</span>` : priChip(t.pri)}${pillarChip(t)}${t.preview ? html`<span class="chip chip-violet">Preview</span>` : ""}${t.custom ? html`<span class="chip chip-blue">Custom</span>` : ""}${t.pillarOff ? html`<span class="chip chip-gray chip-dashed" title="Turn this pillar on under Plan setup, Pillars, to add its tasks to your plan">Pillar off</span>` : ""}${t.featOff ? html`<span class="chip chip-gray chip-dashed" title="Choose a feature that includes this task under Plan setup, Features, to add it to your plan">Not in chosen features</span>` : ""}${t.platOff ? html`<span class="chip chip-gray chip-dashed" title="Turn on this agent type in Plan setup to include this task">Platform not in scope</span>` : ""}${t.levelOff ? html`<span class="chip chip-gray chip-dashed" title="${t.hidden ? "Add this priority under Plan setup, Plan depth, or set a status to add just this task" : "Kept in your plan because it has a status, owner, or due date"}">Outside plan depth</span>` : ""}</div>
+        ${t.pri !== t.basePri && !t.custom ? html`<span title="${optInBoost(t.platforms) ? "Recommended because an agent type it applies to is turned on in Plan setup" : "Recommended because a feature you chose in Plan setup includes it"}">${priChip(t.pri)}</span>` : priChip(t.pri)}${pillarChip(t)}${t.preview ? html`<span class="chip chip-violet">Preview</span>` : ""}${t.trialWeek != null && TRIAL_WEEKS[t.trialWeek] ? html`<span class="chip chip-blue">${TRIAL_WEEKS[t.trialWeek].short}</span>` : ""}${t.trialOff && !t.hidden ? html`<span class="chip chip-blue" title="Added to your trial because it has a status, owner, or due date">Added to trial</span>` : ""}${t.custom ? html`<span class="chip chip-blue">Custom</span>` : ""}${t.trialOff && t.hidden ? html`<span class="chip chip-gray chip-dashed" title="Outside the trial quick start. Set a status, owner, or due date to add it to your plan.">Not in trial</span>` : ""}${t.pillarOff ? html`<span class="chip chip-gray chip-dashed" title="Turn this pillar on under Plan setup, Pillars, to add its tasks to your plan">Pillar off</span>` : ""}${t.featOff ? html`<span class="chip chip-gray chip-dashed" title="Choose a feature that includes this task under Plan setup, Features, to add it to your plan">Not in chosen features</span>` : ""}${t.platOff ? html`<span class="chip chip-gray chip-dashed" title="Turn on this agent type in Plan setup to include this task">Platform not in scope</span>` : ""}${t.levelOff ? html`<span class="chip chip-gray chip-dashed" title="${t.hidden ? "Add this priority under Plan setup, Plan depth, or set a status to add just this task" : "Kept in your plan because it has a status, owner, or due date"}">Outside plan depth</span>` : ""}</div>
       <div class="task-meta">${meta}</div>
     </div>
     <div class="task-ctl">
@@ -10231,8 +10444,21 @@ function resultsHtml(key) {
   var act = activeFilters(f);
   var inPlan = function (x) { return x.status !== "na"; }, bIn = base.filter(inPlan).length, lIn = list.filter(inPlan).length, lNa = list.length - lIn;
   var note = html`<p class="count-note" style="margin:0 0 10px" aria-live="polite">Showing <b>${lIn}</b> of ${plural(bIn, "task")} in your plan${lNa ? html`, plus ${lNa} marked Not applicable` : ""}${act.length ? html` \u00B7 ${act.join(", ")} \u00B7 <button class="link-btn link-u" data-act="clearFilters" data-view="${key}">Clear filters</button>` : ""}</p>`;
-  var hidHtml = hidList.length ? html`<div class="task-list hidden-list"><div class="phase-head"><h2>Not in your plan</h2><span class="blurb">Tasks outside your plan depth, for agent types you don't use, in pillars you turned off, or outside the features you chose. These don't count toward readiness. Set a status to add one, or turn its pillar on.</span><span class="ph-count">${hidList.length}</span></div>${hidList.map(function (t) { return taskRow(t, { showWs: ctx.showWs, showPhase: true }); })}</div>` : "";
-  return html`${note}${list.length || !hidList.length ? taskGroupsHtml(list, f, ctx) : ""}${hidHtml}`;
+  var hidBlurb = trialMode() ? "Tasks outside your trial quick start or for agent types you don't use. These don't count toward readiness. Set a status, owner, or due date to add any task to your trial." : "Tasks outside your plan depth, for agent types you don't use, in pillars you turned off, or outside the features you chose. These don't count toward readiness. Set a status to add one, or turn its pillar on.";
+  var hidHtml = hidList.length ? html`<div class="task-list hidden-list"><div class="phase-head"><h2>Not in your plan</h2><span class="blurb">${hidBlurb}</span><span class="ph-count">${hidList.length}</span></div>${hidList.map(function (t) { return taskRow(t, { showWs: ctx.showWs, showPhase: true }); })}</div>` : "";
+  var mainHtml = "";
+  if (list.length) mainHtml = taskGroupsHtml(list, f, ctx);
+  else if (!hidList.length) {
+    if (!base.length && hid.length && !f.showHidden) {
+      var wsTitle = key === "tasks" ? "No tasks are in your current plan" : "No tasks from " + WS_BY_ID[key.slice(3)].name + " are in your current plan";
+      var wsText = trialMode()
+        ? "Your current trial goals don't include tasks from this workstream, or its agent type is off. Show its " + plural(hid.length, "task") + " below to add any task to your trial, or change your trial goals."
+        : "Tasks here are currently outside your chosen pillars, features, agent types, or plan depth. Show the " + plural(hid.length, "task") + " not in your plan to add individual ones, or adjust your scope in Plan setup.";
+      var wsBtns = html`<div class="empty-actions"><button type="button" class="btn btn-sm btn-primary" data-act="showHiddenTasks" data-view="${key}">Show ${plural(hid.length, "task")} not in plan</button>${trialMode() ? html`<button type="button" class="btn btn-sm" data-act="guideOpen" data-n="3">Change trial goals</button>` : html`<a class="btn btn-sm" href="#/plan">Adjust Plan setup</a>`}</div>`;
+      mainHtml = html`<div class="task-list">${emptyState(wsTitle, wsText, wsBtns)}</div>`;
+    } else mainHtml = taskGroupsHtml(list, f, ctx);
+  }
+  return html`${note}${mainHtml}${hidHtml}`;
 }
 
 function toolbarHtml(key) {
@@ -10242,6 +10468,7 @@ function toolbarHtml(key) {
   var groupOpts = isAll
     ? [["step", "Group by step"], ["pillar", "Group by pillar"], ["stage", "Group by observability stage"], ["team", "Group by team"], ["ws", "Group by workstream"], ["pri", "Group by priority"], ["status", "Group by status"], ["owner", "Group by owner"], ["none", "No grouping"]]
     : [["step", "Group by step"], ["pillar", "Group by pillar"], ["stage", "Group by observability stage"], ["team", "Group by team"], ["pri", "Group by priority"], ["status", "Group by status"], ["none", "No grouping"]];
+  if (trialMode()) groupOpts.unshift(["trial", "Group by trial week"]);
   var nMore = [isAll && f.ws, f.role, f.team, isAll && f.due, f.hideDone, f.hidePreview, f.showHidden].filter(Boolean).length;
   var teams = TEAMS.filter(function (x) { return base.some(function (t) { return t.team === x.id; }); });
   return html`<div class="toolbar" role="search" data-view="${key}">
@@ -10253,7 +10480,7 @@ function toolbarHtml(key) {
       ${selectHtml("pri", "Priority", [["", "All priorities"]].concat(PRIORITIES.filter(function (p) { return levelOn(p) || base.some(function (t) { return t.pri === p; }); }).map(function (p) { return [p, p]; })), f.pri)}
       ${isAll ? selectHtml("step", "Onboarding step", [["", "All steps"]].concat(ONBOARDING.map(function (s) { return [String(s.n), "Step " + s.n + ": " + s.name]; })), f.step) : ""}
       ${selectHtml("pillar", "Pillar", [["", "All pillars"]].concat(PILLARS.map(function (p) { return [p.id, p.name + (pillarOn(p.id) ? "" : " (Off)")]; })), f.pillar)}
-      ${selectHtml("feat", "Feature", [["", "All features"]].concat(FEATURES.filter(function (x) { return !featMode() || featOn(x.id) || f.feat === x.id; }).map(function (x) { return [x.id, x.name]; })), f.feat, "sel-role")}
+      ${selectHtml("feat", "Feature", [["", "All features"]].concat(FEATURES.filter(function (x) { return !featMode() || trialMode() || featOn(x.id) || f.feat === x.id; }).map(function (x) { return [x.id, x.name]; })), f.feat, "sel-role")}
       ${selectHtml("status", "Status", [["", "Any status"]].concat(STATUSES.map(function (s) { return [s.id, s.name]; })), f.status)}
       ${isAll ? selectHtml("owner", "Owner", [["", "Any owner"], ["(none)", "Unassigned"]].concat(owners.map(function (o) { return [o, o]; })), f.owner) : ""}
       ${selectHtml("group", "Group tasks", groupOpts, f.group)}
@@ -10277,6 +10504,7 @@ function viewWs(id) {
   var pct = c.applicable ? Math.round(c.done / c.applicable * 100) : 0;
   return html`
     ${demoBanner()}
+    ${trialContextBarHtml()}
     <header class="page-head">
       <div>
         <div class="eyebrow">${w.code} ${chip(st.label, st.tone)}</div>
@@ -10303,6 +10531,7 @@ function viewTasks() {
   var m = model(), T = m.totals;
   return html`
     ${demoBanner()}
+    ${trialContextBarHtml()}
     <header class="hero">
       <div class="hero-text"><h1>All tasks</h1><p class="lede">${plural(T.applicable, "task")} in your plan across ${plural(m.on.length, "workstream")}: ${T.done} done and ${T.open} open, ${T.req - T.reqDone} of them required.${T.unowned ? html` <strong>${plural(T.unowned, "task")} ${T.unowned === 1 ? "needs" : "need"} an owner</strong>${T.overdue ? html`, ${T.overdue} overdue` : ""}.` : html` Every open task has an owner.`}</p></div>
       <div class="hero-actions"><button class="btn" data-act="exportMenu" aria-haspopup="menu">${ico("download", 16)}Export</button></div>
@@ -10330,13 +10559,18 @@ function featRowHtml(f) {
     if (also.length) bits.push("Turns on " + andList(also));
   }
   if (pv.more) bits.push(plural(pv.more, "more task") + " if you turn on " + pv.gated.map(function (p) { return p.name; }).join(", ").replace(/, ([^,]*)$/, " or $1"));
-  return html`<div class="plat"><button class="switch" role="switch" aria-checked="${String(on)}" aria-label="Plan for ${f.name}" data-act="setFeature" data-id="${f.id}" data-fk="fe:${f.id}"></button><div><b>${f.name}</b><span>${f.blurb}</span><span class="feat-n">${bits.join(" \u00B7 ")}</span></div></div>`;
+  return html`<div class="plat"><button class="switch" role="switch" aria-checked="${String(on)}" aria-label="Plan for ${f.name}" data-act="setFeature" data-id="${f.id}" data-fk="fe:${f.id}" ${trialMode() ? raw("disabled") : ""}></button><div><b>${f.name}</b><span>${f.blurb}</span><span class="feat-n">${bits.join(" \u00B7 ")}</span></div></div>`;
 }
 function viewPlan() {
   var m = model(), mt = S.metrics;
-  return html`
-    ${demoBanner()}
-    <header class="hero"><div class="hero-text"><h1>Plan setup</h1><p class="lede">Start here. Name your rollout, choose the agent types you use, the pillars or features your plan covers, and your plan depth, and set owners and dates. Everything here feeds the dashboard and your exports.</p></div></header>
+  var sampleBtn = DEMO
+    ? html`<button type="button" class="btn" data-act="exitDemo">${ico("eye", 16)}Exit sample data</button>`
+    : html`<button type="button" class="btn" data-act="demo">${ico("eye", 16)}Explore sample data</button>`;
+  var head = html`${demoBanner()}
+    <header class="hero"><div class="hero-text"><h1>Plan setup</h1><p class="lede">Start here. Use guided setup to answer four quick questions, or configure your agent types, pillars, features, plan depth, owners, and dates yourself. Everything here feeds the dashboard and your exports.</p></div><div class="hero-actions">${sampleBtn}</div></header>
+    ${guideCardHtml()}`;
+  if (UI.guide) return html`${head}<div class="guide-manual-bar"><span>Prefer to configure every section yourself instead?</span><button type="button" class="btn btn-sm" data-act="guideClose">Switch to manual setup</button></div>`;
+  return html`${head}
     <section>
       <div class="section-head"><div><h2>Plan details</h2><p>These appear on your dashboard and in every export.</p></div></div>
       <div class="bezel"><div class="card form-card"><div class="form-grid">
@@ -10355,15 +10589,16 @@ function viewPlan() {
     </section>
     <section class="section" id="pillars">
       <div class="section-head"><div><h2>Pillars</h2><p>Every task belongs to one pillar, so the counts add up to your plan. Turn on the pillars your plan covers, and the task count updates as you switch. Foundation is always on. Turning a pillar off takes its tasks out of your plan and keeps everything recorded on them.</p></div></div>
-      ${featMode() ? html`<div class="off-note feat-note">${ico("info", 18)}<span>You're planning by feature, so pillar switches are paused and each pillar shows the tasks your chosen features need. Your pillar choices are kept for when you clear the features.</span><a class="btn btn-sm" href="#/plan#features">Review features</a></div>` : ""}
+      ${trialMode() ? trialPausedNote() : featMode() ? html`<div class="off-note feat-note">${ico("info", 18)}<span>You're planning by feature, so pillar switches are paused and each pillar shows the tasks your chosen features need. Your pillar choices are kept for when you clear the features.</span><a class="btn btn-sm" href="#/plan#features">Review features</a></div>` : ""}
       <div class="bezel"><div class="card form-card"><div class="plat-grid pil-grid">
         ${PILLARS.map(function (p) { var on = pillarOn(p.id), c = m.pillarC[p.id], add = on ? [] : pillarAdds(m, p.id), rec = add.filter(function (t) { return t.has; }).length;
           var more = on ? "" : " Turn on to add " + plural(add.length, "task") + (rec ? ", " + rec + " with progress recorded" : "") + ".";
-          return html`<div class="plat${on ? "" : " is-off"}"><button class="switch" role="switch" aria-checked="${String(on)}" aria-label="${p.locked ? p.name + " is always on" : "Include " + p.name + " tasks"}" data-act="setPillar" data-id="${p.id}" data-v="${on ? "off" : "1"}" data-fk="pl:${p.id}" ${p.locked || featMode() ? raw("disabled") : ""}></button><div><b><span class="pdot" data-p="${p.id}" aria-hidden="true"></span>${p.name} \u00B7 ${on ? plural(c.n, "task") : "Off"}</b><span>${p.hint}${more}</span></div></div>`; })}
-      </div><p class="depth-total">Your plan has <b>${m.totals.applicable}</b> tasks, and <b>${m.totals.req}</b> of them are required for go-live.</p></div></div>
+          return html`<div class="plat${on ? "" : " is-off"}"><button class="switch" role="switch" aria-checked="${String(on)}" aria-label="${p.locked ? p.name + " is always on" : "Include " + p.name + " tasks"}" data-act="setPillar" data-id="${p.id}" data-v="${on ? "off" : "1"}" data-fk="pl:${p.id}" ${p.locked || featMode() || trialMode() ? raw("disabled") : ""}></button><div><b><span class="pdot" data-p="${p.id}" aria-hidden="true"></span>${p.name} \u00B7 ${on ? plural(c.n, "task") : "Off"}</b><span>${p.hint}${more}</span></div></div>`; })}
+      </div><p class="depth-total">Your plan has <b>${m.totals.applicable}</b> tasks, and <b>${m.totals.req}</b> of them are required for ${trialMode() ? "your trial" : "go-live"}.</p></div></div>
     </section>
     <section class="section" id="features">
       <div class="section-head"><div><h2>Features</h2><p>Plan for specific capabilities instead of whole pillars. Choose the features you want to enable, and your plan narrows to the tasks they need, including prerequisites from other pillars, plus the Foundation tasks every feature relies on. A chosen feature's Optional tasks count as Recommended. Leave every feature off to plan by pillar.</p></div></div>
+      ${trialMode() ? trialPausedNote() : depthWarnHtml()}
       <div class="bezel"><div class="card form-card">
         <div class="feat-grid">${PILLARS.filter(function (p) { return !p.locked; }).map(function (p) { var pid = p.id;
           return html`<div class="feat-col"><h3><span class="pdot" data-p="${pid}" aria-hidden="true"></span>${PILLAR_BY_ID[pid].name}</h3>${FEATURES.filter(function (f) { return f.pillar === pid; }).map(featRowHtml)}</div>`; })}</div>
@@ -10372,9 +10607,10 @@ function viewPlan() {
     </section>
     <section class="section" id="depth">
       <div class="section-head"><div><h2>Plan depth</h2><p>Required tasks gate go-live and are always included. Recommended tasks complete an enterprise baseline. Optional tasks add depth for specific needs. Tasks that already have a status, owner, or due date stay in your plan whatever you choose.</p></div></div>
+      ${trialMode() ? trialPausedNote() : depthWarnHtml()}
       <div class="bezel"><div class="card form-card"><div class="plat-grid">
-        ${PRIORITIES.map(function (p) { var on = levelOn(p), n = m.levelCounts[p]; return html`<div class="plat"><button class="switch" role="switch" aria-checked="${String(on)}" aria-label="Include ${p} tasks" data-act="levelToggle" data-id="${p}" data-fk="lv:${p}" ${p === "Required" ? raw("disabled") : ""}></button><div><b>${p} \u00B7 ${plural(n, "task")}</b><span>${LEVEL_INFO[p]}</span></div></div>`; })}
-      </div><p class="depth-total">Your plan has <b>${m.totals.applicable}</b> tasks, and <b>${m.totals.req}</b> of them are required for go-live.</p></div></div>
+        ${PRIORITIES.map(function (p) { var on = levelOn(p), n = m.levelCounts[p]; return html`<div class="plat"><button class="switch" role="switch" aria-checked="${String(on)}" aria-label="Include ${p} tasks" data-act="levelToggle" data-id="${p}" data-fk="lv:${p}" ${p === "Required" || trialMode() ? raw("disabled") : ""}></button><div><b>${p} \u00B7 ${plural(n, "task")}</b><span>${LEVEL_INFO[p]}</span></div></div>`; })}
+      </div><p class="depth-total">Your plan has <b>${m.totals.applicable}</b> tasks, and <b>${m.totals.req}</b> of them are required for ${trialMode() ? "your trial" : "go-live"}.</p></div></div>
     </section>
     <section class="section">
       <div class="section-head"><div><h2>Scope and ownership</h2><p>Name an accountable owner for each workstream and set its go-live date. Tasks inherit the workstream owner unless you assign one. Custom agents and Shadow agents follow your agent types.</p></div></div>
@@ -10424,6 +10660,289 @@ function viewPlan() {
     ${ownersDatalist()}`;
 }
 
+/* ---------- Guided setup and trial quick start ---------- */
+var GUIDE_STEPS = ["Where you are", "Your agents", "Your goals", "Lead and dates", "Review"];
+function guideMode() { return (S.guide && S.guide.mode) || ""; }
+function trialMode() { return guideMode() === "trial"; }
+function shiftISO(s, n) { var d = parseISO(s); if (!d) return ""; d.setDate(d.getDate() + n); return isoOf(d); }
+/* The trial track for a set of goals: task key -> week (0 to 4). No goals means the recommended start. */
+function trialMap(goals) {
+  var out = {};
+  function add(list, wk) { (list || []).forEach(function (k) { if (TASK_DEF[k] && (out[k] == null || out[k] > wk)) out[k] = wk; }); }
+  Object.keys(TRIAL_BASE).forEach(function (wk) { add(TRIAL_BASE[wk], +wk); });
+  (goals && goals.length ? goals : STARTER_GOALS).forEach(function (id) { var g = GOAL_BY_ID[id]; if (g) Object.keys(g.trial).forEach(function (wk) { add(g.trial[wk], +wk); }); });
+  return out;
+}
+function trialEnd(g) { g = g || S.guide || {}; return g.start ? shiftISO(g.start, TRIAL_DAYS) : ""; }
+function trialDue(wk) { var s = S.guide && S.guide.start; return s && TRIAL_WEEKS[wk] ? shiftISO(s, TRIAL_WEEKS[wk].day) : ""; }
+function trialNow() {
+  var s = S.guide && S.guide.start; if (!s) return null;
+  var since = -daysFromToday(s);
+  if (since < 0) return { wk: 0, before: true, text: "Starts in " + plural(-since, "day") };
+  var day = since + 1;
+  if (day > TRIAL_DAYS) return { wk: 4, over: true, text: "Trial ended " + fmtDate(trialEnd(), true) };
+  return { wk: day <= 7 ? 1 : day <= 14 ? 2 : day <= 21 ? 3 : 4, day: day, text: "Day " + day + " of " + TRIAL_DAYS };
+}
+function goalReady(goal, plats) { return !goal.types || goal.types.some(function (id) { return plats[id]; }); }
+function goalTrialCount(goal, plats) {
+  var n = 0; Object.keys(goal.trial).forEach(function (wk) { goal.trial[wk].forEach(function (k) { var d = TASK_DEF[k], pl = d ? d.t.platforms || [] : []; if (d && (!pl.length || pl.some(function (p) { return plats[p]; }))) n++; }); });
+  return n;
+}
+function featuresForGoals(goals) {
+  var on = {}; goals.forEach(function (id) { var g = GOAL_BY_ID[id]; if (g) g.features.forEach(function (f) { on[f] = 1; }); });
+  return FEATURES.filter(function (f) { return on[f.id]; }).map(function (f) { return f.id; });
+}
+function withRecommended(levels) { var l = (levels || DEFAULT_LEVELS).slice(); if (l.indexOf("Recommended") < 0) l.push("Recommended"); return PRIORITIES.filter(function (p) { return p === "Required" || l.indexOf(p) >= 0; }); }
+
+/* Write the guided setup answers into a plan. Statuses, owners, notes, and custom tasks are never touched. */
+function applyGuideTo(st, g) {
+  var goals = (g.goals || []).filter(function (id) { return GOAL_BY_ID[id] && goalReady(GOAL_BY_ID[id], g.plats); });
+  st.org.customer = str(g.customer, 120).trim(); st.org.lead = str(g.lead, 80).trim();
+  PLATFORMS.forEach(function (p) {
+    if (p.locked) return;
+    var on = !!g.plats[p.id], def = typeDefault(p) === "1", cur = st.platforms[p.id];
+    if (on && cur === "2") return;
+    if (on === def) delete st.platforms[p.id]; else st.platforms[p.id] = on ? "1" : "off";
+  });
+  st.guide = { mode: g.mode, goals: [], stage: "", start: "" };
+  if (g.mode === "trial") {
+    st.guide.goals = (goals.length ? goals : STARTER_GOALS).slice(0, 3);
+    st.guide.start = isoOrEmpty(g.start) || todayISO();
+    st.org.golive = trialEnd(st.guide);
+    /* Re-enable any workstream required by the trial track if it was previously turned off manually. */
+    var tm = trialMap(st.guide.goals);
+    Object.keys(tm).forEach(function (k) {
+      var d = TASK_DEF[k];
+      if (d && !d.w.locked && !TYPE_WS[d.w.id] && st.scope[d.w.id] && st.scope[d.w.id].on === false) st.scope[d.w.id].on = true;
+    });
+    return st;   // pillars, features, and depth are kept for when the customer moves to rollout
+  }
+  var stage = g.mode === "adding" ? "goals" : g.stage || (g.mode === "pilot" ? "manage" : "all");
+  st.guide.stage = g.mode === "adding" ? "" : stage;
+  st.levels = withRecommended(st.levels);   // a chosen feature's own tasks are mostly Recommended
+  if (stage === "goals") {
+    st.guide.goals = goals;
+    st.features = featuresForGoals(goals);
+    st.features.forEach(function (fid) {
+      var f = FEATURE_BY_ID[fid];
+      f.types.forEach(function (id) { var p = PLAT_BY_ID[id]; if (p && !p.locked) { if (typeDefault(p) === "1") delete st.platforms[id]; else if (st.platforms[id] !== "2") st.platforms[id] = "1"; } });
+      f.ws.forEach(function (id) { var w = WS_BY_ID[id]; if (w && !w.locked && !TYPE_WS[id]) { var sc = st.scope[id] || (st.scope[id] = {}); sc.on = true; } });
+    });
+  } else {
+    st.features = []; st.pillars = {};
+    if (stage === "manage") ["govern", "secure", "value"].forEach(function (id) { st.pillars[id] = "off"; });
+  }
+  st.org.golive = isoOrEmpty(g.golive);
+  return st;
+}
+function guideInit() {
+  var g = S.guide || {}, plats = {};
+  PLATFORMS.forEach(function (p) { plats[p.id] = platOn(p.id); });
+  return { step: 1, mode: g.mode || "", plats: plats, goals: (g.goals || []).slice(), stage: g.stage || "", start: g.start || todayISO(), golive: S.org.golive || "", customer: S.org.customer || "", lead: S.org.lead || "" };
+}
+function guideValid(g, n) {
+  if (n === 1) return !!GUIDE_MODE_BY_ID[g.mode];
+  if (n === 3) {
+    var ok = g.goals.filter(function (id) { return GOAL_BY_ID[id] && goalReady(GOAL_BY_ID[id], g.plats); }).length;
+    if (g.mode === "adding") return ok > 0;
+    if (g.mode === "trial") return true;
+    return g.stage !== "goals" || ok > 0;
+  }
+  if (n === 4) return g.mode !== "trial" || !!isoOrEmpty(g.start);
+  return true;
+}
+function guideMax(g) { for (var n = 1; n <= 4; n++) if (!guideValid(g, n)) return n; return 5; }
+function guideScroll(force) {
+  var el = document.getElementById("guide"); if (!el) return;
+  var r = el.getBoundingClientRect();
+  if (force || r.top < 0 || r.top > innerHeight * 0.6) el.scrollIntoView({ block: "start", behavior: REDUCED ? "auto" : "smooth" });
+}
+/* What the plan would look like with these answers, computed on a copy so nothing changes until Apply. */
+function guidePreview(g) {
+  var st = applyGuideTo(JSON.parse(JSON.stringify(S)), g), s0 = S, m0 = M, out = null;
+  S = st; M = null;
+  try {
+    var m = computeModel(), weeks = [0, 0, 0, 0, 0];
+    m.tasks.forEach(function (t) { if (t.on && t.trialWeek != null && !t.hidden && t.status !== "na") weeks[t.trialWeek]++; });
+    out = { m: m, st: st, weeks: weeks, end: trialEnd(st.guide) };
+  } finally { S = s0; M = m0; }
+  return out;
+}
+function choiceHtml(act, id, on, icon, name, sub, extra, disabled) {
+  return html`<button type="button" class="choice${on ? " is-on" : ""}" aria-pressed="${String(on)}" data-act="${act}" data-id="${id}" ${disabled ? raw("disabled") : ""}>${ico(icon, 20)}<span><b>${name}</b><span class="sub">${sub}</span>${extra || ""}</span>${on ? ico("check", 16, "ck") : html`<i></i>`}</button>`;
+}
+function goalCardsHtml(g) {
+  var trial = g.mode === "trial";
+  return html`<div class="choice-grid">${GOALS.map(function (gl) {
+    var on = g.goals.indexOf(gl.id) >= 0, ready = goalReady(gl, g.plats), tags = [];
+    if (gl.types && ready) tags.push(chip("Suggested for your agents", "blue"));
+    if (trial && STARTER_GOALS.indexOf(gl.id) >= 0) tags.push(chip("Recommended start", "green"));
+    if (trial && gl.frontier) tags.push(chip("Partly Frontier preview", "amber"));
+    var sub = gl.blurb + (trial && ready ? " Adds " + plural(goalTrialCount(gl, g.plats), "focused task") + "." : "");
+    var fnote = trial && gl.frontier && ready ? html`<span class="sub warn">The Shadow AI and Local agents pages in the Microsoft 365 admin center are Frontier previews, so the trial covers only the Defender discovery steps.</span>` : "";
+    var extra = html`${!ready ? html`<span class="sub warn">Turn on ${gl.need} in step 2 to use this goal.</span>` : ""}${fnote}${tags.length ? html`<span class="tags">${tags}</span>` : ""}`;
+    return choiceHtml("guideGoal", gl.id, on && ready, "flag", gl.name, sub, extra, !ready);
+  })}</div>`;
+}
+function guideBodyHtml(g) {
+  var s = g.step;
+  if (s === 1) return html`${g.fromTrial ? html`<div class="off-note feat-note">${ico("info", 18)}<span>Moving on from your trial? Choose how you'll roll out. Everything you recorded in the trial is kept.</span></div>` : ""}
+    <div class="choice-grid">${GUIDE_MODES.map(function (md) { return choiceHtml("guidePick", md.id, g.mode === md.id, md.icon, md.name, md.hint); })}</div>`;
+  if (s === 2) {
+    var defs = PLATFORMS.filter(function (p) { return p.locked || p.def; });
+    var opts = PLATFORMS.filter(function (p) { return !p.locked && !p.def; });
+    var card = function (p) {
+      return choiceHtml("guidePlat", p.id, !!g.plats[p.id], NATIVE_TYPES[p.id] ? "grid" : "link", p.name, p.hint + (NATIVE_TYPES[p.id] && !p.locked ? " Reaches the registry on its own." : ""), "", p.locked);
+    };
+    return html`
+      <div class="choice-group">
+        <div class="choice-group-lbl"><b>Included by default (Microsoft 365)</b><span>Not sure yet? Keep these defaults and select Next. You can turn others on anytime.</span></div>
+        <div class="choice-grid">${defs.map(card)}</div>
+      </div>
+      <div class="choice-group">
+        <div class="choice-group-lbl"><b>Also running any of these? (optional)</b><span>Each one adds only the tasks specific to that agent type.</span></div>
+        <div class="choice-grid">${opts.map(card)}</div>
+      </div>`;
+  }
+  if (s === 3) {
+    if (g.mode === "trial") return html`<div class="lbl-row"><span>${g.goals.length} of 3 chosen.${g.goals.length ? "" : " With none chosen, guided setup uses the recommended start."}</span><button type="button" class="btn btn-sm" data-act="guideStarter">Use the recommended start</button></div>${goalCardsHtml(g)}`;
+    if (g.mode === "adding") return goalCardsHtml(g);
+    return html`<div class="choice-grid">${GUIDE_STAGES.map(function (x) { return choiceHtml("guideStage", x.id, g.stage === x.id, x.icon, x.name, x.hint); })}</div>
+      ${g.stage === "goals" ? html`<div class="lbl-row" style="margin-top:18px"><span>Pick the goals your plan should cover.</span></div>${goalCardsHtml(g)}` : ""}`;
+  }
+  if (s === 4) return html`<div class="form-grid">
+      ${field("Customer name", "guide:customer", g.customer, { ph: "Contoso" })}
+      ${field("Deployment lead", "guide:lead", g.lead, { ph: "Your name", max: 80 })}
+      ${g.mode === "trial" ? field("Trial start date", "guide:start", g.start, { type: "date", hint: isoOrEmpty(g.start) ? "The trial runs " + TRIAL_DAYS + " days and ends " + fmtDate(trialEnd(g), true) + "." : "The day you activate the trial." })
+        : field("Target go-live", "guide:golive", g.golive, { type: "date", hint: "Optional. You can set it later in Plan details." })}
+    </div>`;
+  return guideReviewHtml(g);
+}
+function guideReviewHtml(g) {
+  var pv = guidePreview(g), m = pv.m, T = m.totals, st = pv.st, md = GUIDE_MODE_BY_ID[g.mode], types = PLATFORMS.filter(function (p) { return g.plats[p.id]; }).length, scope, line;
+  if (g.mode === "trial") {
+    line = "The trial runs " + fmtDate(st.guide.start, true) + " to " + fmtDate(pv.end, true) + ". Goals: " + st.guide.goals.map(function (id) { return GOAL_BY_ID[id].short; }).join(", ") + ".";
+    scope = html`<ul class="rv-list">${TRIAL_WEEKS.map(function (w) { return html`<li><span>${w.name}</span><span class="ws-tag">${plural(pv.weeks[w.n], "task")} \u00B7 by ${fmtDate(shiftISO(st.guide.start, w.day))}</span></li>`; })}</ul>`;
+  } else {
+    line = (st.org.golive ? "Target go-live " + fmtDate(st.org.golive, true) + "." : "No go-live date yet.") + " Plan depth: " + depthLabelOf(st.levels) + ".";
+    scope = st.features.length
+      ? html`<ul class="rv-list">${st.features.map(function (id) { return html`<li><span>${FEATURE_BY_ID[id].name}</span></li>`; })}</ul>`
+      : html`<ul class="rv-list">${PILLARS.map(function (p) { var on = p.locked || !(st.pillars && st.pillars[p.id] === "off"); return html`<li><span>${p.name}</span><span class="ws-tag">${on ? plural(m.pillarC[p.id].n, "task") : "Later"}</span></li>`; })}</ul>`;
+  }
+  return html`<div class="rv-grid">
+    <div class="rv-box"><h3>${md.name}</h3><div class="rv-big">${T.applicable}<small>tasks \u00B7 ${T.req} required</small></div>
+      <p class="tw-blurb">${line} ${plural(types, "agent type")} on.</p>${scope}</div>
+    <div class="rv-box"><h3>Start with</h3><ul class="rv-list">${m.next.map(function (t) { return html`<li><span>${t.title}</span><span class="ws-tag">${t.id}</span></li>`; })}</ul>
+      <p class="tw-blurb" style="margin-top:14px">Applying sets your agent types, scope, and dates. Every status, owner, note, and custom task you've recorded stays as it is, and you can change anything later in Plan setup.</p></div>
+  </div>`;
+}
+function depthLabelOf(levels) { var l = PRIORITIES.filter(function (p) { return p === "Required" || levels.indexOf(p) >= 0; }); return l.length === 3 ? "Required, Recommended, and Optional" : l.length === 1 ? "Required only" : "Required and " + l[1]; }
+function guideWizardHtml() {
+  var g = UI.guide, s = g.step, max = guideMax(g), ok = guideValid(g, s), md = GUIDE_MODE_BY_ID[g.mode];
+  var head = [
+    ["Where are you with Agent 365?", "This sets how big your plan is and how it's paced."],
+    ["Which agents do you run today?", "Your plan adds tasks only for the agent types you turn on, so start from the agents already in your registry."],
+    g.mode === "trial" ? ["What do you want to prove in the trial?", "Pick up to three. Each goal adds a few focused tasks to weeks 2 and 3. Not sure? Start with seeing your agents, fixing ownerless ones, and spotting risk."]
+      : g.mode === "adding" ? ["Which capability are you adding?", "Pick one or more. Your plan narrows to what they need, plus their prerequisites."]
+      : ["How do you want to stage it?", "You can turn pillars on later. Everything you record stays in your plan."],
+    ["Who's leading this, and when?", g.mode === "trial" ? "The trial runs 30 days from the day you activate it, so the plan dates each week from your start date." : "Your target go-live drives the countdown and due dates."],
+    ["Review your plan", "Here's what guided setup will set up. Nothing changes until you apply it."]
+  ][s - 1];
+  var hint = ok ? (s === 5 ? "" : s === 3 && g.mode === "trial" && !g.goals.length ? "No goals chosen, so the trial uses the recommended start." : "") : s === 1 ? "Choose one to continue." : s === 3 ? "Pick at least one goal to continue." : s === 4 ? "Add the trial start date to continue." : "";
+  return html`<section class="bezel guide-wrap" id="guide" aria-label="Guided setup"><div class="card guide-card">
+    <div class="guide-head"><div><div class="eyebrow accent">${ico("sparkle", 16)}Guided setup \u00B7 Step ${s} of 5${md && s > 1 ? " \u00B7 " + md.name : ""}</div><h2>${head[0]}</h2><p>${head[1]}</p></div><button type="button" class="btn btn-sm btn-ghost" data-act="guideClose">Close</button></div>
+    <ol class="guide-steps">${GUIDE_STEPS.map(function (name, i) { var n = i + 1;
+      return html`<li class="${n === s ? "is-now" : n < s ? "is-done" : ""}"><button type="button" data-act="guideStep" data-n="${n}" ${n > max ? raw("disabled") : ""} ${n === s ? raw('aria-current="step"') : ""}><span>${n < s ? ico("check", 13) : n}</span>${name}</button></li>`; })}</ol>
+    <div class="guide-body">${guideBodyHtml(g)}</div>
+    <div class="guide-foot">${s > 1 ? html`<button type="button" class="btn" data-act="guideBack">Back</button>` : ""}<span class="gf-hint">${hint}</span>
+      ${s < 5 ? html`<button type="button" class="btn btn-primary" data-act="guideNext" ${ok ? "" : raw("disabled")}>Next${ico("arrowR", 16)}</button>` : html`<button type="button" class="btn btn-primary" data-act="guideApply">${ico("check", 16)}Apply to my plan</button>`}</div>
+  </div></section>`;
+}
+function guideCardHtml() {
+  if (UI.guide) return guideWizardHtml();
+  var g = S.guide || { goals: [] }, md = GUIDE_MODE_BY_ID[g.mode];
+  if (!md) return html`<section class="bezel" aria-label="Guided setup" style="margin-bottom:14px"><div class="card guide-intro">
+    <div><div class="eyebrow accent">${ico("sparkle", 16)}Guided setup</div><h2>Want help filling this in?</h2><p>Answer four quick questions: where you are with Agent 365, the agents you run, what you want to prove first, and your dates. Guided setup fills in this page for you, and you can change anything afterwards.</p></div>
+    <div class="actions"><button type="button" class="btn btn-primary" data-act="guideOpen">Start guided setup${ico("arrowR", 16)}</button></div></div></section>`;
+  var bits = [];
+  if (g.mode === "trial") bits.push(fmtDate(g.start, true) + " to " + fmtDate(trialEnd(), true));
+  if (g.goals.length) bits.push("Goals: " + g.goals.map(function (id) { return GOAL_BY_ID[id].short; }).join(", "));
+  else if (g.stage && GUIDE_STAGE_BY_ID[g.stage]) bits.push(GUIDE_STAGE_BY_ID[g.stage].name);
+  return html`<section class="bezel" aria-label="Guided setup" style="margin-bottom:14px"><div class="card guide-intro">
+    <div><div class="eyebrow accent">${ico("sparkle", 16)}Guided setup</div><h2>${md.name}</h2><p>${bits.join(" \u00B7 ")}${bits.length ? ". " : ""}${g.mode === "trial" ? "Your week-by-week trial plan is on Overview. " : ""}You can change any setting below, or run guided setup again.</p></div>
+    <div class="actions">${g.mode === "trial" ? html`<a class="btn" href="#/">Open trial plan</a>` : ""}<button type="button" class="btn" data-act="guideOpen">Change answers</button>${g.mode === "trial" ? html`<button type="button" class="btn btn-primary" data-act="moveToRollout">Move to rollout${ico("arrowR", 16)}</button>` : ""}</div></div></section>`;
+}
+function trialPausedNote() {
+  return html`<div class="off-note feat-note">${ico("info", 18)}<span>You're running a trial quick start, so your plan follows the trial track. These choices are kept and take over when you move to rollout. You can still pull individual extra tasks into your trial from All tasks.</span><a class="btn btn-sm" href="#/">Open trial plan</a></div>`;
+}
+/* Most of a feature's own tasks are Recommended, so a feature plan at Required-only depth loses most of its work. */
+function depthWarnHtml() {
+  if (trialMode() || !featMode() || levelOn("Recommended")) return html``;
+  return html`<div class="off-note feat-note">${ico("alert", 18)}<span>Most of a feature's own tasks are Recommended, so with Recommended off your chosen features show little more than the Foundation tasks.</span><button type="button" class="btn btn-sm" data-act="levelToggle" data-id="Recommended">Turn on Recommended</button></div>`;
+}
+function trialTasksByWeek(m) {
+  var by = [[], [], [], [], []], extra = [];
+  m.tasks.forEach(function (t) {
+    if (!t.on || t.hidden) return;
+    if (t.trialWeek != null) by[t.trialWeek].push(t);
+    else extra.push(t);
+  });
+  by.forEach(function (l) { l.sort(function (a, b) { return (a.step || 99) - (b.step || 99) || (a.ord || 0) - (b.ord || 0); }); });
+  return { by: by, extra: extra };
+}
+function trialTaskItemHtml(t) {
+  var stn = STATUS_BY_ID[t.status].name, done = t.status === "done";
+  return html`<li class="tw-item">
+    <button type="button" class="tw-ck ${t.status}" role="checkbox" aria-checked="${String(done)}" aria-label="Mark complete: ${t.title}" title="${done ? "Completed. Select to reopen." : stn + ". Select to mark complete."}" data-act="toggleDone" data-key="${t.key}" data-fk="twck:${t.key}">${done ? ico("check", 12) : ""}</button>
+    <button type="button" class="tw-task${done ? " is-done" : ""}" data-act="focusTask" data-key="${t.key}" title="${t.id} \u00B7 ${stn}. Open task details."><span class="tw-title">${t.title}<span class="sr-only"> (${stn})</span></span><span class="ws-tag">${t.id}</span></button>
+  </li>`;
+}
+function trialSectionHtml() {
+  var m = model(), g = S.guide, now = trialNow(), wk = now ? now.wk : 0, tr = trialTasksByWeek(m), by = tr.by, extra = tr.extra, tot = 0, done = 0;
+  by.forEach(function (l) { l.forEach(function (t) { if (t.status !== "na") { tot++; if (t.status === "done") done++; } }); });
+  extra.forEach(function (t) { if (t.status !== "na") { tot++; if (t.status === "done") done++; } });
+  var goals = (g.goals || []).map(function (id) { return GOAL_BY_ID[id].short; });
+  return html`<section class="bezel trial-section" id="trial" aria-labelledby="trialHead"><div class="card trial-card">
+    <div class="trial-head">
+      <div>
+        <div class="eyebrow accent">${ico("clock", 16)}30-day trial quick start${now ? " \u00B7 " + now.text : ""}</div>
+        <h2 id="trialHead">${done} of ${plural(tot, "trial task")} done</h2>
+        <p>Five stages built from your goals (${goals.join(", ")}) and the agent types you run. Ends ${fmtDate(trialEnd(), true)}. Check tasks off here or select any task for steps and links.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-sm" href="#/tasks">Open in All tasks</a>
+        <button type="button" class="btn btn-sm" data-act="guideOpen" data-n="3">Change goals</button>
+        <button type="button" class="btn btn-sm btn-primary" data-act="moveToRollout">Move to rollout${ico("arrowR", 15)}</button>
+      </div>
+    </div>
+    <div class="trial-tips">
+      <div class="trial-tip">${ico("shield", 17)}<span><b>Sign off before day one.</b> The 30 days start when you activate the trial. Reviewing data handling (FND-09) is done only when privacy and legal sign off before activation.</span></div>
+      <div class="trial-tip">${ico("download", 17)}<span><b>Save your evidence.</b> Observability data is kept for 30 days and usage numbers start at license activation, so capture the registry, Agent Map, and risk views for your readout.</span></div>
+      <div class="trial-tip">${ico("info", 17)}<span><b>Frontier isn't part of the trial.</b> Agent 365 Frontier features need an E7 license and aren't meant for evaluations, so this plan leaves them out.${(g.goals || []).some(function (id) { return GOAL_BY_ID[id] && GOAL_BY_ID[id].frontier; }) ? " For Shadow AI discovery, that means the Defender steps only." : ""}</span></div>
+      <div class="trial-tip">${ico("user", 17)}<span><b>FastTrack can help.</b> Customers in an Agent 365 trial stay eligible for <a href="${FT_URL}" target="_blank" rel="noopener noreferrer">FastTrack guidance</a>.</span></div>
+    </div>
+    <div class="trial-grid">${TRIAL_WEEKS.map(function (w) {
+      var list = by[w.n], c = { n: 0, done: 0 };
+      list.forEach(function (t) { if (t.status !== "na") { c.n++; if (t.status === "done") c.done++; } });
+      return html`<div class="trial-week${w.n === wk ? " is-now" : ""}">
+        <div class="tw-head"><div><b>${w.name}</b><span class="due">By ${fmtDate(trialDue(w.n))}${w.n === wk ? " \u00B7 Now" : ""}</span></div><span class="ws-tag">${c.done}/${c.n}</span></div>
+        ${ptTrack(c)}
+        <p class="tw-blurb">${w.blurb}</p>
+        <ul class="tw-list">${list.map(trialTaskItemHtml)}</ul>
+        ${w.n === 4 ? html`<ul class="tw-notes"><li>Compare what you saw with the success measures from FND-02.</li><li>Decide: buy, extend the evaluation with your account team, or stop.</li><li>If you buy, Move to rollout widens the plan and keeps everything you recorded.</li></ul>` : ""}
+      </div>`; })}</div>
+    ${extra.length ? html`<div class="tw-extra"><div class="tw-extra-head"><span><b>Added to your trial</b> \u00B7 ${plural(extra.length, "extra task")}</span><a class="link-btn link-u" href="#/tasks">Manage in All tasks</a></div><ul class="tw-list">${extra.map(trialTaskItemHtml)}</ul></div>` : ""}
+  </div></section>`;
+}
+function trialContextBarHtml() {
+  if (!trialMode()) return html``;
+  var now = trialNow();
+  return html`<div class="trial-context-bar" role="region" aria-label="Trial quick start">
+    <span>${ico("clock", 16)}<span><b>30-day trial</b>${now ? " \u00B7 " + now.text : ""} \u00B7 Ends ${fmtDate(trialEnd(), true)}</span></span>
+    <div class="actions"><a class="btn btn-sm" href="#/">${ico("arrowL", 14)}Back to Trial plan</a><button type="button" class="btn btn-sm" data-act="moveToRollout">Move to rollout${ico("arrowR", 14)}</button></div>
+  </div>`;
+}
+
 /* ---------- Help ---------- */
 function viewHelp() {
   var linkItems = [
@@ -10442,7 +10961,7 @@ function viewHelp() {
     <div class="prose help-doc">
       <h2>How to use it</h2>
       <ol>
-        <li><b>Start with Plan setup.</b> Name your rollout, set the deployment lead and go-live date, turn on the agent types you use, turn on the pillars your plan covers (or choose specific features), and choose your plan depth. After that, come back only to change scope or merge backups.</li>
+        <li><b>Start with Guided setup or Plan setup.</b> From Overview, choose <b>Guide me</b> to answer four plain-language questions (including a focused 30-day trial track) or <b>Configure myself</b> to set agent types, pillars, features, plan depth, owners, and dates directly in Plan setup. You can change any choice later without losing progress.</li>
         <li><b>Check the Overview.</b> It's the home page. It shows go-live readiness (Required tasks done) and what needs attention: blocked, overdue, and tasks without an owner. Review it weekly.</li>
         <li><b>Work the tasks.</b> Use All tasks or a workstream, and follow the onboarding order (steps 1 to 11), Required tasks first. Assign owners and dates, update status as work moves, and add notes for blockers and evidence.</li>
         <li><b>Collaborate.</b> Keep one master copy. Teammates work in their own copy of the same file, then use Download a backup and send it to you. In Plan setup, use Merge a backup: changes made in only one copy come across automatically, notes are combined rather than overwritten, and you choose when the same field changed in both.</li>
@@ -10457,6 +10976,9 @@ function viewHelp() {
         <tr><td>Workstream</td><td>Which team?</td><td>Foundations, M365 Admin Center, Defender, Entra, Purview, SharePoint, and the rest. Each has an owner and a go-live date.</td></tr>
       </tbody></table>
       <p>The steps match the recommended onboarding order in the FastTrack SME deployment checklist. Its parts map to them as follows: ${PARTS.map(function (p) { return "Part " + p.id + " " + p.name + " is steps " + p.steps.join(", "); }).join("; ")}.</p>
+      <h2>Guided setup and 30-day trial</h2>
+      <p>Guided setup asks four plain-language questions and scopes the checklist for you: where you are with Agent 365 (trial, pilot after purchase, enterprise rollout, or adding a capability), which agent types you run, what you want to prove first, and your lead and dates. Nothing changes until you select <b>Apply to my plan</b>, and everything you've already recorded stays intact.</p>
+      <p>Choosing <b>Trial or evaluation</b> builds a focused, five-stage plan (Before trial plus Weeks 1 to 4) right on Overview with weekly target dates and inline completion toggles. Need an extra task during a trial? Add a custom task or open <b>All tasks</b>, turn on <b>Show not in plan</b>, and set a status, owner, or due date on any task to pull it in. When you're ready to scale after a trial, select <b>Move to rollout</b> to widen the checklist while keeping every completed task, owner, and note.</p>
       <h2>Pillars and shared observability</h2>
       <p>Every task has one pillar, so you can stage a rollout without turning off whole workstreams. The pillars follow Microsoft's current Agent 365 messaging, which positions Agent 365 as the observability platform for AI and organizes it into four pillars, each built on shared observability and on the pillar before it: you can't govern what you can't see, and you can't show value for what you don't control.</p>
       <ul>
@@ -10532,12 +11054,13 @@ function printReportHtml() {
   var m = model(), T = m.totals;
   return html`
     <h1>Agent 365 enablement checklist</h1>
-    <p class="pmeta">${S.org.customer ? S.org.customer + " \u00B7 " : ""}${S.org.lead ? "Lead: " + S.org.lead + " \u00B7 " : ""}Readiness ${pctText(T.pct)}% (${T.done} of ${T.applicable} tasks) \u00B7 Required: ${T.reqDone} of ${T.req} \u00B7 ${T.blocked} blocked \u00B7 Printed ${fmtDate(todayISO(), true)}</p>
+    <p class="pmeta">${S.org.customer ? S.org.customer + " \u00B7 " : ""}${S.org.lead ? "Lead: " + S.org.lead + " \u00B7 " : ""}${trialMode() ? "30-day trial (" + fmtDate(S.guide.start, true) + " to " + fmtDate(trialEnd(), true) + ") \u00B7 " : ""}Readiness ${pctText(T.pct)}% (${T.done} of ${T.applicable} tasks) \u00B7 Required: ${T.reqDone} of ${T.req} \u00B7 ${T.blocked} blocked \u00B7 Printed ${fmtDate(todayISO(), true)}</p>
+    ${trialMode() ? (function () { var tr = trialTasksByWeek(m); return html`<h2>30-day trial schedule</h2><table><thead><tr><th>Stage</th><th style="width:16%">Target date</th><th style="width:16%">Tasks done</th></tr></thead><tbody>${TRIAL_WEEKS.map(function (w) { var list = tr.by[w.n], app = list.filter(function (t) { return t.status !== "na"; }), d = app.filter(function (t) { return t.status === "done"; }).length; return html`<tr><td><b>${w.name}</b></td><td>${fmtDate(trialDue(w.n), true)}</td><td>${d} of ${app.length}</td></tr>`; })}</tbody></table>`; })() : ""}
     <h2>Onboarding progress</h2>
     <table><thead><tr><th style="width:7%">Step</th><th>Name</th><th style="width:16%">Tasks done</th></tr></thead><tbody>${ONBOARDING.map(function (s) { var app = m.tasks.filter(function (t) { return t.step === s.n && t.on && t.status !== "na"; }); var d = app.filter(function (t) { return t.status === "done"; }).length; return html`<tr><td>${s.n}</td><td><b>${s.name}</b></td><td>${app.length ? d + " of " + app.length : "Not in scope"}</td></tr>`; })}</tbody></table>
     <h2>Readiness by pillar</h2>
     <table><thead><tr><th>Pillar</th><th style="width:22%">In your plan</th><th style="width:18%">Required done</th><th style="width:16%">Tasks done</th></tr></thead><tbody>${PILLARS.map(function (p) { var c = m.pillarC[p.id]; return html`<tr><td><b>${p.name}</b></td><td>${pillarOn(p.id) ? "Yes" : "No"}</td><td>${c.reqDone} of ${c.req}</td><td>${c.done} of ${c.n}</td></tr>`; })}</tbody></table>
-    ${featMode() ? html`<h2>Readiness by feature</h2>
+    ${!trialMode() && featMode() ? html`<h2>Readiness by feature</h2>
     <table><thead><tr><th>Feature</th><th style="width:12%">Pillar</th><th style="width:18%">Required done</th><th style="width:16%">Tasks done</th></tr></thead><tbody>${FEATURES.filter(function (f) { return featOn(f.id); }).map(function (f) { var c = m.featC[f.id]; return html`<tr><td><b>${f.name}</b></td><td>${PILLAR_BY_ID[f.pillar].name}</td><td>${c.reqDone} of ${c.req}</td><td>${c.done} of ${c.n}</td></tr>`; })}</tbody></table>` : ""}
     <h2>Configuration completion summary</h2>
     ${(function () { var dn = m.tasks.filter(function (t) { return t.on && t.status === "done"; }); return dn.length ? html`<table><thead><tr><th style="width:7%">ID</th><th>Completed task</th><th style="width:16%">Owner</th><th style="width:30%">Evidence and notes</th></tr></thead><tbody>${dn.map(function (t) { return html`<tr><td>${t.id}</td><td>${t.title}</td><td>${t.effOwner}</td><td>${t.notes}</td></tr>`; })}</tbody></table>` : html`<p>No tasks are marked complete yet.</p>`; })()}
@@ -10778,6 +11301,8 @@ function paletteItems(q) {
   add("Pages", "grid", "Overview", "dashboard home", function () { navigate("#/"); });
   add("Pages", "list", "All tasks", "every task filter", function () { navigate("#/tasks"); });
   add("Pages", "sliders", "Plan setup", "plan scope owners go-live settings start", function () { navigate("#/plan"); });
+  add("Actions", "sparkle", "Guided setup", "wizard quick start trial evaluation first run goals questions", function () { ACTIONS.guideOpen(); });
+  if (trialMode()) add("Pages", "clock", "Trial quick start", "30 day trial week schedule goals", function () { navigate("#/"); });
   add("Pages", "sliders", "Pillars", "management governance security business value pillar toggle on off plan observe govern secure", function () { navigate("#/plan#pillars"); });
   add("Pages", "sliders", "Features", "feature slicer capability enable checklist scope plan", function () { navigate("#/plan#features"); });
   if (toks.length) FEATURES.forEach(function (f) { add("Features", "list", f.name, "feature " + PILLAR_BY_ID[f.pillar].name + " " + f.blurb, function () { ACTIONS.openFeature({ dataset: { feat: f.id } }); }); });
@@ -10829,13 +11354,14 @@ function buildSnapshot() {
     org: { customer: S.org.customer, lead: S.org.lead, sponsor: S.org.sponsor, golive: S.org.golive, p2: S.org.p2 },
     metrics: { licensed: mt.licensed, usersInScope: mt.usersInScope, totalAgents: mt.totalAgents, withOwner: mt.withOwner, governed: mt.governed },
     pillars: PILLARS.map(function (p) { return { name: p.name, when: PILLAR_PHASE_TXT[pillarPhase(p.id)] }; }),
-    features: featMode() ? S.features.map(function (id) { return FEATURE_BY_ID[id].name; }) : [],
+    trial: trialMode() ? { start: S.guide.start, end: trialEnd(), goals: (S.guide.goals || []).map(function (id) { return GOAL_BY_ID[id].short; }) } : null,
+    features: !trialMode() && featMode() ? S.features.map(function (id) { return FEATURE_BY_ID[id].name; }) : [],
     workstreams: m.ws.map(function (vw) {
       var w = vw.def;
       return { id: w.id, code: w.code, name: w.name, title: w.title, area: w.area, areaName: AREAS[w.area].name, pillarMix: PILLARS.filter(function (p) { return vw.tasks.some(function (t) { return t.pillar === p.id; }); }).map(function (p) { return p.name; }).join(", "), why: w.why, tip: w.tip, summary: w.summary, on: vw.on, owner: vw.owner, golive: vw.golive,
         tasks: vw.tasks.map(function (t) {
           return { id: t.id, phase: PHASE_BY_ID[t.phase].name, role: t.role, title: t.title, pri: t.pri, req: t.req, desc: t.desc + (t.steps && t.steps.length ? "\n\nHow to:\n" + t.steps.map(function (s, i) { return (i + 1) + ". " + s; }).join("\n") : "") + (t.rollback ? "\n\nRollback: " + t.rollback : ""), done: t.done, where: t.where, preview: t.preview,
-            step: t.step && ONB_BY_N[t.step] ? t.step + ". " + ONB_BY_N[t.step].name : "", link1: t.links[0], link2: t.links[1], pillar: PILLAR_BY_ID[t.pillar].name, stage: t.stage ? STAGE_BY_ID[t.stage].name : "", team: TEAM_BY_ID[t.team].name, features: featsOf(t.key).map(function (f) { return f.name; }).join("; "), owner: t.effOwner, due: t.due, status: STATUS_BY_ID[t.status].name, notes: t.notes, ft: t.ft ? "Available" : "" };
+            step: t.step && ONB_BY_N[t.step] ? t.step + ". " + ONB_BY_N[t.step].name : "", trialStage: t.trialWeek != null && TRIAL_WEEKS[t.trialWeek] ? TRIAL_WEEKS[t.trialWeek].name : (trialMode() ? "Added to trial" : ""), link1: t.links[0], link2: t.links[1], pillar: PILLAR_BY_ID[t.pillar].name, stage: t.stage ? STAGE_BY_ID[t.stage].name : "", team: TEAM_BY_ID[t.team].name, features: featsOf(t.key).map(function (f) { return f.name; }).join("; "), owner: t.effOwner, due: t.due || (t.trialWeek != null ? t.effDue : ""), status: STATUS_BY_ID[t.status].name, notes: t.notes, ft: t.ft ? "Available" : "" };
         }) };
     })
   };
@@ -10913,6 +11439,11 @@ function mergeSettings(mine, theirs, base) {
     cmp(p.name + " pillar", function (st) { return str0(st.pillars && st.pillars[p.id]); }, function (st, v) { st.pillars = st.pillars || {}; if (v === "") delete st.pillars[p.id]; else st.pillars[p.id] = v; });
   });
   cmp("Features", function (st) { return (st.features || []).join(","); }, function (st, v) { st.features = v ? v.split(",") : []; });
+  function gd(st) { return st.guide || (st.guide = { mode: "", goals: [], stage: "", start: "" }); }
+  cmp("Guided setup", function (st) { return str0(st.guide && st.guide.mode); }, function (st, v) { gd(st).mode = v; });
+  cmp("Guided setup goals", function (st) { return ((st.guide && st.guide.goals) || []).join(","); }, function (st, v) { gd(st).goals = v ? v.split(",") : []; });
+  cmp("Guided setup staging", function (st) { return str0(st.guide && st.guide.stage); }, function (st, v) { gd(st).stage = v; });
+  cmp("Trial start", function (st) { return str0(st.guide && st.guide.start); }, function (st, v) { gd(st).start = v; });
   ["licensed", "usersInScope", "totalAgents", "withOwner", "governed"].forEach(function (k) {
     cmp("Coverage: " + k, function (st) { return str0(st.metrics[k]); }, function (st, v) { if (v) st.metrics[k] = +v; else delete st.metrics[k]; });
   });
@@ -11083,6 +11614,7 @@ var ACTIONS = {
   levelToggle: function (a) { var p = a.dataset.id; if (p === "Required" || PRIORITIES.indexOf(p) < 0) return; var cur = (S.levels || DEFAULT_LEVELS).slice(), i = cur.indexOf(p); if (i >= 0) cur.splice(i, 1); else cur.push(p); S.levels = PRIORITIES.filter(function (x) { return x === "Required" || cur.indexOf(x) >= 0; }); touch(); render(); },
   setType: function (a) { var id = a.dataset.id, v = a.dataset.v, p = PLAT_BY_ID[id]; if (!p || p.locked || ["1", "2", "off"].indexOf(v) < 0) return; if (v === typeDefault(p)) delete S.platforms[id]; else S.platforms[id] = v; touch(); render(); },
   toggleMore: function (a) { var f = filt(a.dataset.view); f.more = !f.more; render(); },
+  showHiddenTasks: function (a) { var f = filt(a.dataset.view); f.showHidden = true; f.more = true; render(); },
   allPhases: function (a) { var f = filt(a.dataset.view); f.wave = ""; render(); },
   scopeToggle: function (a) { var id = a.dataset.id, w = WS_BY_ID[id]; if (w.locked || TYPE_WS[id]) return; setScope(id, { on: !wsOn(w) }); render(); },
   addTask: function (a) { addTaskDialog(a && a.dataset ? a.dataset.ws : ""); },
@@ -11111,7 +11643,50 @@ var ACTIONS = {
   reset: function () {
     confirmDialog({ title: "Reset this plan?", text: "This clears every status, owner, due date, note, custom task, and setting in your plan. Download a backup first if you might need it again.", label: "Reset plan", danger: 1,
       extra: html`<button class="btn" type="button" data-act="exportJson">${ico("download", 15)}Download backup</button>`,
-      onConfirm: function () { var wasDemo = DEMO; DEMO = false; REAL = blankState(); S = REAL; M = null; persist(); closeDialog(); UI.open = {}; UI.f = {}; render(); toast(wasDemo ? "Plan reset" : "Plan reset"); } });
+      onConfirm: function () { var wasDemo = DEMO; DEMO = false; REAL = blankState(); S = REAL; M = null; persist(); closeDialog(); UI.open = {}; UI.f = {}; UI.guide = null; UI.guideDismissed = false; render(); toast(wasDemo ? "Plan reset" : "Plan reset"); } });
+  },
+  guideOpen: function (a) {
+    UI.guide = guideInit();
+    var n = a && a.dataset ? +a.dataset.n : 0; if (n && n <= guideMax(UI.guide)) UI.guide.step = n;
+    if ((location.hash || "").indexOf("#/plan") !== 0) navigate("#/plan"); else { render(); guideScroll(true); }
+  },
+  guideSkip: function () {
+    UI.guide = null; UI.guideDismissed = true;
+    navigate("#/plan");
+  },
+  guideClose: function () { UI.guide = null; UI.guideDismissed = true; render(); },
+  guidePick: function (a) {
+    var g = UI.guide, id = a.dataset.id; if (!g || !GUIDE_MODE_BY_ID[id]) return;
+    if (g.mode === "trial" && id !== "trial" && g.golive && g.golive === trialEnd()) g.golive = "";
+    g.mode = id; g.stage = id === "pilot" ? "manage" : id === "rollout" ? "all" : "";
+    if (id === "trial" && g.goals.length > 3) g.goals = g.goals.slice(0, 3);
+    render();
+  },
+  guidePlat: function (a) { var g = UI.guide, p = PLAT_BY_ID[a.dataset.id]; if (!g || !p || p.locked) return; g.plats[p.id] = !g.plats[p.id]; render(); },
+  guideGoal: function (a) {
+    var g = UI.guide, id = a.dataset.id; if (!g || !GOAL_BY_ID[id]) return;
+    var i = g.goals.indexOf(id);
+    if (i >= 0) g.goals.splice(i, 1);
+    else { if (g.mode === "trial" && g.goals.length >= 3) { toast("Pick up to three goals so the trial stays focused"); return; } g.goals.push(id); }
+    render();
+  },
+  guideStarter: function () { var g = UI.guide; if (!g) return; g.goals = STARTER_GOALS.slice(); render(); },
+  guideStage: function (a) { var g = UI.guide; if (!g || !GUIDE_STAGE_BY_ID[a.dataset.id]) return; g.stage = a.dataset.id; render(); },
+  guideNext: function () { var g = UI.guide; if (!g || !guideValid(g, g.step)) return; g.step = Math.min(5, g.step + 1); render(); guideScroll(); },
+  guideBack: function () { var g = UI.guide; if (!g) return; g.step = Math.max(1, g.step - 1); render(); guideScroll(); },
+  guideStep: function (a) { var g = UI.guide, n = +a.dataset.n; if (!g || !(n >= 1 && n <= guideMax(g))) return; g.step = n; render(); guideScroll(); },
+  guideApply: function () {
+    var g = UI.guide; if (!g || guideMax(g) < 5) return;
+    var trial = g.mode === "trial";
+    applyGuideTo(S, g); UI.guide = null; UI.guideDismissed = true;
+    if (trial && UI.f.tasks) UI.f.tasks.group = "trial";
+    touch(); patchOrg();
+    navigate("#/");
+    toast(trial ? "Your trial plan is ready. Start with the tasks before the trial begins." : "Your plan is set up. Everything you recorded is kept.");
+  },
+  moveToRollout: function () {
+    var g = guideInit(); g.mode = "pilot"; g.stage = "all"; g.golive = ""; g.fromTrial = true; UI.guide = g;
+    if ((location.hash || "").indexOf("#/plan") !== 0) navigate("#/plan"); else { render(); guideScroll(true); }
   },
   closeDialog: function () { closeDialog(); },
   confirmYes: function () { var cb = confirmCb; if (cb) cb(); }
@@ -11161,6 +11736,7 @@ document.addEventListener("change", function (e) {
   else if (field === "scopeGolive") { setScope(id, { golive: isoOrEmpty(v) }); scheduleRender(); }
   else if (field === "window") { P.window = +v; persistPrefs(); render(); }
   else if (field === "sort") { P.sort = v; persistPrefs(); render(); }
+  else if (field.indexOf("guide:") === 0) { if (!UI.guide) return; var gk = field.slice(6), isDate = gk === "start" || gk === "golive"; UI.guide[gk] = isDate ? isoOrEmpty(v) : str(v, gk === "customer" ? 120 : 80); if (isDate) { var fg = el.closest(".fg"), ht = fg && fg.querySelector(".hint"); if (gk === "start" && ht) ht.textContent = UI.guide.start ? "The trial runs " + TRIAL_DAYS + " days and ends " + fmtDate(trialEnd(UI.guide), true) + "." : "The day you activate the trial."; var nb = document.querySelector("[data-act=\"guideNext\"]"); if (nb) nb.disabled = !guideValid(UI.guide, UI.guide.step); } }
   else if (field.indexOf("org:") === 0) { var k = field.slice(4); S.org[k] = k === "golive" || k === "p2" ? isoOrEmpty(v) : str(v, k === "customer" ? 120 : 80).trim(); touch(); patchOrg(); scheduleRender(); }
   else if (field.indexOf("metric:") === 0) { var mk = field.slice(7), n = clampInt(String(v).replace(/[^\d]/g, "")); if (n) S.metrics[mk] = n; else delete S.metrics[mk]; touch(); scheduleRender(); }
 });
