@@ -433,6 +433,8 @@ a.sq:hover, button.sq:hover { transform: scale(1.25); }
 .empty { text-align: center; padding: 22px 12px; color: var(--muted); }
 .empty .empty-title { color: var(--ink); font-size: 16px; font-weight: 600; margin-bottom: 6px; }
 .empty p { font-size: 14.5px; margin-bottom: 14px; }
+.task-list .empty p { max-width: 62ch; margin-inline: auto; }
+.empty-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .cov-card .empty { text-align: left; padding: 8px 0 0; }
 .cov-card .empty p { margin-bottom: 12px; }
 .cov-card .empty .empty-title { margin-bottom: 6px; }
@@ -1080,7 +1082,7 @@ button.feat-chip.is-on { border-color: var(--pc); color: var(--ink); }
    Workstreams are appended by the data-ws-*.js files.
    ========================================================================== */
 
-var CONTENT_VERSION = "1.3.0";
+var CONTENT_VERSION = "1.3.1";
 var CONTENT_REVIEWED = "2026-11-30";
 /* Microsoft logo (four-square symbol, brand colors), embedded as a PNG so the file stays self-contained. */
 var MS_LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKgAAACoCAYAAAB0S6W0AAACkUlEQVR42u3avW0UURiG0fdjZyz+ZK9FAQgaoBRIqIWQPkgowBG5JWqgASwKQF47QeDZ/QjAIjLsjAMkOCee6NWje7WzU5cvnnaYpZMeq2rq3mx7++T43adNJ1VJJ0l3qir9+n3W/S1nqyHr7ZSuSllvnjsmQKAgUAQKAgWBIlAQKAIFgYJAESgIFIGCQEGgCBQEikBBoCBQBAoCRaAgUBAoAgWBgkARKAgUgYJAQaAIFASKQEGgIFAECgJFoCBQECgCBYEiUBAoCBSBgkBBoAgUBIpAQaAgUAQKAkWgIFAQKAIFgSJQECgIFIGCQBEoCBQEikBBoCBQBAq3NHTSZpitf47Wez3b6U7a0gsCHavKDDPrTGqsynbX4x6Pj6shlcTSSwKdujdmmN9oJZXkog9WN56L96b0l+Tzbsq026XTkehMdf788doMCys9WPXxycfLuumq79Sr0xzeHVLZJLE0/GMnaMe1c6sB//BDqV3rAPylG6rbFXSrBcsVD//vCfr2fG2GhR505+Xx5U2naHcqpznM9WsmZhsy9pkZZup0hrHydbrIm/NnSS7SXdehdqeq0jnJYY7yIVOOcj8db0wWBLoanaCzA+1kNSTbacjBb/7AHFNJHmXIw0zyXBbodOUThiVn6I8fmFd7VHeVKZ2tE3RZoD5hWHaCVlVqr+B+PVcCncv3oAgUBIpAQaAgUAQKAkWgIFAQKAIFgSJQECgIFIGCQBEoCBQEikBBoAjUBAgUBIpAQaAgUAQKAkWgIFAQKAIFgSJQECgIFIGCQBEoCBQEikBBoAgUBAoCRaAgUBAoAgWBIlAQKAgUgYJAESgIFASKQEGgCBQECgJFoCBQBAoCBYEiUBAoCBSBwm19B32IgcD0RnF6AAAAAElFTkSuQmCC";
@@ -9845,7 +9847,8 @@ function emptyState(title, text, btn) { return html`<div class="empty"><p class=
 function planInitials() { return S.org.customer ? (initials(S.org.customer) || "A3") : "A3"; }
 
 function wsNavHtml(vw, active) {
-  return html`<a class="nav-item${active ? " active" : ""}${vw.on ? "" : " nav-off"}" href="#/w/${vw.id}" ${active ? raw('aria-current="page"') : ""} data-act="closeNav"><span class="nav-ico">${miniRing(vw)}</span><span class="nav-text">${vw.def.name}</span><span class="nav-count">${vw.on ? vw.c.done + "/" + vw.c.applicable : "Off"}</span></a>`;
+  var tip = vw.def.name + (vw.on ? " (" + vw.c.done + "/" + vw.c.applicable + ")" : " (Out of scope)");
+  return html`<a class="nav-item${active ? " active" : ""}${vw.on ? "" : " nav-off"}" href="#/w/${vw.id}" ${active ? raw('aria-current="page"') : ""} title="${tip}" aria-label="${tip}" data-act="closeNav"><span class="nav-ico">${miniRing(vw)}</span><span class="nav-text">${vw.def.name}</span><span class="nav-count">${vw.on ? vw.c.done + "/" + vw.c.applicable : "Off"}</span></a>`;
 }
 
 /* Plan setup counts as done once the customer and deployment lead are named and there's a go-live date or a guided setup plan. */
@@ -9853,7 +9856,7 @@ function setupDone() { return !!(S.org.customer && S.org.lead && (S.org.golive |
 function sidebarHtml(r) {
   var m = model(), T = m.totals;
   var nav = function (href, icon, label, active, extra) {
-    return html`<a class="nav-item${active ? " active" : ""}" href="${href}" ${active ? raw('aria-current="page"') : ""} data-act="closeNav"><span class="nav-ico">${ico(icon, 19)}</span><span class="nav-text">${label}</span>${extra || ""}</a>`;
+    return html`<a class="nav-item${active ? " active" : ""}" href="${href}" ${active ? raw('aria-current="page"') : ""} title="${label}" aria-label="${label}" data-act="closeNav"><span class="nav-ico">${ico(icon, 19)}</span><span class="nav-text">${label}</span>${extra || ""}</a>`;
   };
   var status;
   if (DEMO) status = html`<div class="status-card status-line" title="You're exploring sample data. Changes aren't saved."><div class="row"><span class="pulse warn"></span><span class="lbl">Sample data</span><span class="when">Not saved</span></div></div>`;
@@ -9869,12 +9872,12 @@ function sidebarHtml(r) {
       <div class="brand-text"><div class="brand-name">Agent 365</div><div class="brand-sub">Sample deployment plan</div></div>
       <button class="collapse-btn" data-act="collapse" aria-label="${P.collapsed ? "Expand sidebar" : "Collapse sidebar"}" title="${P.collapsed ? "Expand sidebar" : "Collapse sidebar"}">${ico("panel", 18)}</button>
     </div>
-    <button class="plan-card" data-act="planMenu" aria-haspopup="menu" aria-label="Plan menu">
+    <button class="plan-card" data-act="planMenu" aria-haspopup="menu" aria-label="Plan menu" title="Plan menu">
       <span class="plan-avatar" aria-hidden="true">${planInitials()}</span>
       <span class="plan-text"><span class="plan-name" style="display:block">${S.org.customer || "Your organization"}</span><span class="plan-sub" style="display:block">${DEMO ? "Sample plan" : trialMode() ? "30-day trial" : "Agent 365 rollout"}</span></span>
       <span class="plan-edit">${ico("chevUD", 16)}</span>
     </button>
-    <button class="search-btn" data-act="palette" aria-label="Search tasks and commands">${ico("search", 18)}<span>Search</span><span class="kbd" aria-hidden="true">${/Mac|iPhone|iPad/.test(navigator.platform || "") ? "\u2318K" : "Ctrl K"}</span></button>
+    <button class="search-btn" data-act="palette" aria-label="Search tasks and commands" title="Search tasks and commands">${ico("search", 18)}<span>Search</span><span class="kbd" aria-hidden="true">${/Mac|iPhone|iPad/.test(navigator.platform || "") ? "\u2318K" : "Ctrl K"}</span></button>
     <div class="side-scroll">
       <div class="nav-label nav-top">Start here</div>
       <nav class="nav" aria-label="Start here">
@@ -10443,7 +10446,19 @@ function resultsHtml(key) {
   var note = html`<p class="count-note" style="margin:0 0 10px" aria-live="polite">Showing <b>${lIn}</b> of ${plural(bIn, "task")} in your plan${lNa ? html`, plus ${lNa} marked Not applicable` : ""}${act.length ? html` \u00B7 ${act.join(", ")} \u00B7 <button class="link-btn link-u" data-act="clearFilters" data-view="${key}">Clear filters</button>` : ""}</p>`;
   var hidBlurb = trialMode() ? "Tasks outside your trial quick start or for agent types you don't use. These don't count toward readiness. Set a status, owner, or due date to add any task to your trial." : "Tasks outside your plan depth, for agent types you don't use, in pillars you turned off, or outside the features you chose. These don't count toward readiness. Set a status to add one, or turn its pillar on.";
   var hidHtml = hidList.length ? html`<div class="task-list hidden-list"><div class="phase-head"><h2>Not in your plan</h2><span class="blurb">${hidBlurb}</span><span class="ph-count">${hidList.length}</span></div>${hidList.map(function (t) { return taskRow(t, { showWs: ctx.showWs, showPhase: true }); })}</div>` : "";
-  return html`${note}${list.length || !hidList.length ? taskGroupsHtml(list, f, ctx) : ""}${hidHtml}`;
+  var mainHtml = "";
+  if (list.length) mainHtml = taskGroupsHtml(list, f, ctx);
+  else if (!hidList.length) {
+    if (!base.length && hid.length && !f.showHidden) {
+      var wsTitle = key === "tasks" ? "No tasks are in your current plan" : "No tasks from " + WS_BY_ID[key.slice(3)].name + " are in your current plan";
+      var wsText = trialMode()
+        ? "Your current trial goals don't include tasks from this workstream, or its agent type is off. Show its " + plural(hid.length, "task") + " below to add any task to your trial, or change your trial goals."
+        : "Tasks here are currently outside your chosen pillars, features, agent types, or plan depth. Show the " + plural(hid.length, "task") + " not in your plan to add individual ones, or adjust your scope in Plan setup.";
+      var wsBtns = html`<div class="empty-actions"><button type="button" class="btn btn-sm btn-primary" data-act="showHiddenTasks" data-view="${key}">Show ${plural(hid.length, "task")} not in plan</button>${trialMode() ? html`<button type="button" class="btn btn-sm" data-act="guideOpen" data-n="3">Change trial goals</button>` : html`<a class="btn btn-sm" href="#/plan">Adjust Plan setup</a>`}</div>`;
+      mainHtml = html`<div class="task-list">${emptyState(wsTitle, wsText, wsBtns)}</div>`;
+    } else mainHtml = taskGroupsHtml(list, f, ctx);
+  }
+  return html`${note}${mainHtml}${hidHtml}`;
 }
 
 function toolbarHtml(key) {
@@ -10548,8 +10563,11 @@ function featRowHtml(f) {
 }
 function viewPlan() {
   var m = model(), mt = S.metrics;
+  var sampleBtn = DEMO
+    ? html`<button type="button" class="btn" data-act="exitDemo">${ico("eye", 16)}Exit sample data</button>`
+    : html`<button type="button" class="btn" data-act="demo">${ico("eye", 16)}Explore sample data</button>`;
   var head = html`${demoBanner()}
-    <header class="hero"><div class="hero-text"><h1>Plan setup</h1><p class="lede">Start here. Use guided setup to answer four quick questions, or configure your agent types, pillars, features, plan depth, owners, and dates yourself. Everything here feeds the dashboard and your exports.</p></div></header>
+    <header class="hero"><div class="hero-text"><h1>Plan setup</h1><p class="lede">Start here. Use guided setup to answer four quick questions, or configure your agent types, pillars, features, plan depth, owners, and dates yourself. Everything here feeds the dashboard and your exports.</p></div><div class="hero-actions">${sampleBtn}</div></header>
     ${guideCardHtml()}`;
   if (UI.guide) return html`${head}<div class="guide-manual-bar"><span>Prefer to configure every section yourself instead?</span><button type="button" class="btn btn-sm" data-act="guideClose">Switch to manual setup</button></div>`;
   return html`${head}
@@ -11596,6 +11614,7 @@ var ACTIONS = {
   levelToggle: function (a) { var p = a.dataset.id; if (p === "Required" || PRIORITIES.indexOf(p) < 0) return; var cur = (S.levels || DEFAULT_LEVELS).slice(), i = cur.indexOf(p); if (i >= 0) cur.splice(i, 1); else cur.push(p); S.levels = PRIORITIES.filter(function (x) { return x === "Required" || cur.indexOf(x) >= 0; }); touch(); render(); },
   setType: function (a) { var id = a.dataset.id, v = a.dataset.v, p = PLAT_BY_ID[id]; if (!p || p.locked || ["1", "2", "off"].indexOf(v) < 0) return; if (v === typeDefault(p)) delete S.platforms[id]; else S.platforms[id] = v; touch(); render(); },
   toggleMore: function (a) { var f = filt(a.dataset.view); f.more = !f.more; render(); },
+  showHiddenTasks: function (a) { var f = filt(a.dataset.view); f.showHidden = true; f.more = true; render(); },
   allPhases: function (a) { var f = filt(a.dataset.view); f.wave = ""; render(); },
   scopeToggle: function (a) { var id = a.dataset.id, w = WS_BY_ID[id]; if (w.locked || TYPE_WS[id]) return; setScope(id, { on: !wsOn(w) }); render(); },
   addTask: function (a) { addTaskDialog(a && a.dataset ? a.dataset.ws : ""); },

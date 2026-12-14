@@ -52,7 +52,6 @@
     "tailwindcss": "^4.2.2",
     "three": "0.186.1",
     "unpdf": "^1.6.2",
-    "xlsx": "^0.18.5",
     "zustand": "^5.0.14"
   },
   "devDependencies": {
@@ -79,6 +78,11 @@
   },
   "overrides": {
     "@typescript-eslint/types": "8.39.0",
-    "@typescript-eslint/tsconfig-utils": "8.39.0"
+    "@typescript-eslint/tsconfig-utils": "8.39.0",
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.8"
+    },
+    "tar": "^8.0.2",
+    "zod": "^4.6.6"
   }
 }
