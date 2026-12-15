@@ -20,11 +20,11 @@ Author:
     Dean Cron
 
 Version:
-    1.0
+    1.1
 
 Requirements:
 
-    1. Admin account with M365 Groups and SPO access
+    1. Admin account with M365 Groups and SPO access (MFA is supported)
     2. Exchange Online and SharePoint Online PowerShell modules must be installed
 
 .EXAMPLE
@@ -39,14 +39,11 @@ $AdminSiteURL="https://tenant-admin.sharepoint.com"
 $ReportOutput="c:\temp\YammerSPOStorage{0}.csv" -f [DateTime]::Now.ToString("yyyy-MM-dd_hh-mm-ss")
 
 <############    YOU SHOULD NOT HAVE TO MODIFY ANYTHING BELOW THIS LINE    ############>
-#Get Credentials
-$Credential = Get-Credential
- 
-#Connect to SPO
-Connect-SPOService -Credential $Credential -Url $AdminSiteURL
+#Connect to SPO (prompts for sign-in, supports MFA)
+Connect-SPOService -Url $AdminSiteURL
    
-#Connect to ExO
-Connect-ExchangeOnline -Credential $Credential -ShowBanner:$False
+#Connect to ExO (prompts for sign-in, supports MFA)
+Connect-ExchangeOnline -ShowBanner:$False
 
 #Array to store Result
 $ResultSet = @()

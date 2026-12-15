@@ -4,9 +4,9 @@ type: script
 category: PowerShell
 summary: Report the SharePoint storage used by every site created through Viva Engage (Yammer) communities.
 author: Dean Cron
-version: 1.0.0
+version: 1.1.0
 published: "2023-07-20"
-updated: "2023-07-20"
+updated: "2026-12-15"
 tags:
   - viva-engage
   - administration
@@ -26,14 +26,14 @@ whyUseIt:
 howToUse: |-
   1. Install the Exchange Online and SharePoint Online PowerShell modules.
   2. Set `$AdminSiteURL` to your tenant's SharePoint admin URL and optionally change `$ReportOutput`.
-  3. Run the script and enter your admin credentials when prompted. Sign-in uses `Get-Credential`, which doesn't work for accounts that require MFA:
+  3. Run the script and sign in when prompted for SharePoint Online and Exchange Online. Interactive sign-in supports accounts that require MFA:
 
      ```powershell
      .\Get-YammerSiteSize.ps1
      ```
 prerequisites:
   - "Exchange Online and SharePoint Online PowerShell modules"
-  - "Admin account with Microsoft 365 Groups and SharePoint Online access that can sign in with a username and password prompt"
+  - "Admin account with Microsoft 365 Groups and SharePoint Online access"
 ---
 
 # Microsoft FastTrack Open Source - Get-YammerSiteSize
@@ -62,7 +62,7 @@ None
 
 ### Execution
 
-Once you’ve made and saved those changes, you’re ready to go. To run the script, just call it with no parameters and enter your admin creds when prompted:
+Once you’ve made and saved those changes, you’re ready to go. To run the script, just call it with no parameters and sign in when prompted for SharePoint Online and Exchange Online. Interactive sign-in supports admin accounts that require multifactor authentication (MFA):
 
 	.\Get-YammerSiteSize.ps1
 
