@@ -6,9 +6,9 @@ summary: Collect Exchange mailbox permissions and build migration batches that k
 author:
   - Alejandro Lopez
   - Sam Portelli
-version: 1.0.0
+version: 1.0.1
 published: "2018-07-24"
-updated: "2023-11-15"
+updated: "2026-12-15"
 tags:
   - exchange
   - mailbox-migration
@@ -22,8 +22,8 @@ whatItIs: >-
   A PowerShell script for Exchange hybrid migrations to Exchange Online. It collects Full Access, Send
   As, Send on Behalf, and calendar permissions from on-premises mailboxes, finds associated delegates
   (spider-web batching), and writes CSV files with permissions, recommended migration batches, and a
-  migration schedule in the format used by the Microsoft FastTrack Mail Migration team. The README
-  documents Exchange 2010 and 2013 environments.
+  migration schedule in the format used by the Microsoft FastTrack Mail Migration team. It runs in the
+  on-premises Exchange Management Shell and applies to Exchange 2010 through 2019.
 whyUseIt:
   - Keep mailboxes that share a manager or delegate in the same migration batch so their access to each other's mailboxes isn't broken by cross-premises permission limits in a hybrid environment.
   - Choose which permission types to collect, and enumerate groups or exclude service accounts and groups.
@@ -37,16 +37,16 @@ howToUse: |-
      .\Find-MailboxDelegates.ps1 -FullAccess -SendOnBehalfTo -SendAs -Calendar -EnumerateGroups
      ```
 prerequisites:
-  - "On-premises Exchange environment with the Exchange Management Tools (the README lists Exchange 2010 and 2013)"
+  - "On-premises Exchange environment (2010 through 2019) with the Exchange Management Tools installed on the machine that runs the script"
   - "Active Directory PowerShell module"
   - "PowerShell 3.0 or later"
 ---
 
 # Microsoft FastTrack Open Source - Find-MailboxDelegates
 
-Migrating to Exchange Online (EXO) using Exchange Hybrid? Make sure to migrate mailboxes with the same manager or delegate (associated delegates) in the same batch otherwise their access to each other's mailbox will be broken. This is because Send-As, Receive-As, or Send on behalf cross premises permissions are not supported with Exchange hybrid environments. You can read all about it here: https://technet.microsoft.com/en-us/library/jj906433(v=exchg.150).aspx
+Migrating to Exchange Online (EXO) using Exchange Hybrid? Make sure to migrate mailboxes with the same manager or delegate (associated delegates) in the same batch, otherwise their access to each other's mailbox can break. Exchange hybrid supports cross-premises Full Access and Send on Behalf permissions with additional configuration, but Send As must be configured manually in both environments, and auto-mapping and folder permissions (such as calendar delegates) aren't supported. Mailboxes that receive an unsupported permission need to move at the same time as the mailbox that grants it. You can read all about it in [Permissions in Exchange hybrid deployments](https://learn.microsoft.com/exchange/permissions).
 
-This script was developed to assist customers with their exchange hybrid migrations into Exchange Online. With this script you can export Exchange 2010/2013 on premises permissions, find their associated delegates (ie spider web batching), and produce a report of mailbox batches that can be used to migrate mailboxes without impacting users.
+This script was developed to assist customers with their Exchange hybrid migrations into Exchange Online. It runs in the Exchange Management Shell for on-premises Exchange (2010 through 2019). With this script you can export on-premises permissions, find their associated delegates (ie spider web batching), and produce a report of mailbox batches that can be used to migrate mailboxes without impacting users.
 
 ## Usage
 
@@ -160,6 +160,8 @@ For extra large environments, please review the "Suggestions for Extra Large Env
 ## Applies To
 - Exchange 2010
 - Exchange 2013
+- Exchange 2016
+- Exchange 2019
 
 ## Author
 
