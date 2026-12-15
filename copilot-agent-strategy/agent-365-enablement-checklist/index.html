@@ -929,6 +929,7 @@ button.stat:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px;
 .legend b { font-weight: 600; color: var(--ink); margin-left: 4px; font-variant-numeric: tabular-nums; }
 @media (max-width: 820px) { .kpi .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpi .stat b { font-size: 28px; } }
 .kpi { grid-template-columns: minmax(210px, 290px) minmax(0, 1fr); }
+@media (max-width: 820px) { .kpi { grid-template-columns: minmax(0, 1fr); } }
 /* v2.8: Microsoft logo, pillar toggles, wider Help page */
 .pil-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media (max-width: 1500px) { .pil-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -1082,8 +1083,8 @@ button.feat-chip.is-on { border-color: var(--pc); color: var(--ink); }
    Workstreams are appended by the data-ws-*.js files.
    ========================================================================== */
 
-var CONTENT_VERSION = "1.3.1";
-var CONTENT_REVIEWED = "2026-11-30";
+var CONTENT_VERSION = "1.3.2";
+var CONTENT_REVIEWED = "2026-12-15";
 /* Microsoft logo (four-square symbol, brand colors), embedded as a PNG so the file stays self-contained. */
 var MS_LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKgAAACoCAYAAAB0S6W0AAACkUlEQVR42u3avW0UURiG0fdjZyz+ZK9FAQgaoBRIqIWQPkgowBG5JWqgASwKQF47QeDZ/QjAIjLsjAMkOCee6NWje7WzU5cvnnaYpZMeq2rq3mx7++T43adNJ1VJJ0l3qir9+n3W/S1nqyHr7ZSuSllvnjsmQKAgUAQKAgWBIlAQKAIFgYJAESgIFIGCQEGgCBQEikBBoCBQBAoCRaAgUBAoAgWBgkARKAgUgYJAQaAIFASKQEGgIFAECgJFoCBQECgCBYEiUBAoCBSBgkBBoAgUBIpAQaAgUAQKAkWgIFAQKAIFgSJQECgIFIGCQBEoCBQEikBBoCBQBAq3NHTSZpitf47Wez3b6U7a0gsCHavKDDPrTGqsynbX4x6Pj6shlcTSSwKdujdmmN9oJZXkog9WN56L96b0l+Tzbsq026XTkehMdf788doMCys9WPXxycfLuumq79Sr0xzeHVLZJLE0/GMnaMe1c6sB//BDqV3rAPylG6rbFXSrBcsVD//vCfr2fG2GhR505+Xx5U2naHcqpznM9WsmZhsy9pkZZup0hrHydbrIm/NnSS7SXdehdqeq0jnJYY7yIVOOcj8db0wWBLoanaCzA+1kNSTbacjBb/7AHFNJHmXIw0zyXBbodOUThiVn6I8fmFd7VHeVKZ2tE3RZoD5hWHaCVlVqr+B+PVcCncv3oAgUBIpAQaAgUAQKAkWgIFAQKAIFgSJQECgIFIGCQBEoCBQEikBBoAjUBAgUBIpAQaAgUAQKAkWgIFAQKAIFgSJQECgIFIGCQBEoCBQEikBBoAgUBAoCRaAgUBAoAgWBIlAQKAgUgYJAESgIFASKQEGgCBQECgJFoCBQBAoCBYEiUBAoCBSBwm19B32IgcD0RnF6AAAAAElFTkSuQmCC";
 
@@ -1408,14 +1409,14 @@ var L = {
   roles: ["Agent management roles and permissions in Microsoft 365 admin center", "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-roles-perms"],
   dataHandling: ["Data handling, data residency, and compliance in Agent 365 observability", "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/data-residency-protection-compliance"],
   secureScore: ["Microsoft Secure Score", "https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score"],
-  frontier: ["Get started with the Microsoft Frontier Program", "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/get-started-frontier"],
-  changeMgmt: ["Modern change management for Microsoft 365 - Overview", "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/plan-for-change-management"],
-  roadmap: ["Microsoft 365 Roadmap", "https://www.microsoft.com/en-us/microsoft-365/roadmap"],
+  frontier: ["Get started with the Microsoft Frontier Program", "https://learn.microsoft.com/en-us/microsoft-365/change-management/get-started-frontier"],
+  changeMgmt: ["Modern change management for Microsoft 365 - Overview", "https://learn.microsoft.com/en-us/microsoft-365/change-management/plan-for-change-management"],
+  roadmap: ["Microsoft Copilot Roadmap", "https://www.microsoft.com/en-us/microsoft-365/roadmap"],
   health: ["How to check Microsoft 365 service health", "https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health"],
 
   macOverview: ["Agent management in Microsoft 365 admin center", "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-365-overview"],
   registry: ["Manage agent registry in Microsoft 365 admin center", "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview"],
-  map: ["Use Agent Map in the Microsoft 365 admin center", "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-map"],
+  map: ["Use Agent Map in the Microsoft 365 admin center", "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-map"],
   settings: ["Agent settings in Microsoft 365 admin center", "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-settings"],
   templates: ["Policy templates", "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/policy-template"],
   requests: ["Manage agent requests in Microsoft 365 admin center", "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-requests"],
@@ -1429,9 +1430,9 @@ var L = {
   defDetect: ["Detect, block, and investigate threats to AI agents", "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-detection-protection"],
   defHunt: ["Hunt for AI agent threats", "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-detection-protection#investigate-ai-agent-threats-and-hunt-for-risks-using-advanced-hunting"],
   defRtp: ["Protect AI agents in real time", "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-real-time-protection"],
-  agentsInfo: ["AgentsInfo table (Preview)", "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-agentsinfo-table"],
+  agentsInfo: ["AgentsInfo table", "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-agentsinfo-table"],
   verifyIngest: ["Verify Agent 365 observability ingestion", "https://learn.microsoft.com/en-us/microsoft-agent-365/developer/direct-open-telemetry-troubleshooting#verify-ingestion"],
-  csExternal: ["Set up an external security provider for Copilot Studio", "https://learn.microsoft.com/en-us/microsoft-copilot-studio/external-security-provider"],
+  csExternal: ["Enable external threat detection and protection for Copilot Studio custom agents (preview)", "https://learn.microsoft.com/en-us/microsoft-copilot-studio/external-security-provider"],
 
   entraId: ["What is Microsoft Entra Agent ID?", "https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id"],
   entraManage: ["Manage agent identities", "https://learn.microsoft.com/en-us/entra/agent-id/manage-agent-identities-admin"],
@@ -1441,9 +1442,9 @@ var L = {
   ca: ["Conditional Access for agents", "https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id"],
   caAuto: ["Configure policies for autonomous agents", "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-autonomous-agents"],
   caReport: ["Conditional Access report-only mode", "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only"],
-  idp: ["ID Protection for agents", "https://learn.microsoft.com/en-us/entra/id-protection/concept-risky-agents"],
-  accessPkg: ["Access packages for agents", "https://learn.microsoft.com/en-us/entra/agent-id/agent-access-packages"],
-  idGov: ["Identity Governance for agents", "https://learn.microsoft.com/en-us/entra/id-governance/agent-id-governance-overview"],
+  idp: ["Risky agents (preview)", "https://learn.microsoft.com/en-us/entra/id-protection/concept-risky-agents"],
+  accessPkg: ["Access packages for Agent identities", "https://learn.microsoft.com/en-us/entra/agent-id/agent-access-packages"],
+  idGov: ["Governing Agent identities and access", "https://learn.microsoft.com/en-us/entra/id-governance/agent-id-governance-overview"],
   sponsor: ["Lifecycle workflows: agent sponsor tasks", "https://learn.microsoft.com/en-us/entra/id-governance/agent-sponsor-tasks"],
   lcw: ["Create a lifecycle workflow", "https://learn.microsoft.com/en-us/entra/id-governance/create-lifecycle-workflow"],
   gsaAgents: ["Configure network security for Copilot Studio agents", "https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-secure-web-ai-gateway-agents"],
@@ -1455,23 +1456,23 @@ var L = {
   pvPerms: ["Permissions in the Microsoft Purview portal", "https://learn.microsoft.com/en-us/purview/purview-permissions"],
   pvDspmPerms: ["Permissions for DSPM", "https://learn.microsoft.com/en-us/purview/data-security-posture-management-permissions"],
   pvBilling: ["Microsoft Purview billing models", "https://learn.microsoft.com/en-us/purview/purview-billing-models"],
-  pvConsider: ["Considerations for DSPM for AI", "https://learn.microsoft.com/en-us/purview/dspm-for-ai-considerations"],
-  pvDspm: ["Data Security Posture Management for AI", "https://learn.microsoft.com/en-us/purview/dspm-for-ai"],
-  pvAudit: ["Audit logs for Copilot and AI activities", "https://learn.microsoft.com/en-us/purview/audit-copilot"],
+  pvConsider: ["Considerations for DSPM for AI - (classic)", "https://learn.microsoft.com/en-us/purview/dspm-for-ai-considerations"],
+  pvDspm: ["Learn about Microsoft Purview Data Security Posture Management (DSPM)", "https://learn.microsoft.com/en-us/purview/data-security-posture-management-learn-about"],
+  pvAudit: ["Audit logs for Copilot and AI applications", "https://learn.microsoft.com/en-us/purview/audit-copilot"],
   pvAuditSearch: ["Search the audit log", "https://learn.microsoft.com/en-us/purview/audit-search"],
   pvLabelsSpo: ["Enable sensitivity labels for SharePoint and OneDrive", "https://learn.microsoft.com/en-us/purview/sensitivity-labels-sharepoint-onedrive-files"],
   pvLabelsStart: ["Get started with sensitivity labels", "https://learn.microsoft.com/en-us/purview/get-started-with-sensitivity-labels"],
   pvAutoLabel: ["Apply a sensitivity label automatically", "https://learn.microsoft.com/en-us/purview/apply-sensitivity-label-automatically"],
   pvEncrypt: ["Restrict access with encryption in sensitivity labels", "https://learn.microsoft.com/en-us/purview/encryption-sensitivity-labels"],
   pvDlpCreate: ["Create and deploy a DLP policy", "https://learn.microsoft.com/en-us/purview/dlp-create-deploy-policy"],
-  pvDlpCopilot: ["DLP to protect Copilot interactions", "https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about"],
+  pvDlpCopilot: ["Microsoft Purview DLP for Microsoft 365 Copilot and Cowork", "https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about"],
   pvEndpointDlp: ["Endpoint data loss prevention", "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about"],
-  pvDevices: ["Onboard devices to Microsoft Purview", "https://learn.microsoft.com/en-us/purview/device-onboarding-overview"],
+  pvDevices: ["Onboard Windows devices into Microsoft 365 overview", "https://learn.microsoft.com/en-us/purview/device-onboarding-overview"],
   pvIrm: ["Monitor agents with Insider Risk Management", "https://learn.microsoft.com/en-us/purview/insider-risk-management-monitoring-agents"],
   pvCc: ["Communication Compliance for generative AI", "https://learn.microsoft.com/en-us/purview/communication-compliance-copilot"],
   pvRetention: ["Retention for Copilot and AI apps", "https://learn.microsoft.com/en-us/purview/retention-policies-copilot"],
-  pvEdisc: ["Search for AI application data in eDiscovery", "https://learn.microsoft.com/en-us/purview/edisc-search-copilot-data"],
-  pvCompliance: ["Assessments for AI regulations", "https://learn.microsoft.com/en-us/purview/compliance-manager-assessments"],
+  pvEdisc: ["Search for and delete AI application data in eDiscovery", "https://learn.microsoft.com/en-us/purview/edisc-search-copilot-data"],
+  pvCompliance: ["Assessments for AI regulations", "https://learn.microsoft.com/en-us/purview/compliance-manager-assessments#assessments-for-ai-regulations"],
 
   spoSam: ["SharePoint Advanced Management prerequisites", "https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites"],
   spoDag: ["Data access governance reports", "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-reports"],
@@ -1480,7 +1481,7 @@ var L = {
   spoAgentInsights: ["Insights on SharePoint agents", "https://learn.microsoft.com/en-us/sharepoint/insights-on-sharepoint-agents"],
   spoRcd: ["Restricted content discovery", "https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery"],
   spoRac: ["Restricted site access control", "https://learn.microsoft.com/en-us/sharepoint/restricted-access-control"],
-  spoManage: ["Manage access for agents in SharePoint", "https://learn.microsoft.com/en-us/sharepoint/manage-access-agents-in-sharepoint"],
+  spoManage: ["Manage access to agents in SharePoint", "https://learn.microsoft.com/en-us/sharepoint/manage-access-agents-in-sharepoint"],
   spoIntegration: ["Agent 365 and SharePoint integration", "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/sharepoint-integration"],
 
   ppDlp: ["Configure data policies for agents", "https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention"],
@@ -1508,7 +1509,7 @@ var L = {
   devPublish: ["Publish an agent", "https://learn.microsoft.com/en-us/microsoft-agent-365/developer/publish"],
   devInstance: ["Create an agent instance", "https://learn.microsoft.com/en-us/microsoft-agent-365/developer/create-instance"],
   devTooling: ["Add and manage Agent 365 tools", "https://learn.microsoft.com/en-us/microsoft-agent-365/developer/tooling"],
-  connected: ["Connected platforms (registry sync)", "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms"],
+  connected: ["Connected platforms in Microsoft Agent 365 (preview)", "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms"],
   foundryInt: ["Agent 365 integration for Microsoft Foundry agents", "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-365-integration"],
   foundryGov: ["Manage compliance, guardrails, Defender, and Purview in Foundry", "https://learn.microsoft.com/en-us/azure/foundry/control-plane/how-to-manage-compliance-security"],
   foundryPv: ["Purview support for Microsoft Foundry", "https://learn.microsoft.com/en-us/purview/ai-azure-foundry"],
@@ -1519,8 +1520,8 @@ var L = {
   local: ["Local agents in the Microsoft 365 admin center", "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-local"],
   localDiscovery: ["Local AI agent discovery with Defender for Endpoint", "https://learn.microsoft.com/en-us/defender-endpoint/local-agent-discovery-overview"],
   localHunt: ["Discover local AI agents with Microsoft Defender for Endpoint", "https://learn.microsoft.com/en-us/defender-endpoint/discover-local-ai-agents"],
-  runtime: ["AI agent runtime protection", "https://learn.microsoft.com/en-us/defender-endpoint/ai-agent-runtime-protection-overview"],
-  runtimeCfg: ["Configure AI agent runtime protection", "https://learn.microsoft.com/en-us/defender-endpoint/configure-ai-agent-runtime-protection"],
+  runtime: ["AI agent runtime protection (Preview)", "https://learn.microsoft.com/en-us/defender-endpoint/ai-agent-runtime-protection-overview"],
+  runtimeCfg: ["Set up AI agent runtime protection with Microsoft Defender for Endpoint (Preview)", "https://learn.microsoft.com/en-us/defender-endpoint/configure-ai-agent-runtime-protection"],
   intuneEnroll: ["Microsoft Intune device enrollment guide", "https://learn.microsoft.com/en-us/intune/device-enrollment/guide"],
 
   usage: ["Microsoft Copilot usage report", "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage"],
@@ -1842,7 +1843,7 @@ var WORKSTREAMS = [
 ],
 [
 "About administrator roles in the Microsoft 365 admin center",
-"https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/about-admin-roles"
+"https://learn.microsoft.com/en-us/microsoft-365/admin-center/about-admin-roles"
 ],
 [
 "Microsoft Entra built-in roles",
@@ -1985,7 +1986,7 @@ var WORKSTREAMS = [
 ],
 [
 "Use Agent Map in the Microsoft 365 admin center",
-"https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-map"
+"https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-map"
 ],
 [
 "Agent management roles and permissions in Microsoft 365 admin center",
@@ -2012,12 +2013,12 @@ var WORKSTREAMS = [
 "req": "A Copilot or E7 license for users of Copilot-related Frontier features; enrolling users in Frontier doesn't require a Copilot license. Agent 365 Frontier features need at least one E7 license.",
 "desc": "Frontier gives opt-in early access to prerelease capabilities, including Agent 365 features such as agents with their own identity (AI teammates) and Shadow AI. Frontier features are preview with no SLA and no HIPAA BAA coverage, and Microsoft says not to use Frontier for product evaluations. Limit enrollment to a named test group.",
 "done": "A documented decision exists, and if you opt in, only the test group is enrolled.",
-"where": "Microsoft 365 admin center → Copilot → Settings → View all → Copilot Frontier",
+"where": "Microsoft 365 admin center → Settings → Org settings → Organization profile → Release preferences (or Copilot → Settings → View all → Copilot Frontier)",
 "preview": true,
 "links": [
 [
 "Get started with the Microsoft Frontier Program",
-"https://learn.microsoft.com/en-us/microsoft-365/admin/manage/get-started-frontier"
+"https://learn.microsoft.com/en-us/microsoft-365/change-management/get-started-frontier"
 ],
 [
 "Preview Microsoft Agent 365 features through the Frontier program",
@@ -2026,14 +2027,14 @@ var WORKSTREAMS = [
 ],
 "steps": [
 "Review preview terms with legal, including no SLA and no HIPAA BAA coverage.",
-"In Copilot → Settings → View all, open Copilot Frontier and choose Specific users and groups.",
+"Open Settings → Org settings → Organization profile → Release preferences (or Copilot → Settings → View all → Copilot Frontier), turn on Frontier, and choose Specific users and groups.",
 "Select the Frontier test group, then allow up to three hours for features to appear.",
 "For Agent 365 Frontier, a Global Administrator selects Try now in Agents → Overview and accepts the terms.",
 "Confirm Allow agents and plugins built by Microsoft is on, or Frontier agents stay unavailable.",
 "After you accept the terms, open Billing → Licenses and confirm you see 25 active Microsoft 365 Frontier for AI Teammates licenses."
 ],
 "ord": 130,
-"rollback": "Set Copilot Frontier back to No access, the default, or remove the test group from Specific users and groups. Users then lose Frontier-only features and agents, so tell testers before you change it.",
+"rollback": "Toggle Turn on Frontier to Off (or set Copilot Frontier back to No access in the legacy view), or remove the test group from Specific users and groups. Users then lose Frontier-only features and agents, so tell testers before you change it.",
 "step": 1
 },
 {
@@ -2152,7 +2153,7 @@ var WORKSTREAMS = [
 ],
 [
 "Use Agent Map in the Microsoft 365 admin center",
-"https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-map"
+"https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-map"
 ],
 [
 "Agent management in Microsoft 365 admin center",
@@ -2161,7 +2162,7 @@ var WORKSTREAMS = [
 ],
 "steps": [
 "Open Agents → All agents → Registry and clear filters before you count.",
-"Review the Total agents, Agents without owners, and Unmanaged agents tiles.",
+"Review the Total agents, Agents without owners, Unmanaged agents, and Agents At risk tiles.",
 "Filter by Platform and Publisher type, then export the list for offline triage.",
 "Open the Map to spot clusters by platform and drill into unfamiliar agents.",
 "Open an agent's Activity tab to review sessions, exceptions, active users, and runtime for a date range, and export to CSV for deeper analysis.",
@@ -2189,7 +2190,7 @@ var WORKSTREAMS = [
 ],
 [
 "Get started with the Microsoft Frontier Program",
-"https://learn.microsoft.com/en-us/microsoft-365/admin/manage/get-started-frontier"
+"https://learn.microsoft.com/en-us/microsoft-365/change-management/get-started-frontier"
 ]
 ],
 "steps": [
@@ -2421,7 +2422,7 @@ var WORKSTREAMS = [
 ],
 [
 "Use Agent Map in the Microsoft 365 admin center",
-"https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-map"
+"https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-map"
 ],
 [
 "Manage agent registry in Microsoft 365 admin center",
@@ -2452,7 +2453,7 @@ var WORKSTREAMS = [
 "pri": "Optional",
 "phase": "operate",
 "req": "Agent 365 license. Delegated calls need AI Administrator or Global Administrator. Global service only.",
-"desc": "List and get operations are available in Microsoft Graph v1.0, while update, block, unblock, and reassign are still preview. Use CopilotPackages.Read.All for reporting, follow every @odata.nextLink, and filter on requestStatus to report the approval queue. Don't build on the older Entra agentRegistry beta API, which Agent 365 is replacing.",
+"desc": "List and get operations are available in Microsoft Graph v1.0, while update, block, unblock, and reassign are still preview. Use CopilotPackages.Read.All for reporting, follow every @odata.nextLink, and filter on requestStatus to report the approval queue. Use the Agent 365 Package Management API (/v1.0/copilot/admin/catalog/packages) for unified tenant-wide registry reporting; Microsoft Entra agent registration APIs remain supported for identity registration, while Agent 365 is the converged registry and control plane.",
 "done": "A scheduled job exports the full registry and the pending request queue to your reporting store.",
 "where": "Microsoft Graph → /v1.0/copilot/admin/catalog/packages",
 "preview": false,
@@ -2496,7 +2497,7 @@ var WORKSTREAMS = [
 "pri": "Optional",
 "phase": "operate",
 "req": "The service description lists conditions-based rules for automating agent lifecycle actions as an Agent 365 capability, not a core one. Confirm in your tenant.",
-"desc": "Two more management rules help at scale: block ownerless agents without usage, and reject publish requests older than a set number of days. Each rule shows the impacted agents before it runs. Agree thresholds with owners and the service desk first. An action center, due in preview in December 2026, will start with inactive and ownerless agents and put them in one review and cleanup queue.",
+"desc": "Two more management rules help at scale: block ownerless agents without usage, and reject publish requests older than a set number of days. Each rule shows the impacted agents before it runs. Agree thresholds with owners and the service desk first. Microsoft announced at Ignite 2026 an upcoming action center preview to gather inactive and ownerless agents into one review and cleanup queue; confirm availability in your tenant and Microsoft Learn before relying on it.",
 "done": "Both rules exist with agreed thresholds, and each run has a reviewed preview and a change record.",
 "where": "Agents → Settings → Agent management rules",
 "preview": false,
@@ -2563,10 +2564,10 @@ var WORKSTREAMS = [
 "title": "Triage agents at risk from the registry",
 "pri": "Recommended",
 "phase": "operate",
-"req": "Agent 365 or E7 license",
-"desc": "The Risks column and Agents at risk tile combine signals from Entra, Defender, and Purview so AI admins can see risks without security roles. Counts can lag the security portals by up to an hour. Deep links open the source portal only for users with the right role, and Purview IRM alerts need an IRM role. Dynamic agent risk, in preview since Ignite 2026, combines runtime identity, access, data, endpoint, cloud, and network signals with exposure and blast radius into one risk level per agent. It updates as the agent acts, is targeted, or changes, and shows the same level in the Microsoft 365 admin center, Defender, Entra, and Purview. Microsoft is also working with Check Point, Cyera, Darktrace, and Zenity to add their signals through Microsoft Sentinel.",
+"req": "Agent 365 or E7 license (Dynamic agent risk requires Microsoft 365 E7)",
+"desc": "The Agents At risk tile (counting agents with low, medium, or high risk) and Dynamic agent risk (preview) combine correlated findings from Microsoft Entra ID Protection, Microsoft Defender, and Microsoft Purview across Exposure, Blast radius, and Runtime risk into one overall risk level (rather than a raw count of individual detections), showing consistent levels across the Microsoft 365 admin center, Defender, Entra, and Purview. Coverage varies by agent type: agents acting under their own identity (such as Foundry and Copilot Studio) and Windows local agents receive an overall and runtime risk level; user-delegated agents (Agent Builder, SharePoint, M365 Agents Toolkit) and non-Windows local agents show N/A for overall and runtime risk (exposure and blast radius only); and cloud agents outside the Microsoft cloud are currently not supported. Exposure and blast radius alone cap at Medium (High requires medium/high runtime risk or confirmed compromise), and neither None nor N/A guarantees an agent is safe. Deep links open each source portal only for users holding the required Entra, Defender, or Purview DSPM permissions.",
 "done": "A weekly triage routes each high-severity risk to its security owner with a ticket.",
-"where": "Agents → All agents → Registry → Agents at risk",
+"where": "Agents → All agents → Registry → Agents At risk",
 "preview": false,
 "links": [
 [
@@ -2578,7 +2579,7 @@ var WORKSTREAMS = [
 "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-365-overview"
 ],
 [
-"AI agent posture risk in Microsoft Defender",
+"Understand AI agent risk in Microsoft Defender",
 "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-risk-assessment"
 ],
 [
@@ -2587,12 +2588,12 @@ var WORKSTREAMS = [
 ]
 ],
 "steps": [
-"Select the Agents at risk tile to filter the registry.",
-"Open the Risks count for an agent and review signals by severity and source.",
-"Send each signal to the owning security team using the source link.",
-"Make sure IRM investigators hold IRM Analyst or IRM Investigator for Purview links.",
+"Select the Agents At risk tile to filter the registry.",
+"Open an agent's risk details to review its Dynamic agent risk level alongside Exposure, Blast radius, Runtime risk, and supporting evidence.",
+"Route each finding to the owning security team using the source portal links (Entra, Defender, or Purview).",
+"Confirm security investigators hold the applicable Entra risky-agents, Defender unified RBAC, or Purview DSPM roles for those source portals.",
 "Track each item to closure and review trends in the steering meeting.",
-"When dynamic agent risk reaches your tenant, sort the queue by its risk level and confirm that the Microsoft 365 admin center and the security portals show the same level for a sample agent."
+"For user-delegated and non-Windows local agents showing N/A for overall risk, review Exposure and Blast radius separately rather than treating N/A as safe."
 ],
 "ord": 111,
 "step": 11,
@@ -2616,7 +2617,7 @@ var WORKSTREAMS = [
 ],
 [
 "Manage multiple tenants in the Microsoft 365 admin center",
-"https://learn.microsoft.com/en-us/microsoft-365/admin/multi-tenant/manage"
+"https://learn.microsoft.com/en-us/microsoft-365/tenant/manage"
 ],
 [
 "What is Microsoft Entra Tenant Governance? (preview)",
@@ -2689,7 +2690,7 @@ var WORKSTREAMS = [
 "req": "Frontier program, currently for tenants with at least 50 Copilot licenses. Global Administrator, Global Reader, AI Administrator, or AI Reader to view use cases.",
 "desc": "Use case classification, a Frontier preview announced as Agent Map use cases at Ignite 2026, labels each agent session with a use case from a built-in taxonomy and shows the results on each agent's Activity tab and in Agent Map. Use it to see what agents actually do, spot several agents doing the same work, and decide which to keep, consolidate, or retire. It covers Copilot Studio, Foundry, declarative, and connected-platform agents, not Code, Autopilot, or Researcher. Classifications are directional, not an audit record, and aren't meant for performance management.",
 "done": "Use cases served by more than one agent are reviewed with their owners, and each overlap has a keep, consolidate, or retire decision.",
-"where": "Microsoft 365 admin center → Agents → Agent Map → Group by → Use cases",
+"where": "Microsoft 365 admin center → Agents → All agents → Map → Group by → Use cases",
 "preview": true,
 "links": [
 [
@@ -2698,7 +2699,7 @@ var WORKSTREAMS = [
 ],
 [
 "Use Agent Map in the Microsoft 365 admin center",
-"https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-map"
+"https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-map"
 ],
 [
 "What's new in Microsoft Agent 365: Ignite 2026",
@@ -2767,7 +2768,7 @@ var WORKSTREAMS = [
 "on": true,
 "summary": "Security for AI, inventory, hunting, and runtime protection",
 "why": "Defender gives your SOC the same detection and response for agents that it has for users and devices: inventory, posture, alerts, hunting, and real-time protection for supported agents.",
-"tip": "Since July 1, 2026, Defender agent posture, detection, blocking, and hunting need Agent 365 or E7, and GCC lists only hunting as available. Copilot Studio real-time protection now onboards automatically at tenant level (preview); if you onboarded through the Copilot Studio step on the Get started page, re-create your blocking rules before that experience retires on December 23, 2026. Threat detection and Foundry real-time protection are also in preview, so confirm coverage per platform.",
+"tip": "Since July 1, 2026, Defender agent posture, detection, blocking, and hunting need Agent 365 or E7; in GCC, cloud agent discovery and inventory (and AgentsInfo hunting) are supported, while agent risk assessment, security recommendations, the attack surface graph, BehaviorInfo, and local agent discovery aren't supported. Copilot Studio real-time protection now onboards automatically at tenant level (preview); if you onboarded through the Copilot Studio step on the Get started page, re-create your blocking rules before that experience retires on December 23, 2026. Threat detection and Foundry real-time protection are also in preview, so confirm coverage per platform.",
 "tasks": [
 {
 "n": 1,
@@ -2798,12 +2799,12 @@ var WORKSTREAMS = [
 "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-changes"
 ],
 [
-"Connected platforms in Microsoft Agent 365",
+"Connected platforms in Microsoft Agent 365 (preview)",
 "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms"
 ]
 ],
 "steps": [
-"Confirm at least one user has an Agent 365 or E7 license, list platforms to protect, and note that GCC lists only hunting as available.",
+"Confirm at least one user has an Agent 365 or E7 license, list platforms to protect, and note that GCC supports cloud agent discovery, inventory, and AgentsInfo hunting, while agent risk assessment, recommendations, the attack surface graph, BehaviorInfo, and local agent discovery aren't supported.",
 "If you aren't licensed yet, start an admin-led Agent 365 trial (25 seats for 30 days) and contact your Microsoft account team.",
 "Find saved queries, custom detections, workbooks, and API scripts that use AIAgentsInfo, and update them to AgentsInfo and its new column names.",
 "Re-create any pre-July 2026 Agent 365 block rules under Settings → Security for AI → Policies & rules → Real-time protection, and re-create Copilot Studio blocking rules there before December 23, 2026 if you used the existing onboarding.",
@@ -2888,9 +2889,9 @@ var WORKSTREAMS = [
 "pri": "Recommended",
 "phase": "validate",
 "req": "",
-"desc": "Defender's AI agents inventory covers Copilot Studio, Foundry, Microsoft 365, supported non-Microsoft platforms, and local agents discovered on endpoints. Compare it with the Microsoft 365 agent registry and investigate differences, which can point to missing connections, unsupported platforms, or agents outside Agent 365. Review risk level and recommendations together, because Defender calculates them separately, and use each agent page's attack-surface relationships to prioritize fixes. Since Ignite 2026, posture assessment also covers agents built on Amazon Bedrock, Google Gemini, Google Vertex AI, and Anthropic Claude, in preview as announced at Ignite 2026 but not yet documented on Learn; bring them into scope by connecting their platforms through Connected platforms.",
+"desc": "Defender's AI agents inventory covers Copilot Studio, Foundry, Microsoft 365, supported non-Microsoft platforms, and local agents discovered on endpoints. Compare it with the Microsoft 365 agent registry and investigate differences, which can point to missing connections, unsupported platforms, or agents outside Agent 365. Review risk level and recommendations together, because they answer different questions — configuration recommendations can contribute to exposure, yet a high-risk agent may have no recommendations while a lower-risk agent can still have actionable recommendations — and use each agent page's attack-surface relationships to prioritize fixes. Although Ignite 2026 announced preview posture assessment for Amazon Bedrock, Google Gemini, Google Vertex AI, and Anthropic Claude (and supported connected platforms appear in inventory), Microsoft Learn currently lists cloud agents running outside the Microsoft cloud as not supported for Dynamic agent risk (preview), so verify risk coverage in your tenant rather than assuming risk levels populate.",
 "done": "Agent counts per platform match, or each difference has a documented cause and owner.",
-"where": "Defender portal → Assets → AI agents → Agents",
+"where": "Defender portal → Assets → AI agents → Cloud agents",
 "preview": false,
 "links": [
 [
@@ -2898,7 +2899,7 @@ var WORKSTREAMS = [
 "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-inventory"
 ],
 [
-"AI agent posture risk in Microsoft Defender",
+"Understand AI agent risk in Microsoft Defender",
 "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-risk-assessment"
 ],
 [
@@ -2906,7 +2907,7 @@ var WORKSTREAMS = [
 "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview"
 ],
 [
-"Connected platforms in Microsoft Agent 365",
+"Connected platforms in Microsoft Agent 365 (preview)",
 "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms"
 ],
 [
@@ -2915,12 +2916,12 @@ var WORKSTREAMS = [
 ]
 ],
 "steps": [
-"In the Defender portal, go to Assets → AI agents and select the Agents tab.",
-"Filter by Platform, Publish status, and Risk level, and note agent counts per platform.",
+"In the Defender portal, go to Assets → AI agents and select the Cloud agents tab.",
+"Filter by Dynamic agent risk, Runtime level, Exposure level, Blast radius level, Agent name, Platform, or Status, and note agent counts per platform.",
 "In the Microsoft 365 admin center, go to Agents → All agents → Registry and compare counts for the same platforms.",
 "For large inventories, compare with the AgentsInfo latest-state query instead of paging through the portal.",
-"For third-party platforms, check Connected platforms and re-run Sync agents, because synchronization is manual.",
-"Open high-risk agents, review risk indicators, attack-surface relationships, and recommendations, then assign fixes to owners with a due date."
+"For third-party platforms, check Connected platforms for sync status or trigger an on-demand sync if recent changes haven't synced yet.",
+"Open high-risk agents, review Exposure and Blast radius indicators, attack-surface relationships, and recommendations, then assign fixes to owners with a due date."
 ],
 "ord": 40,
 "step": 5,
@@ -3115,7 +3116,7 @@ var WORKSTREAMS = [
 "pri": "Required",
 "phase": "golive",
 "req": "",
-"desc": "Make sure your SOC can triage AI agent alerts and incidents, hunt agent activity, and contain an agent before agents reach production. Define who disables an agent identity, blocks an agent in the registry (a block of a SharePoint or Foundry agent limits it only in Copilot Chat), or confirms compromise in ID Protection. Test the path with a tabletop exercise.",
+"desc": "Make sure your SOC can triage AI agent alerts and incidents, hunt agent activity, and contain an agent before agents reach production. Define who disables an agent identity, blocks an agent in the registry (a block of a non-upgraded SharePoint .agent file or Foundry agent limits it only in Copilot Chat), or confirms compromise in ID Protection. Test the path with a tabletop exercise.",
 "done": "Runbooks, on-call routing, and a tabletop exercise cover agent incidents.",
 "where": "",
 "preview": false,
@@ -3137,7 +3138,7 @@ var WORKSTREAMS = [
 "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-actions"
 ],
 [
-"ID Protection for agents",
+"Risky agents (preview)",
 "https://learn.microsoft.com/en-us/entra/id-protection/concept-risky-agents"
 ],
 [
@@ -3174,7 +3175,7 @@ var WORKSTREAMS = [
 "steps": [
 "Choose a discovery source: the Defender for Endpoint integration, a log collector, or a supported secure web gateway.",
 "For endpoints, go to Settings → Endpoints → General → Advanced features, turn on Microsoft Defender for Cloud Apps, and save.",
-"Turn on network protection for macOS devices, and allow up to two hours for data to appear.",
+"Turn on network protection for macOS discovery (and enable Cloud Protection and Network Protection in block mode across endpoints, plus the Microsoft Defender Browser Protection add-on in non-Microsoft browsers, before blocking unsanctioned apps), and allow up to two hours for data to appear.",
 "Go to Cloud apps → Cloud discovery → Discovered apps and filter the category to Generative AI.",
 "Review users, risk scores, and top users for each AI app, and record a sanction decision with an owner.",
 "Create an app discovery policy where Category equals Generative AI, applied to all continuous reports, to alert on new AI apps.",
@@ -3333,7 +3334,7 @@ var WORKSTREAMS = [
 "steps": [
 "Agree the blueprint name, sponsor, owner, and required permissions with the agent's business owner before you create it.",
 "Create the blueprint with the Entra admin center wizard, Microsoft Graph, or a365 setup all for Agent 365 custom agents.",
-"Add a managed identity as a federated credential for production, and use secrets or certificates only for testing.",
+"Add a managed identity (federated credential) or a Key Vault/HSM-backed certificate for production (rotate certificates at least annually), and use client secrets only for initial development or testing.",
 "Configure inheritable permissions with enumerated scopes, and have a Privileged Role Administrator grant any application permissions.",
 "Confirm the blueprint appears in the Agent 365 registry, and if you used Graph, call the Agent Registry API.",
 "Verify owners, sponsors, and granted permissions on the blueprint page, and store generated configuration files securely."
@@ -3349,7 +3350,7 @@ var WORKSTREAMS = [
 "pri": "Recommended",
 "phase": "configure",
 "req": "",
-"desc": "Define an attribute set with attributes such as AgentApprovalStatus or DataSensitivity that use predefined values, then assign them to agent identities or blueprints so Conditional Access can target them. Plan names carefully, because attribute sets and definitions can't be renamed or deleted, only deactivated. Global Administrator can't define or assign attributes by default, so assign the attribute roles separately.",
+"desc": "Define an attribute set with attributes such as AgentApprovalStatus or DataSensitivity that use predefined values, then assign them to agent identities or blueprints so Conditional Access can target them. Plan names carefully, because attribute sets can't be renamed, deleted, or deactivated, and attribute definitions can only be deactivated. Global Administrator can't define or assign attributes by default, so assign the attribute roles separately.",
 "done": "Attributes exist and a pilot agent has values assigned.",
 "where": "Entra admin center → Entra ID → Custom security attributes",
 "preview": false,
@@ -3394,8 +3395,8 @@ var WORKSTREAMS = [
 "title": "Create report-only Conditional Access policies for agents",
 "pri": "Required",
 "phase": "configure",
-"req": "Microsoft 365 E7, or Agent 365 with Entra ID P1 or Microsoft 365 E3 (Entra ID P2 or Microsoft 365 E5 for agent risk)",
-"desc": "Target the identity that receives the token: user policies cover agents acting on behalf of users, agent identity policies cover autonomous agents, and agent user policies cover agents with their own user account. Start with a high-risk agent block and an approved-agents allowlist, both in Report-only. Policies scoped to users don't include agent users, and Conditional Access doesn't apply when security defaults are on. Microsoft announced at Ignite 2026 that Conditional Access can now set policies for agents acting on a user's behalf separately from that user's own policies, and that dynamic controls can evaluate policy at the point of action. Check which supported scenarios are available in your tenant before you design for them.",
+"req": "Microsoft 365 E7, or Agent 365 with Entra ID P1 or Microsoft 365 E3 (Entra ID P2 or Microsoft 365 E5 for ID Protection agent risk; Microsoft 365 E7 for Dynamic agent risk)",
+"desc": "Target the identity that receives the token: user policies cover agents acting on behalf of users, agent identity policies cover autonomous agents (a policy targeting an agent identity blueprint covers only the agent identity, not its agent user account), and agent user policies cover agents with their own user account. Start with a high-risk agent block and an approved-agents allowlist, both in Report-only; note that risk-based policies now evaluate compounded Dynamic agent risk (so more agents may meet thresholds, while exposure and blast radius alone cap at Medium so misconfigured agents without runtime risk aren't blocked by High-risk policies). Policies scoped to users don't include agent users, and Conditional Access doesn't apply when security defaults are on. Microsoft announced at Ignite 2026 that Conditional Access can now set policies for agents acting on a user's behalf separately from that user's own policies, and that dynamic controls can evaluate policy at the point of action. Check which supported scenarios are available in your tenant before you design for them.",
 "done": "Report-only results for pilot agents show the expected would-be outcomes and no unintended blocks.",
 "where": "Entra admin center → Entra ID → Conditional Access → Policies",
 "preview": false,
@@ -3434,7 +3435,7 @@ var WORKSTREAMS = [
 "Check Conditional Access → Policies for the Microsoft-managed policy Block all high risk agents from accessing all resources (Preview). Microsoft creates it in Report-only and turns it on at least 30 days later unless you set it On or Off, so review its state and exclusions before you create your own.",
 "Create a policy for All agent identities, All resources, Agent risk High, and Block, with Enable policy set to Report-only.",
 "Create an allowlist policy that blocks all agent identities except those with an approved attribute value, in Report-only.",
-"For agent user accounts (Preview), create separate policies that target All agent users or selected agent users, because group-based scoping isn't supported, and add the Agent execution environments (Preview) condition so device or network requirements apply only to endpoint sessions.",
+"For agent user accounts (Preview), create separate policies that target All agent users, selected agent users, or custom security attributes (group-based scoping isn't supported), and add the Agent execution environments (Preview) condition so device compliance or compliant network controls apply only to endpoint sessions (currently Intune-managed Windows 365 Cloud PCs for Agents, with the Global Secure Access client for compliant network).",
 "Keep emergency access accounts excluded from any user policies you change to cover on-behalf-of agent access.",
 "Review report-only results for agent sign-ins in the sign-in logs and the Conditional Access insights workbook."
 ],
@@ -3507,18 +3508,18 @@ var WORKSTREAMS = [
 },
 {
 "n": 7,
-"role": "Security Operator",
+"role": "Security Administrator (Security Reader, Security Operator, or AI Reader to view)",
 "title": "Review risky agents and assign the response",
 "pri": "Recommended",
 "phase": "configure",
-"req": "Entra ID P2 during preview; Agent 365 license required soon",
-"desc": "ID Protection detects agent risk automatically, with nothing to turn on, and flags behavior such as unfamiliar resource access or sign-in spikes. Learning mode suppresses behavioral detections for new agents, and risk from on-behalf-of activity is attributed to the user, not the agent. Decide who reviews the Risky agents report and who can confirm compromise, which triggers risk-based block policies.",
-"done": "The Risky agents report is reviewed on a schedule, a response owner is named, and agent risk data reaches the SIEM.",
+"req": "Microsoft 365 E7 (required for Dynamic agent risk), or Microsoft Agent 365 paired with Microsoft Entra ID P2 or Microsoft 365 E5 (for ID Protection for Agents)",
+"desc": "Dynamic agent risk (preview) combines correlated signals from Microsoft Entra ID Protection, Microsoft Defender, and Microsoft Purview across exposure risk, blast radius, and runtime risk into one overall risk assessment (local Windows agents also require Defender for Endpoint AI agent runtime protection). Exposure and blast radius alone cap an agent at Medium, while High requires medium or high runtime risk or administrator confirmation of compromise. Learning mode suppresses behavioral detections for new agents except for Early life malicious activity, and risk from on-behalf-of activity is attributed to the user. Viewing the Risky agents report requires Security Reader, Security Operator, AI Reader, or higher, while Confirm compromise, Confirm safe, and Dismiss risk require Security Administrator; note that Dismiss risk permanently suppresses exposure risk indicators from being flagged again.",
+"done": "The Risky agents report is reviewed on a schedule, a Security Administrator response owner is named, and agent risk data reaches the SIEM.",
 "where": "Entra admin center → ID Protection → Risky agents",
 "preview": true,
 "links": [
 [
-"ID Protection for agents",
+"Risky agents (preview)",
 "https://learn.microsoft.com/en-us/entra/id-protection/concept-risky-agents"
 ],
 [
@@ -3527,14 +3528,14 @@ var WORKSTREAMS = [
 ]
 ],
 "steps": [
-"Open the Risky agents report from the ID Protection menu, and review risk level, risk state, and sponsors.",
-"Open Risk detections → Agent detections to review detection events from up to the past 90 days.",
-"Define when analysts confirm compromise, confirm safe, dismiss risk, or disable an agent.",
-"Export risk data to Log Analytics or your SIEM with Entra diagnostic settings.",
-"Use the riskyAgents and agentRiskDetections Microsoft Graph collections for automation and reporting."
+"Open the Risky agents report from the ID Protection menu, and review overall risk level, risk state, and sponsors.",
+"Select an agent to inspect its overall risk, exposure, blast radius, runtime risk, and supporting evidence, and pivot into Microsoft Defender → Assets → AI agents for exposure recommendations and the blast-radius map.",
+"Define when a Security Administrator selects Confirm compromise, Confirm safe, or Dismiss risk (remembering Dismiss risk won't flag those exposure indicators again), and who disables an agent identity.",
+"Export risk data (RiskyAgents and AgentRiskEvents) to Log Analytics or your SIEM with Entra diagnostic settings, noting that some dynamic agent risk details aren't included in these tables yet.",
+"Use the /identityProtection/riskyAgents and /identityProtection/agentRiskDetections Microsoft Graph endpoints for automation and reporting, noting the same partial-detail caveat for dynamic agent risk."
 ],
 "ord": 70,
-"rollback": "If an analyst confirmed compromise by mistake, select Confirm safe to set the agent's risk to None after review. Owners or admins re-enable an agent that was disabled from the report.",
+"rollback": "If an administrator confirmed compromise by mistake, a Security Administrator selects Confirm safe to clear risk and help prevent similar false positives (avoid Dismiss risk casually, because dismissed exposure risk indicators aren't flagged again). Owners or admins re-enable an agent that was disabled from the report.",
 "step": 6
 },
 {
@@ -3554,7 +3555,7 @@ var WORKSTREAMS = [
 "https://learn.microsoft.com/en-us/entra/agent-id/agent-access-packages"
 ],
 [
-"Governing Agent Identities",
+"Governing Agent identities and access",
 "https://learn.microsoft.com/en-us/entra/id-governance/agent-id-governance-overview"
 ]
 ],
@@ -3597,18 +3598,18 @@ var WORKSTREAMS = [
 "https://learn.microsoft.com/en-us/entra/id-governance/on-demand-workflow"
 ],
 [
-"Governing Agent Identities",
+"Governing Agent identities and access",
 "https://learn.microsoft.com/en-us/entra/id-governance/agent-id-governance-overview"
 ]
 ],
 "steps": [
 "Confirm manager, department, and leave-date attributes are populated and governed for users who sponsor agents.",
-"Go to ID Governance → Lifecycle workflows → Workflows and create a workflow from the Transition agent sponsorships when a sponsor leaves or when a sponsor changes roles template; both need an Agent 365 license.",
+"Go to ID Governance → Lifecycle workflows → Workflows and create a workflow from the Transition agent sponsorships when a sponsor leaves or when a sponsor changes roles template (requires Microsoft 365 E7, or Agent 365 paired with Entra ID P1 or Microsoft 365 E3).",
 "Set the trigger and scope to a pilot group or a governed attribute rule, and check View rule syntax.",
 "Add the sponsor tasks: email the manager, email cosponsors, and transfer agent identity sponsorships to the manager.",
 "Create it with Enable schedule cleared, then use Run on demand for up to 10 test users.",
 "Review the run results, then turn on the schedule after change approval.",
-"Optionally, review the Default Agent Identity Inactivity Lifecycle Policy (Preview) under ID Governance → Lifecycle workflows → Lifecycle policies → Agent ID, which notifies sponsors and owners after 60 days of inactivity, disables the identity at 90 days, and deletes it at 455 days."
+"Optionally, review the Default Agent Identity Inactivity Lifecycle Policy (no license required) under ID Governance → Lifecycle workflows → Lifecycle policies → Agent ID, which notifies sponsors and owners after 60 days of inactivity, disables the identity at 90 days, and deletes it at 455 days."
 ],
 "ord": 90,
 "rollback": "Turn off the workflow schedule first, then correct its scope or tasks. Reverse a wrong sponsorship transfer by setting the correct sponsor on each affected agent identity. Only an owner or administrator, not a sponsor, can recover an agent identity that the inactivity policy disabled or deleted.",
@@ -3648,8 +3649,8 @@ var WORKSTREAMS = [
 "Go to Entra ID → Monitoring & health → Sign-in logs and set Is Agent to Yes.",
 "Filter Agent type by Agent Identity, Agent ID user, or Agent Identity Blueprint, and check every sign-in log type.",
 "Open a test agent sign-in and review the Conditional Access and Report-only tabs.",
-"In audit logs, check agentType on initiatedBy and targetResources to find agent-related changes.",
-"Use the Microsoft Graph beta signIns query filtered on agent/agentType for repeatable evidence at scale."
+"In audit logs, check agentType on initiatedBy, performedBy, and targetResources to find agent-related changes (pass Prefer: include-unknown-enum-members in Graph requests to receive blueprint-principal and agent-user values).",
+"Use the Microsoft Graph beta signIns query combining agent/agentType with the applicable signInEventTypes filter for each sign-in log category for repeatable evidence at scale."
 ],
 "ord": 100,
 "step": 6
@@ -3660,7 +3661,7 @@ var WORKSTREAMS = [
 "title": "Enable network controls for Copilot Studio agent traffic",
 "pri": "Optional",
 "phase": "configure",
-"req": "Agent 365 or Microsoft 365 E7; tenant onboarded to Global Secure Access; Power Platform environment with Dataverse",
+"req": "Microsoft 365 E7 (includes Agent 365 and Entra Suite), or Microsoft Agent 365 paired with Microsoft Entra Internet Access; tenant onboarded to Global Secure Access; Power Platform environment with Dataverse",
 "desc": "Forward Copilot Studio agent traffic to Global Secure Access per environment or environment group, then link web content, threat intelligence, or file filtering policies to the baseline profile. The baseline profile applies per tenant, and Conditional Access-linked security profiles aren't supported for agents. Some traffic isn't covered, such as Bing search, Dataverse knowledge, LLM calls, agent flows, child agents, and unsupported connectors, so record the gaps.",
 "done": "Traffic logs show forwarded agent traffic and filters behave as designed.",
 "where": "Power Platform admin center → Security → Identity & access → Global Secure Access for Agents",
@@ -3834,7 +3835,7 @@ var WORKSTREAMS = [
 "pri": "Recommended",
 "phase": "configure",
 "req": "",
-"desc": "Give each admin team only the Purview role groups it needs for DSPM, DLP, labels, retention, insider risk, and eDiscovery. Assign role groups to security groups, use PIM for Groups for just-in-time access, and set expiry dates on temporary assignments. A broad Entra role overrides administrative unit scoping, so don't combine the two.",
+"desc": "Give each admin team only the Purview role groups it needs for DSPM, DLP, labels, retention, insider risk, and eDiscovery. Assign role groups to security groups (supported in Microsoft 365 commercial cloud only), use PIM for Groups for just-in-time access, and set expiry dates on temporary assignments. A broad Entra role overrides administrative unit scoping, so don't combine the two.",
 "done": "A role matrix maps each admin team to its role groups, and each named admin can open only the solutions they own.",
 "where": "Purview portal → Settings → Roles and scopes → Role groups",
 "preview": false,
@@ -3948,7 +3949,7 @@ var WORKSTREAMS = [
 "Confirm audit ingestion is on with Get-AdminAuditLogConfig in Exchange Online PowerShell, not Security & Compliance PowerShell.",
 "Make sure the searcher holds the Audit Logs or View-Only Audit Logs role, for example through Audit Reader.",
 "Run a known test interaction with a pilot agent instance and note the time.",
-"In Audit → Search, select Agent 365 activities, such as Invoked AI agent (AIInvokeAgent) and Executed AI tool (AIExecuteTool), and the agent user.",
+"In Audit → Search, select Agent 365 activities — Invoked AI agent (AIInvokeAgent), Executed AI tool (AIExecuteTool), Made AI inference call (AIInferenceCall), and Applied AI guardrail (AIGuardrail) — and the agent user.",
 "Open a returned record and confirm the agent identity, activity, and timestamp.",
 "Confirm operation names in your exported records before scripting Search-UnifiedAuditLog or Graph API searches or building alerts.",
 "Export the results and store them as deployment evidence."
@@ -3964,7 +3965,7 @@ var WORKSTREAMS = [
 "pri": "Recommended",
 "phase": "validate",
 "req": "",
-"desc": "AI observability in the current DSPM shows Agent 365 instances with activity in the last 30 days, ranked by insider risk level, with remediation recommendations. The classic DSPM versions don't support Agent 365, and the Apps and agents page doesn't include it. Coverage varies by agent type.",
+"desc": "AI observability in the current DSPM inventories AI agents — both cloud agents and local agents — with activity in the last 30 days, showing agent risk levels from Dynamic Agent Risk (preview) alongside sensitive interactions and governing policies (note that risk level filters are temporarily unavailable). The classic DSPM versions don't support Agent 365, and the Apps and agents page doesn't include it. Coverage varies by agent type.",
 "done": "AI observability lists your pilot agents with owner, agent user ID, and risk level, and you saved a dated baseline.",
 "where": "Purview portal → DSPM → AI observability",
 "preview": false,
@@ -3988,7 +3989,7 @@ var WORKSTREAMS = [
 ],
 "steps": [
 "Open DSPM, not DSPM (classic) or DSPM for AI (classic), and select AI observability.",
-"Review agents with activity in the last 30 days, sorted by risk level from Insider Risk Management.",
+"Review cloud and local agents with activity in the last 30 days and inspect risk levels from Dynamic Agent Risk (preview) — noting that risk level filters are temporarily unavailable.",
 "Review the top risky activities: oversharing, exfiltration, and unethical behavior.",
 "Open each pilot agent and confirm owner, Entra-enabled status, created date, and agent user ID.",
 "Assign each remediation recommendation to the owning admin team.",
@@ -4067,7 +4068,7 @@ var WORKSTREAMS = [
 "If it's False, run Set-SPOTenant -EnableAIPIntegration $true, or a Global Administrator selects Turn on now in the portal.",
 "For Multi-Geo, connect to each geo's admin URL and run the command in every geo.",
 "Allow about 15 minutes, then upload a labeled test file and confirm the label in Office for the web.",
-"If agents use PDF files, also turn on PDF support with the Protect PDFs with Auto-labeling banner or Set-SPOTenant -EnableSensitivityLabelforPDF $true, because auto-labeling policies skip PDFs until then.",
+"If agents use PDF files, also turn on PDF support with the Protect PDFs with Auto-labeling banner or Set-SPOTenant -EnableSensitivityLabelforPDF $true (requires SharePoint Online Management Shell 16.0.24211.12000+, and Multi-Geo tenants must run it in every geo), because auto-labeling policies skip PDFs until then.",
 "Publish new labels to a few test users first, verify after an hour, and wait a day before widening.",
 "Treat disabling as a last resort, because newly encrypted files then lose search, eDiscovery, and DLP support."
 ],
@@ -4107,9 +4108,9 @@ var WORKSTREAMS = [
 ],
 "steps": [
 "Identify where each agent saves output, such as specific SharePoint libraries, OneDrive accounts, or mailboxes.",
-"Ask site owners to set a default sensitivity label on agent output libraries, which labels new and edited files.",
+"Ask SharePoint site admins to set a default sensitivity label on agent output libraries, which labels new and edited files (an auto-labeling policy can also apply library default labels to existing files across up to 10 sites per batch).",
 "Create an auto-labeling policy with sensitive info type or trainable classifier conditions for those locations.",
-"Scope SharePoint to up to 1,000 explicit sites, or use an adaptive scope to target up to 50,000 sites.",
+"Scope SharePoint to up to 1,000 explicit sites in the portal, or associate a SharePoint adaptive scope via Security & Compliance PowerShell (New-AutoSensitivityLabelPolicy -SharePointAdaptiveScopes) to target up to 50,000 sites.",
 "Select Run policy in simulation mode, and don't allow automatic turn-on if changes need formal approval.",
 "Review matches with data owners, refine conditions, then turn on the policy as Compliance Administrator or Compliance Data Administrator.",
 "Record locations that auto-labeling can't cover as residual risks with an owner."
@@ -4121,7 +4122,7 @@ var WORKSTREAMS = [
 },
 {
 "n": 8,
-"role": "Information Protection Admin",
+"role": "Information Protection Admins",
 "title": "Grant approved agents VIEW and EXTRACT rights on encrypted labels",
 "pri": "Optional",
 "phase": "configure",
@@ -4245,8 +4246,8 @@ var WORKSTREAMS = [
 "title": "Restrict Microsoft 365 Copilot processing of sensitive content",
 "pri": "Recommended",
 "phase": "configure",
-"req": "",
-"desc": "The Microsoft Copilot, Copilot Chat, and Copilot Cowork DLP location can exclude labeled files and emails from responses, and block prompts or web searches that contain sensitive info types (prompt blocking is in preview). It covers Microsoft 365 Copilot, Copilot Chat, and Cowork, and label rules also restrict Copilot Studio agents whose knowledge source is SharePoint. It doesn't inspect files uploaded into prompts, covers labeled email only if sent on or after January 1, 2025, doesn't support calendar invites, and excluded items can still appear as citations. At Ignite 2026, Microsoft announced previews that block Copilot from referencing files with sensitive information even when they aren't labeled, and extend prompt protection to attachments and linked files.",
+"req": "Microsoft 365 E5 (or equivalent) required for Sensitivity labels and Performing Web Searches rules",
+"desc": "The Microsoft Copilot, Copilot Chat, and Copilot Cowork DLP location can exclude labeled files and emails from responses, block prompts or web searches that contain sensitive info types (prompt blocking is in preview), and block external email from grounding or citation using Email is received from → External users (preview; metadata-only sender-domain check; not yet supported for Cowork). It covers Microsoft 365 Copilot, Copilot Chat, and Cowork, and label rules also restrict Copilot Studio agents for Teams, SharePoint, and Microsoft 365 Copilot whose knowledge source is SharePoint. Scoping applies to the user who submits the prompt (not the item owner), doesn't inspect files uploaded into prompts, covers labeled email only if sent on or after January 1, 2025, doesn't support calendar invites, and excluded items can still appear as citations. At Ignite 2026, Microsoft announced previews that block Copilot from referencing files with sensitive information even when they aren't labeled, and extend prompt protection to attachments and linked files.",
 "done": "A test prompt over labeled content returns nothing from that item in simulation and after enforcement, while unlabeled content still works.",
 "where": "Purview portal → Data Loss Prevention → Policies → Create policy → Custom",
 "preview": false,
@@ -4275,11 +4276,11 @@ var WORKSTREAMS = [
 "steps": [
 "Review the Default DLP policy - Protect sensitive M365 Copilot interactions, which starts in simulation mode.",
 "Create a Custom policy and turn on only the Microsoft Copilot, Copilot Chat, and Copilot Cowork location.",
-"Add a rule with Content contains → Sensitivity labels and the action Prevent Copilot from processing content.",
-"Put sensitive info type conditions for prompts or web searches in separate rules, because they can't share a rule.",
+"Add a rule with Content contains → Sensitivity labels and the action Prevent Copilot and Cowork from processing content.",
+"Put sensitive info type conditions (for prompts or web searches) in a separate rule from sensitivity label conditions, because Sensitivity labels and Sensitive information types can't share a rule.",
 "Run in simulation mode, review matches, and allow up to four hours for changes to apply.",
-"Set a compliance URL in policy tips so blocked users reach your internal guidance.",
-"Turn on after sign-off; this location supports administrative units, but support is still rolling out, so confirm it's available in your tenant before you delegate it, and otherwise central admins own it."
+"Set a compliance URL in policy tips so blocked Copilot users reach your internal guidance (customizing this link isn't yet supported for Cowork).",
+"Turn on after sign-off; administrative unit support (preview) is still rolling out for this location, so confirm it's available in your tenant before delegating, and otherwise central admins own it."
 ],
 "ord": 100,
 "rollback": "Return the policy to simulation mode or turn it off; changes can take up to four hours to reach Copilot. Agents can then use labeled content again, so narrow the label condition before you re-enforce.",
@@ -4293,7 +4294,7 @@ var WORKSTREAMS = [
 "pri": "Optional",
 "phase": "configure",
 "req": "Windows or macOS devices onboarded to Purview; Purview extension for Chrome or Firefox on Windows",
-"desc": "Warn or block people who paste or upload sensitive data to generative AI websites from managed devices. Microsoft Edge enforces natively, while Chrome and Firefox on Windows need the Microsoft Purview extension. This control covers people using public AI sites, not agent identities.",
+"desc": "Warn or block people who paste or upload sensitive data to generative AI websites from managed devices. Microsoft Edge and macOS Safari enforce natively, while Chrome and Firefox on Windows need the Microsoft Purview extension (Paste to supported browsers on macOS is in preview). This control covers people using public AI sites, not agent identities.",
 "done": "On a pilot device, a test paste into a generative AI site is audited in simulation and then warned or blocked as designed.",
 "where": "Purview portal → Data Loss Prevention → Policies → Devices location",
 "preview": false,
@@ -4333,7 +4334,7 @@ var WORKSTREAMS = [
 },
 {
 "n": 12,
-"role": "Insider Risk Management Admin",
+"role": "Insider Risk Management Admins",
 "title": "Confirm the Risky Agents policy in Insider Risk Management",
 "pri": "Recommended",
 "phase": "configure",
@@ -4376,7 +4377,7 @@ var WORKSTREAMS = [
 },
 {
 "n": 13,
-"role": "Communication Compliance Admin",
+"role": "Communication Compliance Admins",
 "title": "Decide whether agent interactions need communication compliance review",
 "pri": "Optional",
 "phase": "configure",
@@ -4419,9 +4420,9 @@ var WORKSTREAMS = [
 "pri": "Recommended",
 "phase": "configure",
 "req": "",
-"desc": "Use Microsoft Copilot experiences for Microsoft 365 Copilot and Copilot Studio, Enterprise AI apps for Foundry and connected apps, and the Teams, OneDrive and SharePoint, and email locations for Agent 365 instances. Non-Copilot AI apps need a collection policy that captures content, and their retention is billed pay-as-you-go. Agree duration and disposition with legal before you publish.",
+"desc": "Use Microsoft Copilot experiences for Microsoft 365 Copilot and Copilot Studio, Enterprise AI apps for Foundry and connected apps, and the Teams, OneDrive and SharePoint, and email locations for Agent 365 instances. AI apps other than Microsoft 365 Copilot and Copilot Studio (including Security Copilot, Copilot in Fabric, Foundry, and enterprise or other AI apps) need a collection policy that captures content, and their retention is billed pay-as-you-go. Agree duration and disposition with legal before you publish.",
 "done": "Published retention policies cover each agent location, and legal has approved the duration and disposition.",
-"where": "Purview portal → Data Lifecycle Management → Retention policies",
+"where": "Purview portal → Data Lifecycle Management → Policies → Retention policies",
 "preview": false,
 "links": [
 [
@@ -4451,7 +4452,7 @@ var WORKSTREAMS = [
 "Add Enterprise AI apps for Foundry and connected apps after confirming a collection policy captures content.",
 "Include Agent 365 instances in Teams, OneDrive and SharePoint, and Exchange retention as you would users.",
 "Use a Users adaptive scope for large populations, and confirm its membership before relying on it.",
-"Split older Teams chats and Copilot interactions policies so Copilot retention is managed separately.",
+"Action required before January 15, 2027: starting January 15, 2027, legacy Teams chats and Copilot interactions policies become Teams-only and stop retaining or deleting both new and previously retained Microsoft 365 Copilot interactions. Create a dedicated policy targeting Microsoft Copilot experiences before that date.",
 "Expect deletion to take days, because a timer job runs every 1 to 7 days and holds suspend it."
 ],
 "ord": 140,
@@ -4487,7 +4488,7 @@ var WORKSTREAMS = [
 "steps": [
 "Create a test case in eDiscovery → Cases and add the test user and agent instance as data sources.",
 "Build the query with Type → Contains any of → Copilot activity to include all AI app activity.",
-"Narrow by item class, such as IPM.SkypeTeams.Message.Copilot.Studio.* for Copilot Studio or IPM.SkypeTeams.Message.ConnectedAIApp.AzureAI.<resource> for Foundry.",
+"Narrow by item class, such as IPM.SkypeTeams.Message.Copilot.Studio.* for Copilot Studio or IPM.SkypeTeams.Message.ConnectedAIApp.AzureAI.<AzureResourceName> for Foundry.",
 "Run the search, add results to a review set, and complete a test export.",
 "Manage eDiscovery Manager membership through reviews, because it doesn't support expiring assignments.",
 "Close the test case and release any test holds when validation is done."
@@ -4499,14 +4500,14 @@ var WORKSTREAMS = [
 },
 {
 "n": 16,
-"role": "Compliance Manager Administrator",
+"role": "Compliance Manager Administrators",
 "title": "Review the AI regulations assessment in Compliance Manager",
 "pri": "Optional",
 "phase": "operate",
-"req": "",
+"req": "Premium template licenses for AI regulations; Azure AI Project Manager or Azure AI User RBAC role on relevant Foundry accounts to add Foundry agents",
 "desc": "Agent 365 instances are included automatically in Compliance Manager assessments for AI regulations, such as the EU AI Act, ISO/IEC 42001, and NIST AI RMF. These are premium templates that count toward your purchased premium licenses. Use an assessment to map the controls you built to improvement actions and find gaps.",
 "done": "An AI regulation assessment has a dated baseline score, and open improvement actions have owners and due dates.",
-"where": "Purview portal → Compliance Manager → Assessments",
+"where": "Purview portal → Compliance Manager → Regulations (Premium AI templates) / Assessments",
 "preview": false,
 "links": [
 [
@@ -4523,10 +4524,10 @@ var WORKSTREAMS = [
 ]
 ],
 "steps": [
-"Agree which AI regulations apply with legal, and confirm your premium template entitlement.",
-"In Compliance Manager, find the regulation under Premium AI templates and create an assessment.",
+"Agree which AI regulations apply with legal, confirm your premium template entitlement, and confirm the Azure AI Project Manager or Azure AI User role on relevant Foundry accounts if assessing Foundry agents.",
+"In Compliance Manager → Regulations, find the regulation under Premium AI templates and create an assessment.",
 "Assign improvement actions to the owning admin teams and upload evidence from this checklist.",
-"Give evidence reviewers the Compliance Manager Assessor role instead of administrator rights.",
+"Give evidence contributors Compliance Manager Assessor (and read-only reviewers Compliance Manager Reader) instead of administrator rights.",
 "Export the assessment as a dated baseline and schedule regular reassessments."
 ],
 "ord": 160,
@@ -4616,7 +4617,7 @@ var WORKSTREAMS = [
 "pri": "Optional",
 "phase": "configure",
 "req": "Pay-as-you-go billing or Agent 365 for policies; Purview Audit alone is included",
-"desc": "Turn on Purview in the Foundry Control Plane for each Azure subscription that hosts Foundry apps and agents. The older Defender for Cloud setting is being deprecated and doesn't include Foundry agent data. Data security policies apply only to calls that use Microsoft Entra ID user-context tokens; other calls are audited and classified but not enforced.",
+"desc": "Turn on Purview in the Foundry Control Plane for each Azure subscription that hosts Foundry apps and agents. The older Defender for Cloud setting is being deprecated and doesn't include Foundry agent data. Data security policies apply only to calls that use Microsoft Entra ID user-context tokens (other calls are audited and classified but not enforced), and Insider Risk Management, Communication Compliance, Data Lifecycle Management, and eDiscovery also require a Purview collection policy that captures content (task 20).",
 "done": "Foundry interactions from each enabled subscription appear in DSPM activity explorer, and a user-context test call is evaluated by policy.",
 "where": "Foundry portal → Manage → Compliance → Data security and governance",
 "preview": false,
@@ -4657,10 +4658,10 @@ var WORKSTREAMS = [
 "title": "Capture AI prompts and responses with collection policies",
 "pri": "Optional",
 "phase": "configure",
-"req": "Pay-as-you-go billing for non-Microsoft 365 AI apps",
+"req": "Purview E5 (or equivalent); pay-as-you-go billing for non-Microsoft 365 AI apps",
 "desc": "Copilot in Fabric, Security Copilot, Foundry, and other non-Microsoft 365 AI apps need a collection policy before Insider Risk Management, Communication Compliance, retention, and eDiscovery can use their prompts and responses. Without content capture, Purview keeps only detected sensitive information. Scope each policy to the users and apps you need.",
 "done": "AI interaction events for each in-scope app show prompt and response text in DSPM activity explorer to an authorized viewer.",
-"where": "Purview portal → DSPM → Actions → Remediation actions",
+"where": "Purview portal → Data Loss Prevention (or Information Protection) → Classifiers → Collection policies, or DSPM → Tasks and actions → Remediation actions",
 "preview": false,
 "links": [
 [
@@ -4688,6 +4689,9 @@ var WORKSTREAMS = [
 "rollback": "Edit the policy to turn off content capture or narrow its scope, or delete it; it shows PendingDeletion until removal completes. Retention, eDiscovery, and other solutions then stop receiving new prompts and responses from those apps.",
 "step": 7,
 "platforms": [
+"foundry",
+"custom",
+"external",
 "thirdparty",
 "publicai"
 ],
@@ -4738,10 +4742,10 @@ var WORKSTREAMS = [
 "title": "Set audit log retention for agent activity",
 "pri": "Optional",
 "phase": "configure",
-"req": "Audit (Premium), such as Microsoft 365 E5, for retention beyond 180 days",
-"desc": "Audit (Premium) keeps Exchange, SharePoint, OneDrive, and Entra records for one year, but records from other services are kept for 180 days by default. If investigations or regulations need longer, create an audit log retention policy for agent and AI activity. Ten-year retention needs an add-on license.",
+"req": "Audit (Premium), such as Microsoft 365 E5, for retention beyond 180 days; 10-Year Audit Log Retention add-on for 3, 5, 7, or 10 years",
+"desc": "Audit (Premium) keeps Exchange, SharePoint, OneDrive, and Entra records for one year, but records from other services are kept for 180 days by default. If investigations or regulations need longer, create an audit log retention policy for agent and AI activity. Any retention beyond one year (3, 5, 7, or 10 years) requires the 10-Year Audit Log Retention add-on license in addition to E5 / Audit (Premium). Note that audit records generated by non-user entities (such as service principals, system events, and applications) have a fixed one-year retention and aren't configurable by custom policies.",
 "done": "An audit log retention policy covers agent and AI record types for the period legal approved.",
-"where": "Purview portal → Audit",
+"where": "Purview portal → Audit → Audit retention policies",
 "preview": false,
 "links": [
 [
@@ -4808,7 +4812,7 @@ var WORKSTREAMS = [
 },
 {
 "n": 24,
-"role": "Insider Risk Management Admin",
+"role": "Insider Risk Management Admins",
 "title": "Detect risky AI use by people with the Risky AI usage policy",
 "pri": "Optional",
 "phase": "configure",
@@ -4847,13 +4851,13 @@ var WORKSTREAMS = [
 "req": "",
 "desc": "Agent 365 instances get sensitive data classification automatically, and results appear as Sensitive info types and AI interaction events in DSPM activity explorer. Check detection with a known test value before you build DLP or insider risk policies on it. Plan custom sensitive info types or trainable classifiers for data it misses.",
 "done": "Activity explorer shows a Sensitive info types event with the expected type for the test agent interaction.",
-"where": "Purview portal → DSPM → Activity explorer → AI activities",
+"where": "Purview portal → DSPM → Discover → Activity explorer → AI activities",
 "rollback": "",
 "n": 25,
 "preview": false,
 "steps": [
 "Run a pilot agent interaction that includes a nonproduction value matching a sensitive info type, such as a test credit card number.",
-"In DSPM, open Activity explorer and select the AI activities tab.",
+"In DSPM, open Discover → Activity explorer and select the AI activities tab.",
 "Filter for the test user and find the Sensitive info types and AI interaction events.",
 "Confirm the detected types match the sensitive data your organization cares about most.",
 "Have an investigator with Content Explorer Content Viewer or Data Security AI Content Viewer check the prompt and response text.",
@@ -4898,7 +4902,7 @@ var WORKSTREAMS = [
 "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about"
 ],
 [
-"Onboard devices to Microsoft Purview",
+"Onboard Windows devices into Microsoft 365 overview",
 "https://learn.microsoft.com/en-us/purview/device-onboarding-overview"
 ],
 [
@@ -5517,8 +5521,8 @@ var WORKSTREAMS = [
 "pri": "Recommended",
 "phase": "configure",
 "req": "Microsoft 365 Copilot or pay-as-you-go billing",
-"desc": "Permissions on each .agent file decide who can use or edit the agent, and users only get answers from sources they can already open. Bound knowledge sources with site permissions and Restricted Access Control. SharePoint agents don't need activation, and blocking one in the Microsoft 365 admin center affects only Copilot Chat.",
-"done": ".agent file and site permissions match the intended audience, and a test user outside it gets no content from restricted sources.",
+"desc": "For legacy .agent file agents, permissions on each .agent file decide who can use or edit the agent, users only get answers from sources they can already open, and blocking one in the Microsoft 365 admin center affects only Copilot Chat (not SharePoint, OneDrive, or Teams). Microsoft is upgrading the SharePoint agent experience so agents join the Copilot app home experience and Microsoft plugin registry, place onto pages via the Agent Chat web part, and unlock full Microsoft 365 admin center governance and lifecycle actions. Bound knowledge sources with site permissions and Restricted Access Control.",
+"done": ".agent file and site permissions match the intended audience, pay-as-you-go billing is updated for upgraded agents where used, and a test user outside scope gets no content from restricted sources.",
 "where": "",
 "preview": false,
 "links": [
@@ -5536,15 +5540,15 @@ var WORKSTREAMS = [
 ]
 ],
 "steps": [
-"Confirm users have a Microsoft Copilot license, or are in the security group on a SharePoint agents pay-as-you-go billing policy.",
-"Review who can edit each important .agent file and remove broad edit rights.",
+"Confirm users have a Microsoft Copilot license, or are in the security group on a SharePoint agents pay-as-you-go billing policy (update existing .agent pay-as-you-go feature billing so users can continue using upgraded SharePoint agents).",
+"Plan upgrading existing .agent file agents to the new SharePoint agent experience so they gain full Microsoft 365 admin center governance and lifecycle actions (use the Agent Chat web part to embed upgraded agents on SharePoint pages), and remove broad edit rights on remaining .agent files.",
 "Check that knowledge source sites have right-sized permissions, and add Restricted Access Control to sensitive ones.",
 "Use DLP conditions on the .agent file extension, because you can't apply a sensitivity label to .agent files yet.",
 "Turn on Restricted Content Discovery for sites where nobody should create or use agents. It hides the agent entry points there.",
-"Turn off the Microsoft Copilot for SharePoint service plan for users who shouldn't use SharePoint agents. This also turns off Copilot in OneDrive."
+"Turn off the Microsoft Copilot for SharePoint service plan for users who shouldn't use SharePoint agents. This also turns off Copilot in OneDrive and the SharePoint page authoring Copilot."
 ],
 "ord": 70,
-"rollback": "Restore the previous .agent file and site permissions, and remove Restricted Access Control or Restricted Content Discovery if they block legitimate use. Turning the Copilot for SharePoint service plan back on also restores Copilot in OneDrive.",
+"rollback": "Restore the previous .agent file and site permissions, and remove Restricted Access Control or Restricted Content Discovery if they block legitimate use. Turning the Copilot for SharePoint service plan back on also restores Copilot in OneDrive and the SharePoint page authoring Copilot.",
 "step": 8,
 "platforms": [
 "sharepoint"
@@ -5558,7 +5562,7 @@ var WORKSTREAMS = [
 "pri": "Recommended",
 "phase": "validate",
 "req": "",
-"desc": "For one Agent Builder agent and one Copilot Studio agent, create, share, submit, check the registry, apply a template, block, delete, and restore. Record what each action does on each platform, because behavior differs: blocking a SharePoint or Foundry agent affects only Copilot Chat, a Microsoft 365 admin center delete is a soft delete with a 30-day recovery window, and admin actions fail on Copilot Studio agents in environments with the Power Platform IP firewall in active enforcement mode.",
+"desc": "For one Agent Builder agent and one Copilot Studio agent, create, share, submit, check the registry, apply a template, block, delete, and restore. Record what each action does on each platform, because behavior differs: blocking a non-upgraded SharePoint .agent file or Foundry agent affects only Copilot Chat, a Microsoft 365 admin center delete is a soft delete with a 30-day recovery window, and admin actions fail on Copilot Studio agents in environments with the Power Platform IP firewall in active enforcement mode.",
 "done": "A signed-off lifecycle test record and a per-platform Block and Delete reference exist, with evidence of each admin action.",
 "where": "",
 "preview": false,
@@ -5606,9 +5610,9 @@ var WORKSTREAMS = [
 "pri": "Recommended",
 "phase": "plan",
 "req": "Managed Environments; makers need premium licenses to run assets in managed developer environments",
-"desc": "Move makers out of the shared default environment so you can apply different rules to personal, team, and production agents. Environment routing gives each maker a managed developer environment, and environment groups apply your rules automatically.",
+"desc": "Move makers out of the shared default environment so you can apply different rules to personal, team, and production agents. Environment routing gives each maker a managed developer environment, and environment groups apply your published rules automatically. Unmanaged developer environments are deprecated (marked suspended starting December 15, 2026, and deleted starting January 15, 2027); developer environments created by Environment routing are managed and unaffected.",
 "done": "Routing sends new makers to a governed environment group, and production agents run only in managed environments with named owners.",
-"where": "Power Platform admin center → Manage → Environment groups",
+"where": "Power Platform admin center → Manage → Environment groups and Manage → Tenant settings → Environment routing",
 "preview": false,
 "links": [
 [
@@ -5626,11 +5630,11 @@ var WORKSTREAMS = [
 ],
 "steps": [
 "Define zones such as personal development, team test, and production, and decide which data policy and sharing rules apply to each.",
-"Create an environment group for each zone and set its rules, such as agent sharing and generative AI settings.",
-"In Environment groups, select Environment Routing, include Copilot Studio, and point new developer environments at your personal development group.",
-"Scope routing rules to a pilot security group first, then add a rule for everyone.",
+"Create an environment group for each zone, set its rules (such as agent sharing and generative AI settings), and select Publish rules so rules take effect across member environments (Power Platform RBAC role assignments in preview can also delegate group management via Power Platform API).",
+"Go to Manage → Tenant settings → Environment routing, select Copilot Studio under Turn on environment routing for, select New rule, and point new developer environments at your personal development group.",
+"Scope routing rules to a pilot security group first, then add a lower-priority rule for Everyone (rules are evaluated top to bottom and the first match wins).",
 "Keep production agents in separate managed environments, and govern the default environment with a tenant data policy.",
-"Tell makers that routed environments are managed and that running assets there needs a premium license."
+"Tell makers that routed environments are managed (unaffected by the unmanaged developer environment deprecation) and that running assets there needs a premium license."
 ],
 "ord": 21,
 "rollback": "Turn off environment routing or remove the routing rule, and new makers land in the default environment again. Review developer environments that routing already created and delete those you don't need.",
@@ -5696,7 +5700,7 @@ var WORKSTREAMS = [
 "title": "Decide the integration path and capabilities for each custom agent",
 "pri": "Required",
 "phase": "plan",
-"req": "At least one user with a Microsoft 365 E7 or Agent 365 license assigned for observability; Copilot Credits billing for Work IQ API use",
+"req": "At least one user with a Microsoft 365 E7 or Agent 365 license assigned for observability; Copilot Credits billing for Work IQ API use; Microsoft 365 Copilot license for Work IQ MCP (preview)",
 "desc": "For each agent, check built-in integration and registry sync first, and add the Agent 365 SDK only for code-level identity, tooling, or notifications. Use the Microsoft OpenTelemetry Distro for observability. Record the authentication mode (OBO, S2S, or agent user), because it sets permissions, telemetry routes, and which Conditional Access policy applies.",
 "done": "Each custom agent has an approved integration path, capability list, authentication mode, and accountable owner on record.",
 "where": "",
@@ -5725,7 +5729,7 @@ var WORKSTREAMS = [
 "For agents you build and host, choose only the SDK capabilities you need: identity, tooling, or notifications.",
 "Pick OBO, S2S, or agent user authentication; agent users and notifications require the Frontier preview program.",
 "Plan Work IQ MCP for Microsoft 365 data; it uses delegated user authentication only, so app-only (S2S) agents need another route.",
-"Confirm licensing: an assigned E7 or Agent 365 license for telemetry, and Copilot Credits billing for any Work IQ use.",
+"Confirm licensing: an assigned E7 or Agent 365 license for telemetry, Copilot Credits billing for Work IQ API use, and a Microsoft 365 Copilot license for Work IQ MCP (preview).",
 "Record the decision, target environments, and owner in your change control system."
 ],
 "ord": 10,
@@ -5779,8 +5783,8 @@ var WORKSTREAMS = [
 "title": "Install the Agent 365 CLI or Agent 365 Skills and validate the environment",
 "pri": "Required",
 "phase": "configure",
-"req": ".NET 8.0 or later; Agent ID Developer and Azure Contributor for setup",
-"desc": "Agent 365 Skills install and run the CLI from a supported coding assistant, so install the CLI directly for CI/CD, troubleshooting, or teams that restrict coding assistants. The CLI is a per-user .NET global tool, so install it on each developer and build machine and record the version. US Government clouds need extra endpoint settings.",
+"req": ".NET 10 SDK (.NET 10 or later) for CLI 3.0; Agent ID Developer and Azure Contributor for setup",
+"desc": "Agent 365 Skills install and run the CLI from a supported coding assistant, so install the CLI directly for CI/CD, troubleshooting, or teams that restrict coding assistants. The CLI is a per-user .NET global tool (CLI 3.0 requires the .NET 10 SDK; install .NET 10 SDK first when upgrading from CLI 2.x), so install it on each developer and build machine and record the version. US Government clouds need extra endpoint settings.",
 "done": "a365 -h runs on each developer and build machine, and a365 setup requirements passes.",
 "where": "",
 "preview": false,
@@ -5803,12 +5807,12 @@ var WORKSTREAMS = [
 ]
 ],
 "steps": [
-"Install .NET 8.0 or later, then run dotnet tool install --global Microsoft.Agents.A365.DevTools.Cli.",
+"Install the .NET 10 SDK (.NET 10 or later), then run dotnet tool install --global Microsoft.Agents.A365.DevTools.Cli.",
 "Run a365 -h to confirm the install, and record the CLI version in your change record.",
-"Or install Agent 365 Skills with gh skill add microsoft/agent365-skills, and start with the a365-setup skill.",
+"Or install Agent 365 Skills with gh skill add microsoft/agent365-skills (works across Claude Code, GitHub Copilot CLI, and VS Code agent mode; restart your assistant afterward), and start with the a365-setup skill.",
 "Sign in with az login, and confirm the account has the Agent ID Developer and Azure Contributor roles.",
 "For GCC, GCC High, or DoD tenants, set the environment and endpoint values before you run setup.",
-"Run a365 setup requirements, and use --yes only in CI pipelines that use a tenant-owned custom app."
+"Run a365 setup requirements to verify prerequisites (for non-interactive or CI runs of a365 setup all, use --skip-sp-provisioning, which the CLI also enables automatically when stdin is redirected)."
 ],
 "ord": 30,
 "rollback": "Reinstall the CLI version recorded in your change record, or uninstall the .NET global tool from the machine. Uninstalling doesn't remove tenant objects; use a365 cleanup for those.",
@@ -5825,7 +5829,7 @@ var WORKSTREAMS = [
 "pri": "Required",
 "phase": "configure",
 "req": "At least one user with a Microsoft 365 E7 or Agent 365 license assigned; Purview auditing turned on",
-"desc": "Use the Microsoft OpenTelemetry Distro for new work, and use direct OTel only for unsupported languages or existing pipelines; the Agent 365 Observability SDK is deprecated. Every run needs an invoke_agent root span, and telemetry is dropped unless at least one tenant user has an E7 or Agent 365 license assigned. Blueprint agents created with a365 setup all should export on the S2S route with an app-only token.",
+"desc": "Use the Microsoft OpenTelemetry Distro for new work, and use direct OTel only for unsupported languages or existing pipelines; Agent 365 SDK 3.0 no longer publishes the Agent 365 Observability SDK packages (SDK 2.0 was the last release to include them, so migrate existing integrations to the distro). Every run needs an invoke_agent root span, and telemetry is dropped unless at least one tenant user has an E7 or Agent 365 license assigned. Blueprint agents created with a365 setup all should export on the S2S route with an app-only token.",
 "done": "Test sessions and tool calls appear on the agent's Activity tab in the Microsoft 365 admin center and in Defender advanced hunting.",
 "where": "",
 "preview": false,
@@ -5866,8 +5870,8 @@ var WORKSTREAMS = [
 "title": "Register the agent blueprint and identity",
 "pri": "Required",
 "phase": "configure",
-"req": "Agent ID Developer and Azure Contributor; Global Administrator for OAuth2 grants; Agent ID Administrator for S2S grants",
-"desc": "a365 setup all creates the blueprint, an agent identity, and inheritable permissions, and can create Azure hosting resources. When a developer runs it, a Global Administrator completes the OAuth2 grants from the consent URL the CLI prints. Declare only the Graph scopes the agent needs, because admins consent to them when they activate the blueprint.",
+"req": "Agent ID Developer (and Azure Contributor only if provisioning Azure resources); Global Administrator for OAuth2 grants; Application Administrator or Global Administrator for S2S grants (--authmode s2s or both)",
+"desc": "a365 setup all runs Blueprint and Permissions setup (creating the blueprint, an agent identity service principal on the standard flow, and inheritable permissions; using --agent-name always skips Azure infrastructure). When a developer runs it, a Global Administrator completes the OAuth2 grants from the consent URL the CLI prints, and an Application Administrator or Global Administrator completes S2S grants. Declare only the Graph scopes the agent needs, because admins consent to them when they activate the blueprint.",
 "done": "a365.generated.config.json shows completed set to true, and a365 query-entra confirms only the approved scopes.",
 "where": "",
 "preview": false,
@@ -5935,7 +5939,7 @@ var WORKSTREAMS = [
 "Ask your coding assistant to validate this Agent 365 integration, and fix any reported gaps.",
 "Confirm the agent still behaves as before, and that identity, spans, and tool calls work as expected, with every span showing sent in the OTLP results.",
 "Use a365 develop start-mock-tooling-server for offline tool tests, and point MCP_PLATFORM_ENDPOINT at it.",
-"Use a365 develop get-token bearer tokens only locally, and never set BEARER_TOKEN in deployed environments.",
+"Use a365 develop get-token bearer tokens only locally, and never set BEARER_TOKEN or BEARER_TOKEN_<SERVER_NAME> in deployed environments.",
 "For AI teammates, install Agents Playground (winget install agentsplayground or npm install -g @microsoft/m365agentsplayground), set USE_AGENTIC_AUTH=true, and test messages, notifications, and tools.",
 "Run one end-to-end test in a nonproduction environment, and save the results with the change record."
 ],
@@ -6083,18 +6087,18 @@ var WORKSTREAMS = [
 "title": "Connect external agent platforms through Connected platforms",
 "pri": "Recommended",
 "phase": "configure",
-"req": "Platform administrator to create the credential, or set up secretless authentication where supported, and grant the documented read permissions on each source platform",
-"desc": "Supported platforms are Amazon Bedrock, Google Vertex AI, Salesforce Agentforce, Databricks Genie, Anthropic Claude Managed Agents, Oracle Generative AI Agents, and Snowflake Cortex. Connections are read-only, sync is manual, and agents deleted at the source aren't guaranteed to leave the registry. Connecting and syncing is a core capability that needs no Agent 365 license, but activity details and usage insights for non-Microsoft agents do. Observability collection is a Frontier preview documented for Bedrock, Vertex AI, Claude, Agentforce, and Databricks Genie. At Ignite 2026, Microsoft announced a guided connection wizard, secretless authentication through Entra workload identity federation for supported connections, and an Entra Agent ID for each connected agent, rolling out across Agentforce, Amazon AgentCore, Vertex AI, Databricks, Snowflake, Claude Managed Agents, OpenAI, Oracle, SAP, ServiceNow, and UiPath through December. These are in preview and vary by platform, so plan for a key-based credential until the Learn article lists a keyless option for yours. If a source platform restricts network access, allow the Agent 365 outbound IP addresses listed in the article, or the connection can fail with an authentication error even when the credentials are correct.",
+"req": "Platform administrator to configure Workload identity federation (recommended) or a stored credential and grant the documented read permissions on each source platform",
+"desc": "All 11 supported external platforms are in public preview: Amazon Bedrock (Agents Classic and AgentCore), Google (Vertex AI Agent Engine and Gemini Enterprise), Claude Managed Agents, Databricks (Genie and Unity Catalog/Unity Gateway), Salesforce Agentforce, ServiceNow, UiPath, Snowflake Cortex, Oracle Generative AI Agents, OpenAI, and SAP (guide and advanced capabilities coming soon). Connections are read-only except for optional lifecycle actions such as delete or suspend (for example, delete on Amazon Bedrock or suspend and resume in preview on Databricks Unity Gateway). The first sync starts automatically on Connect, followed by your chosen schedule (Never or On a schedule) plus on-demand sync; agents deleted at the source aren't guaranteed to leave the registry. Workload identity federation (recommended) is the default secretless sign-in method on 9 of 11 platforms (all except Claude Managed Agents, which uses a stored API key while secretless is coming soon, and SAP). Connecting and syncing needs no Agent 365 license, while activity details and usage insights for non-Microsoft agents do. Observability collection (public preview) is documented for 9 platforms (all except ServiceNow and SAP) with 30-day retention, and Agent ID for discovered agents (preview) assigns a stable agent identifier (not a sign-in Entra agent identity) on 10 of 11 platforms (all except SAP; runtime GSA AI Connector governance is in private preview for Bedrock only). If a source platform restricts network access, allow the Agent 365 outbound IP addresses in the Network requirements for connected platforms article (linked from Connected platforms), or the connection can fail with an authentication error.",
 "done": "Each connection shows a successful latest sync, and the expected agents appear in the registry with owners.",
-"where": "Microsoft 365 admin center → Agents → All agents → Connected platforms → Manage",
-"preview": false,
+"where": "Microsoft 365 admin center → Agents → All agents → Manage connected platforms",
+"preview": true,
 "links": [
 [
-"Connected platforms in Microsoft Agent 365",
+"Connected platforms in Microsoft Agent 365 (preview)",
 "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms"
 ],
 [
-"Third-party agent observability (Frontier)",
+"Monitor third-party agent activity in Microsoft Agent 365 (preview)",
 "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/third-party-agent-observability"
 ],
 [
@@ -6106,11 +6110,11 @@ var WORKSTREAMS = [
 "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/transition-agent-security-to-agent-365"
 ],
 [
-"Connect Anthropic Claude managed agents to Microsoft Agent 365",
+"Connect Anthropic Claude Managed Agents to Microsoft Agent 365 (preview)",
 "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms-anthropic-claude"
 ],
 [
-"Troubleshoot connected platforms in Microsoft Agent 365",
+"Troubleshoot connected platforms in Microsoft Agent 365 (preview)",
 "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/troubleshoot-connected-platforms"
 ],
 [
@@ -6119,17 +6123,17 @@ var WORKSTREAMS = [
 ]
 ],
 "steps": [
-"Agree a RACI with each platform administrator, who creates credentials, grants source permissions, and owns rotation.",
-"Check whether secretless authentication and Entra Agent ID are available for your platform yet, and prefer them when they are.",
-"Have the platform administrator create each guide's credential, such as AWS access keys, a Vertex AI JSON key, or an Agentforce consumer key.",
-"For Anthropic Claude, use a workspace ID and workspace-scoped API key from a non-default workspace; creating the key needs at least the Developer role.",
-"Grant only the documented read permissions, and skip the optional delete permission unless you need registry-driven removal.",
-"Connect a nonproduction account or project first: select + Connect a platform, validate credentials, and save.",
-"Select Sync agents, review errors and synced counts, assign owners, and check provider query charges before you keep observability collection on.",
-"Set sync and rotation cadences, remove agents deleted at the source, and confirm sync covers agents Defender for Cloud found earlier."
+"Agree a RACI with each platform administrator, who configures Workload identity federation or credentials, grants source permissions, and owns rotation.",
+"Choose Workload identity federation (recommended, default on 9 of 11 platforms using the generated setup script) wherever supported, falling back to Stored credential only where required (such as Claude Managed Agents).",
+"Have the platform administrator run the federation setup script or create each guide's stored credential.",
+"For Anthropic Claude, have an Anthropic organization admin create a service account with the Workspace Developer role and a standard API key (Admin API keys aren't supported): use a workspace ID (wrkspc_) and workspace-scoped key for a Single workspace, or an organization-wide key for Entire organization (Default Workspace isn't discovered).",
+"Grant only the documented read permissions, and skip optional lifecycle permissions (such as delete on Amazon Bedrock or suspend/resume on Databricks Unity Gateway) unless you need registry-driven lifecycle actions.",
+"Connect a nonproduction account or project first: go to Agents → All agents → Manage connected platforms, select + Add connection → Platform, complete Access and Configuration (choosing Never or On a schedule under Import agents automatically), review, and select Connect (which starts the first sync automatically).",
+"Review sync status, errors, and synced counts (triggering an on-demand sync whenever needed), assign owners, and check provider query charges before keeping observability collection enabled.",
+"Review sync schedules and credential rotation cadences, remove agents deleted at the source, and confirm sync covers agents Defender for Cloud found earlier."
 ],
 "ord": 100,
-"rollback": "Clear Collect agent observability data to stop new collection; telemetry already collected stays in the registry. To disconnect, delete the connection, have the platform administrator revoke the credential, and remove synced agents you no longer need.",
+"rollback": "Clear Collect agent observability data to stop new collection; data already collected stays until the 30-day retention period ends. To disconnect, delete the connection, have the platform administrator remove the federation trust or revoke the credential, and remove synced agents you no longer need.",
 "step": 4,
 "platforms": [
 "external"
@@ -6143,7 +6147,7 @@ var WORKSTREAMS = [
 "pri": "Recommended",
 "phase": "configure",
 "req": "Foundry Account Owner for Purview and guardrails; Purview pay-as-you-go or Agent 365 for data security policies",
-"desc": "Published Foundry agents appear in the Agent 365 registry automatically, and each Foundry resource sends activity data to Agent 365 by default unless you opt it out. Guardrail policies and the Purview toggle are still set per subscription in Foundry. Hosted agents need extra setup to export telemetry, and Defender threat detection covers published agents only.",
+"desc": "Published Foundry agents appear in the Agent 365 registry automatically, and each Foundry resource sends activity data to Agent 365 by default unless you opt it out. The Purview toggle is set per subscription in Foundry, Azure Policy governance initiatives can be assigned at subscription, resource group, or project scope, and Foundry guardrails are resource-level RAI policies configured in a Foundry project (Build → Guardrails) and assigned to its models and agents. Hosted agents built with Foundry hosting libraries export automatically when logging is enabled (other hosted agents need the Agent 365 SDK), and Defender threat detection covers published agents only.",
 "done": "A nonproduction Foundry project shows its agents in the registry, Purview is on for its subscription, and a trace is validated.",
 "where": "Foundry portal → Manage → Compliance",
 "preview": false,
@@ -6179,11 +6183,11 @@ var WORKSTREAMS = [
 "In Foundry, open Manage → Compliance → Data security and governance, and turn on Powered by Microsoft Purview if the toggle is offered, because Learn now describes the tab as where you review the setting.",
 "Review guardrail requirements under Manage → Compliance → Policy, and create guardrails for content filters and prompt shields under Build → Guardrails.",
 "For hosted agents, configure the Foundry hosting libraries or Agent 365 SDK and grant the observability permissions.",
-"If a firewall restricts egress, allow agent365.svc.cloud.microsoft on TCP 443 for hosted agents.",
+"Prompt agents and new hosted agent sessions (once Microsoft-managed routing is enabled) use Microsoft-managed egress with no customer VNet exception needed; keep agent365.svc.cloud.microsoft or the AzureFrontDoor.Frontend service tag allowed on TCP 443 only for existing hosted agent sessions still using customer-managed VNet egress (or restart the session; Private Link isn't currently supported for this trace flow).",
 "Publish one test agent, then validate a prompt, a tool call, and its trace in Purview and Defender."
 ],
 "ord": 110,
-"rollback": "Set a365LoggingEnabled to false on a Foundry resource to stop sending its activity data to Agent 365; hosted agent sessions that start afterward stop exporting. Revert guardrail or Purview changes to the values recorded in change control.",
+"rollback": "Set a365LoggingEnabled to false on a Foundry resource to stop new sessions for prompt agents and hosted agents using Foundry hosting libraries (azure-ai-agentserver-core, agent-framework-foundry-hosting) from exporting; explicit Agent 365 SDK configurations in hosted agents override resource-level opt-out and must be disabled in agent config or code. Revert guardrail or Purview changes to the values recorded in change control.",
 "step": 4,
 "platforms": [
 "foundry"
@@ -6507,7 +6511,7 @@ var WORKSTREAMS = [
 "pri": "Recommended",
 "phase": "configure",
 "req": "Global Administrator, activated just in time",
-"desc": "A Global Administrator grants MCP permissions to the blueprint with a365 setup all on first setup, or a365 setup permissions mcp afterward; both read ToolingManifest.json. Review the scopes before consent, because consent is tenant-wide. Use PIM so the Global Administrator role is active only for the grant.",
+"desc": "A Global Administrator grants MCP permissions to the blueprint with a365 setup all on first setup, or a365 setup permissions mcp afterward; both read ToolingManifest.json (note that for the Python Foundry tooling extension, a blueprint grant does not replace delegated user consent). Review the scopes before consent, because consent is tenant-wide. Use PIM so the Global Administrator role is active only for the grant.",
 "done": "The blueprint's API permissions show only the approved MCP scopes as granted for your tenant.",
 "where": "",
 "preview": false,
@@ -6550,7 +6554,7 @@ var WORKSTREAMS = [
 "pri": "Recommended",
 "phase": "configure",
 "req": "",
-"desc": "Use the Agent 365 tooling extension for your orchestrator, such as Agent Framework, Semantic Kernel, OpenAI Agents SDK, LangChain, Claude, or Azure AI Foundry, which registers every server in ToolingManifest.json. Use the mock tooling server in development and the production MCP endpoint when deployed. Handle tool failures so the agent returns a controlled error and stays available.",
+"desc": "Use the Agent 365 tooling extension for your orchestrator — such as Agent Framework, Semantic Kernel (.NET only in SDK 3.0; Python users migrate to Agent Framework, and Python also supports Google ADK), OpenAI Agents SDK, LangChain, Claude, or Foundry — to register MCP servers from ToolingManifest.json per turn (for the Python Foundry extension, provision a named agent version with saved delegated project connections instead of per-turn ToolingManifest.json discovery). Use the mock tooling server in development and the production MCP endpoint when deployed. Handle tool failures so the agent returns a controlled error and stays available.",
 "done": "A test agent in a nonproduction environment lists and calls an approved tool through the production MCP endpoint.",
 "where": "",
 "preview": false,
@@ -6570,7 +6574,7 @@ var WORKSTREAMS = [
 ],
 "steps": [
 "Install the core tooling package and the extension for your orchestrator and language.",
-"Call AddToolServersToAgentAsync, add_tool_servers_to_agent, or addToolServersToAgent during agent initialization.",
+"Create only a base agent or kernel at startup, then call AddToolServersToAgentAsync, add_tool_servers_to_agent, or addToolServersToAgent for each incoming message turn (never share MCP tools across users or concurrent turns) and close or remove tool connections when the turn ends.",
 "Point MCP_PLATFORM_ENDPOINT at the mock server locally, and leave it unset or production in deployed environments.",
 "Ask the agent to list its tools, then call one approved tool and check the result.",
 "Force a tool failure, and confirm the agent returns a controlled error and keeps running."
@@ -6671,14 +6675,14 @@ var WORKSTREAMS = [
 "title": "Connect your API Management or AI gateway to the Tools page",
 "pri": "Optional",
 "phase": "configure",
-"req": "Global Administrator for one-time tenant consent",
-"desc": "If you register MCP servers in Azure API Management, Azure AI Gateway, or LiteLLM, connect the gateway so its servers appear on the Tools page for review and blocking. Consent is once per tenant and covers every server in the gateway, including servers added later. Only servers in a connected gateway are discovered. Connecting a gateway is in preview. Microsoft announced at Ignite 2026 that connecting external catalogs, such as GitHub and Databricks Unity Catalog, comes to private preview in December 2026.",
+"req": "Global Administrator for one-time tenant consent (Azure AI Gateway)",
+"desc": "Connect Azure AI Gateway (including migration from the legacy Azure API Management gateway experience), LiteLLM Gateway, or Databricks Unity Gateway (which synchronizes agents and MCP servers through the same connection) so their MCP servers appear on the Tools page for review and blocking. Consent is once per tenant and covers every server in the gateway, including servers added later. Only servers in a connected gateway are discovered. Connecting gateways and external tool catalogs (starting with the GitHub Enterprise tool catalog) is rolling out in Frontier preview under Agents → Tools → Manage connected tools → Add connections.",
 "done": "Gateway MCP servers appear on the Tools page under the AI gateway source, each with an approved or blocked state.",
-"where": "Microsoft 365 admin center → Agents → Settings → Gateways",
+"where": "Microsoft 365 admin center → Agents → Tools → Manage connected tools → Add connections (legacy gateway migration from Agents → Settings → Gateways)",
 "preview": true,
 "links": [
 [
-"Manage Tools Gateway",
+"Tools Gateway integrations in Microsoft Agent 365",
 "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-tools-gateway"
 ],
 [
@@ -6691,15 +6695,15 @@ var WORKSTREAMS = [
 ]
 ],
 "steps": [
-"List the MCP servers registered in your API Management or AI Gateway instance, and who owns each.",
-"As a Global Administrator, go to Agents → Settings → Gateways, and connect the Microsoft Azure gateway.",
+"List the MCP servers and tool assets registered in your Azure AI Gateway / API Management, LiteLLM, Databricks Unity Gateway, or GitHub Enterprise repositories, and who owns each.",
+"Go to Agents → Tools → Manage connected tools → Add connections, choose Gateway (Azure AI Gateway, LiteLLM, or Databricks Unity Gateway) or Tool catalog → GitHub, and follow the integration guide (Global Administrator consent required for Azure AI Gateway).",
 "Review and accept the requested permissions, knowing consent covers all current and future gateway servers.",
 "Go to Agents → Tools, filter by source, select AI gateway, and block or allow each server.",
 "For supported servers, turn off high-risk individual tools on each server's Tools tab.",
 "Recheck the Tools page after gateway changes, because new servers are discovered on refresh."
 ],
 "ord": 21,
-"rollback": "Unblock gateway servers on the Tools page to remove the managed gateway policy that blocks them. To disconnect, turn off the gateway connection under Agents → Settings → Gateways and record the change.",
+"rollback": "Unblock gateway servers on the Tools page to remove the managed gateway policy that blocks them. To disconnect, remove or turn off the connection under Agents → Tools → Manage connected tools (or Agents → Settings → Gateways for legacy setups) and record the change.",
 "step": 10
 },
 {
@@ -6914,7 +6918,7 @@ var WORKSTREAMS = [
 "req": "Microsoft 365 E5 (Shadow AI) or Microsoft 365 E3 (Local agents); Defender for Endpoint Plan 2; Frontier opt-in, and for Agent 365 Frontier features at least one Microsoft 365 E7 license in the tenant",
 "desc": "Shadow AI needs Microsoft 365 E5 and Local agents needs Microsoft 365 E3, plus Frontier opt-in, Intune-enrolled Windows devices, and one of eight documented roles. Defender local agent discovery needs Defender for Endpoint Plan 2, and its risk levels also need Microsoft 365 E7 or Agent 365. Both Microsoft 365 admin center pages are public previews in the Frontier program.",
 "done": "Both pages render for reviewer accounts that hold only read roles.",
-"where": "Microsoft 365 admin center → Copilot → Settings → View all → Copilot Frontier",
+"where": "Microsoft 365 admin center → Settings → Org settings → Organization profile → Release preferences (or Copilot → Settings → View all → Copilot Frontier)",
 "preview": true,
 "links": [
 [
@@ -6927,7 +6931,7 @@ var WORKSTREAMS = [
 ],
 [
 "Get started with the Microsoft Frontier program",
-"https://learn.microsoft.com/en-us/microsoft-365/admin/manage/get-started-frontier"
+"https://learn.microsoft.com/en-us/microsoft-365/change-management/get-started-frontier"
 ],
 [
 "Discover local AI agents with Microsoft Defender for Endpoint",
@@ -6940,7 +6944,7 @@ var WORKSTREAMS = [
 ],
 "steps": [
 "As a Global Administrator, go to Agents → Overview, select Try now, and agree to the Agent 365 terms of service; Agent 365 Frontier features need at least one Microsoft 365 E7 license.",
-"Sign in with AI Administrator, Security Administrator, or Office Apps Administrator, then go to Copilot → Settings → View all → Copilot Frontier.",
+"Sign in with AI Administrator, Security Administrator, or Office Apps Administrator, then open Settings → Org settings → Organization profile → Release preferences (or Copilot → Settings → View all → Copilot Frontier).",
 "Set Frontier access to Specific users and groups, and add a security group for shadow AI reviewers.",
 "Confirm reviewers have Microsoft 365 E5 for Shadow AI or E3 for Local agents, and the tenant has Defender for Endpoint Plan 2.",
 "Give reviewers a read role such as Security Reader, Global Reader, or Reports Reader, using PIM eligible assignments.",
@@ -6959,7 +6963,7 @@ var WORKSTREAMS = [
 "pri": "Required",
 "phase": "configure",
 "req": "",
-"desc": "Local agent discovery in Defender is generally available for managed Windows and macOS devices and covers more than 60 local AI agents, such as Claude Code and GitHub Copilot CLI, with their configured MCP servers. Enroll pilot devices in Intune, onboard them to Defender for Endpoint, and keep Defender Antivirus in active mode with current updates. Discovery starts automatically, but Defender lists most agents only after it observes the agent process running; installed VS Code extensions are collected without running. Optionally forward Internet Access traffic through Global Secure Access to populate user, activity, and traffic fields.",
+"desc": "Local agent discovery in Defender is generally available for managed Windows and macOS devices and covers more than 60 local AI agents, such as Claude Code and GitHub Copilot CLI, with their configured MCP servers. Enroll pilot devices in Intune, onboard them to Defender for Endpoint (Windows Defender Antivirus platform 4.18.26090.9 or later; macOS Defender for Endpoint 101.26072.0017 or later), and keep Defender Antivirus in active mode with real-time protection. Discovery starts automatically, but Defender lists most agents only after it observes the agent process running; installed VS Code extensions (footnote 1 in the support matrix; macOS entries in preview) are collected without running or requiring antivirus active mode, though MCP server configuration discovery still requires active mode and real-time protection. Optionally forward Internet Access traffic through Global Secure Access to populate user, activity, and traffic fields.",
 "done": "A known agent run on each pilot device appears in Defender and in the Microsoft 365 admin center.",
 "where": "",
 "preview": false,
@@ -6984,7 +6988,7 @@ var WORKSTREAMS = [
 "steps": [
 "Create ring-based pilot device groups, starting with IT and developer devices, and enroll pilot Windows devices in Intune.",
 "Onboard pilot Windows and macOS devices to Defender for Endpoint, and treat the entries the Defender support matrix marks as preview, such as Windows Subsystem for Linux agents, as preview.",
-"Confirm Defender Antivirus runs in active mode with real-time protection and current monthly platform and engine updates.",
+"Confirm Windows devices run Defender Antivirus platform 4.18.26090.9 (2609) or later and macOS devices run Defender for Endpoint 101.26072.0017 or later, with Defender Antivirus in active mode and real-time protection (installed VS Code extension inventory collection is the exception; MCP discovery still requires active mode).",
 "Optionally, in the Entra admin center, go to Global Secure Access → Connect → Traffic forwarding and enable the Internet access profile.",
 "Assign the profile to pilot groups only, install the Global Secure Access client, and check Advanced Diagnostics → Forwarding profile.",
 "Run an approved local agent on each pilot device, because installing an agent alone doesn't guarantee it appears.",
@@ -7040,7 +7044,7 @@ var WORKSTREAMS = [
 "pri": "Recommended",
 "phase": "validate",
 "req": "",
-"desc": "Review the Defender local agent inventory, where each entry is one agent for one device and account. Check host process trust, auto-approve status, and configured MCP servers for each agent. Risk levels and recommendations need Microsoft 365 E7, or Agent 365 with Defender for Endpoint Plan 2.",
+"desc": "Review the Defender local agent inventory, where each entry is one agent for one device and account. Check host process trust, auto-approve status, and configured MCP servers for each agent. Risk levels and recommendations need Microsoft 365 E7, or Agent 365 with Defender for Endpoint Plan 2; under Dynamic agent risk (preview), Windows local agents receive overall, exposure, runtime, and blast-radius assessments per instance, while non-Windows (macOS) local agents receive exposure and blast-radius assessments only (N/A for overall and runtime risk).",
 "done": "Each detection is tied to a user, a device, and its configured MCP servers.",
 "where": "Microsoft Defender portal → Assets → AI agents → Local agents",
 "preview": false,
@@ -7181,11 +7185,11 @@ var WORKSTREAMS = [
 "title": "Roll out Defender AI agent runtime protection in audit mode, then block",
 "pri": "Recommended",
 "phase": "golive",
-"req": "Defender for Endpoint Plan 2, Microsoft 365 E5, Agent 365, or Microsoft 365 E7; supported Windows devices",
-"desc": "Runtime protection inspects supported agents on Windows for prompt injection and became generally available on Windows at Ignite 2026. Agent-native inspection covers Claude Code, GitHub Copilot CLI and app, Claude Desktop (Code), and the VS Code GitHub Copilot and Claude Code extensions; network inspection covers OpenClaw, Ollama Desktop, ChatGPT Classic, and ChatGPT Desktop (Chat), but not certificate-pinned or HTTP/3 traffic. Deploy agent-native inspection, network inspection, and prompt evidence collection with the Microsoft Defender AI agent runtime protection policy template in Intune or the Defender portal. Start in audit mode on a small group, review alerts for one to two weeks, then block. Some Learn articles still carry a preview label, so check the support matrix for each agent.",
+"req": "Defender for Endpoint Plan 2, Microsoft 365 E5, Agent 365, or Microsoft 365 E7; Windows 11 with KB5132061 or later (26H2 build 26300.9974+, 25H2 build 26200.9974+, or 24H2 Enterprise/Education build 26100.9974+) and Defender Antivirus platform 4.18.26090.9+",
+"desc": "Runtime protection inspects supported local agents on Windows for prompt injection. Although Microsoft announced Windows GA at Ignite 2026, Microsoft Learn (updated December 2026) still documents runtime protection as Preview with active preview known issues and finalizing Intune template help text; check the support matrix for current agent coverage and minimum versions. Agent-native inspection examples include Claude Code, Codex CLI, GitHub Copilot CLI and app, Claude Desktop (Code), and the VS Code GitHub Copilot and Claude Code extensions; network inspection covers OpenClaw, Ollama Desktop, ChatGPT Classic, and ChatGPT Desktop (Chat), but not certificate-pinned or HTTP/3 traffic. Deploy agent-native inspection, network inspection, and prompt evidence collection with the Microsoft Defender AI agent runtime protection policy template in Intune or the Defender portal. Start in audit mode on a small group, review alerts for one to two weeks, then block.",
 "done": "Audit alerts are reviewed and the block decision and target device groups are recorded.",
 "where": "Intune admin center → Endpoint security → Antivirus → Create policy, or Defender portal → Endpoint security policies → Windows policies → Create new policy",
-"preview": false,
+"preview": true,
 "links": [
 [
 "AI agent runtime protection with Microsoft Defender for Endpoint (Preview)",
@@ -7209,12 +7213,12 @@ var WORKSTREAMS = [
 ]
 ],
 "steps": [
-"On test Windows devices, confirm AntivirusSignatureVersion is 1.451.224.0 or later and that Defender Antivirus platform and engine updates are current.",
+"On test Windows 11 client devices, confirm OS build meets KB5132061 or later (26H2 26300.9974+, 25H2 26200.9974+, or 24H2 Enterprise/Education 26100.9974+), AMProductVersion is 4.18.26090.9 or later, and AntivirusSignatureVersion is 1.451.224.0 or later.",
 "In Intune, create an Antivirus policy with the Microsoft Defender AI agent runtime protection profile, and set Ai Agent Protection and Ai Agent Network Inspection to Audit.",
 "Decide whether to enable Prompt Evidence Collection in the same policy. When it's on, prompt data and tool calls, including arguments, go to the cloud without redaction, and an upcoming Defender Antivirus platform release will turn it on by default.",
 "Assign the policy to a limited device group, using Microsoft Entra device groups for devices that aren't enrolled in Intune because user targeting isn't supported there, then confirm Ai Agent Protection, Ai Agent Network Inspection, and Prompt Evidence Collection under the device's Effective settings.",
 "Run the runtime protection demonstration prompt and confirm an informational Suspicious AI prompt injection alert.",
-"Review alerts for one to two weeks, classify false positives, then switch selected device groups to Block. Check each device's mode, not the alert title: during preview an alert can report a block in Audit mode, and Claude Code can keep processing a tool response despite a reported block.",
+"Review alerts for one to two weeks, classify false positives, then switch selected device groups to Block. Check each device's mode, not the alert title: during preview an alert can report a block in Audit mode, Claude Code can keep processing a tool response despite a reported block, and if you use Claude Enterprise server-managed settings, Defender hooks won't load unless your Claude Enterprise admin adds \"managedSourcesBehavior\": \"merge\" (requires Claude Code 2.1.242+; review lower-priority managed settings before enabling merge).",
 "Brief the help desk on in-terminal block messages and Windows toast notifications before you enforce."
 ],
 "ord": 90,
@@ -7301,7 +7305,7 @@ var WORKSTREAMS = [
 "req": "",
 "desc": "Defender lists most local agents only after it observes the agent process running (installed VS Code extensions are collected without running), so the AI agent inventory isn't a full software inventory. Compare it with the Defender Vulnerability Management software inventory to find installed but inactive agents. Use the gap to size containment and removal work.",
 "done": "Installed agents missing from the AI agent inventory are listed in the tracker.",
-"where": "Microsoft Defender portal → Vulnerability management → Inventories → Software",
+"where": "Microsoft Defender portal → Endpoints (or Exposure management) → Vulnerability management → Inventories → Software",
 "preview": false,
 "links": [
 [
@@ -7318,8 +7322,8 @@ var WORKSTREAMS = [
 ]
 ],
 "steps": [
-"In the Defender portal, open the Software tab under Vulnerability management → Inventories.",
-"Search for vendors and products from the AI agent support matrix.",
+"In the Defender portal, open Endpoints (or Exposure management in preview) → Vulnerability management → Inventories → Software.",
+"Clear the default CPE Available filter so installed agents without an official CPE appear, then search for vendors and products from the AI agent support matrix.",
 "Compare installed devices with the devices in the AI agents → Local agents list.",
 "Add installed but inactive agents to the tracker for a disposition.",
 "Repeat the comparison during the monthly review."
@@ -7377,7 +7381,7 @@ var WORKSTREAMS = [
 "pri": "Optional",
 "phase": "golive",
 "req": "Windows devices managed by Intune, on a Windows build that supports Microsoft Execution Containers; access to the Intune MXC policy private preview",
-"desc": "For local agents you approve, Intune policies define the file and network boundaries that Microsoft Execution Containers (MXC) on Windows enforce for supported tool execution. The boundaries sit outside the agent's control, so it can't grant itself more access. Windows also added process container controls for COM and IPC, network policy, and identity proofing, plus a learning and permissive mode that lets you watch an agent's normal behavior before you enforce. The Intune containment policy is a private preview that Learn doesn't document yet, so the rollout steps come from the Windows Developer Blog; confirm your tenant has access before you commit a date.",
+"desc": "For local agents you approve, Intune policies define the file and network boundaries that Microsoft Execution Containers (MXC) on Windows enforce for supported tool execution. The boundaries sit outside the agent's control, so it can't grant itself more access. Windows also added process container controls for COM and IPC, network policy, and identity proofing, plus a learning and permissive mode that lets you watch an agent's normal behavior before you enforce. Microsoft Learn notes that Intune configuration of MXC policies is in private preview (and links to the Windows Developer Blog for enterprise deployment guidance), without documenting Intune portal paths or settings yet; confirm your tenant has access before you commit a date.",
 "done": "Each approved local agent runs under an enforced container policy on pilot devices, built from observed behavior, with a tested rollback.",
 "where": "",
 "preview": true,
@@ -7427,7 +7431,7 @@ var WORKSTREAMS = [
 "title": "Add network discovery and MCP controls for agents with Global Secure Access",
 "pri": "Optional",
 "phase": "configure",
-"req": "Global Secure Access client on endpoints with Internet Access forwarding and TLS inspection; Global Secure Access Administrator; at least Global Secure Access Log Reader to view discovered agents; Agent 365 or E7 for agent network controls; Conditional Access Administrator to enforce MCP policies. Local agent type discovery needs Windows devices with Global Secure Access client 2.34.222.0 or later and Defender Antivirus platform 4.18.26090.9 or later, and Copilot Studio agents need the Global Secure Access integration with Copilot Studio enabled.",
+"req": "Global Secure Access client on endpoints with Internet Access forwarding and TLS inspection; Global Secure Access Administrator; at least Global Secure Access Log Reader to view discovered agents; Microsoft 365 E7 (includes Microsoft Entra Suite and Agent 365), or Microsoft Entra Internet Access paired with Microsoft Agent 365 for agent network controls; Conditional Access Administrator to enforce MCP policies. Local agent type discovery needs Windows devices with Global Secure Access client 2.34.222.0 or later and Defender Antivirus platform 4.18.26090.9 or later, and Copilot Studio agents need the Global Secure Access integration with Copilot Studio enabled (which logs remote MCP traffic without requiring TLS inspection).",
 "desc": "Global Secure Access adds a network view to what Defender finds on devices. AI agent discovery lists local and Copilot Studio agents reaching the internet, ties their traffic to a user and device, and marks each as managed (governed through Agent 365) or unmanaged. It also shows agentic traffic that matches no known agent type, which can reveal custom-built agents. MCP logging shows which remote MCP servers and tools agents call, and the MCP firewall can allow or block MCP servers, tools, resources, and prompts. All three are in preview. Local MCP servers on a device have no network footprint, so they aren't visible here, and the MCP firewall covers only remote servers over streamable HTTP and Server-Sent Events.",
 "done": "Pilot devices show discovered agents and MCP traffic in Global Secure Access, and an MCP firewall policy blocks a test server as expected.",
 "where": "Microsoft Entra admin center → Global Secure Access → Agents → Discovered agents; Monitor → Generative AI Insights; Secure → MCP policies (Preview)",
@@ -7482,8 +7486,8 @@ var WORKSTREAMS = [
 "title": "Set up the Agent 365 Dashboard in Viva Insights",
 "pri": "Recommended",
 "phase": "operate",
-"req": "At least 50 Microsoft Copilot licenses assigned and agent activity. Microsoft announced at Ignite 2026 that Viva Insights will remove the Agent 365 license requirement for agent insights; until your tenant reflects that, the Agent 365 Dashboard view needs Agent 365 licensing.",
-"desc": "The Agent Dashboard in Viva Insights (Copilot Analytics) shows leaders how agents are adopted by group, organization, and job function over the last 28 days, with up to a six-day data delay. Select All agents for the Agent 365 Dashboard view, which reports sessions on all supported agents, with history from when you accepted the Agent 365 terms. Clear All agents to see the Copilot Agent Dashboard view, which covers only agents used within Microsoft Copilot. Third-party agent coverage and value insights, such as estimated assisted hours, are on the public roadmap. Groups and agents below the minimum group size are hidden.",
+"req": "At least 50 Microsoft Copilot licenses assigned and agent activity (tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain, and Taiwan still need an Agent 365 trial or valid Agent 365 license and accepted Agent 365 Terms of Use)",
+"desc": "The Agent Dashboard in Viva Insights (Copilot Analytics) shows leaders how agents are adopted by group, organization, and job function over the last 28 days, with up to a six-day data delay. Select All agents for the Agent 365 Dashboard view, which reports sessions on all supported agents, with history from when you accepted the Agent 365 terms. The public preview of the separate Copilot Agent Dashboard view (clearing All agents) and its export ends on January 15, 2027 — export any historical data before that date and standardize ongoing reporting on the Agent 365 Dashboard view. Third-party agent coverage and value insights, such as estimated assisted hours, are on the public roadmap. Groups and agents below the minimum group size are hidden.",
 "done": "Named leaders and adoption leads can open the Agent 365 Dashboard with your privacy settings applied, and it's part of the monthly review.",
 "where": "Viva Insights web app → Agent Dashboard → All agents",
 "preview": true,
@@ -7525,7 +7529,7 @@ var WORKSTREAMS = [
 "Decide whether the Agent 365 Dashboard view should exclude non-public agents, those created by users or your organization, in the Agent Dashboard feature access settings.",
 "Upload organizational data with Organization and optional job function attributes so filters match your structure.",
 "In PIM-enabled tenants, add administrators explicitly, because Global Administrators might not get automatic access.",
-"Open Agent Dashboard and select All agents to check the Agent 365 view. If the All agents toggle is missing, check Agent 365 licensing.",
+"Open Agent Dashboard and select All agents to check the Agent 365 view. If the All agents toggle is missing, verify the 50 assigned Microsoft Copilot licenses minimum (and Agent 365 licensing and Terms of Use if your tenant is in one of the 10 listed countries).",
 "Delegate access to change and adoption leads, and export de-identified agent data only where your privacy policy allows."
 ],
 "ord": 20,
@@ -7590,7 +7594,7 @@ var WORKSTREAMS = [
 "links": [
 [
 "Use Agent Map in the Microsoft 365 admin center",
-"https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-map"
+"https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-map"
 ],
 [
 "Manage agent registry in Microsoft 365 admin center",
@@ -7603,7 +7607,7 @@ var WORKSTREAMS = [
 ],
 "steps": [
 "Export the registry from Agents → All agents → Registry → Export, or automate it with the Graph packages API.",
-"Select the Agents without owners, Unmanaged agents, and Agents at risk tiles, and list an action for each agent.",
+"Select the Agents without owners, Unmanaged agents, and Agents At risk tiles, and list an action for each agent.",
 "Use Agent Map to spot platform clusters and inactive agents; its usage filters aren't available in large tenants.",
 "Review pending requests, blocked agents, and deleted agents still inside their 30-day recovery window.",
 "Compare the export with last month's to show new, changed, and retired agents.",
@@ -7619,7 +7623,7 @@ var WORKSTREAMS = [
 "pri": "Recommended",
 "phase": "operate",
 "req": "",
-"desc": "Block first, then delete in the Microsoft 365 admin center, which keeps the agent restorable for 30 days before permanent deletion. Blocking SharePoint or Foundry agents affects only Copilot Chat. Confirm the audit log entries and the registry state after retirement.",
+"desc": "Block first, then delete in the Microsoft 365 admin center, which keeps the agent restorable for 30 days before permanent deletion. Blocking non-upgraded SharePoint .agent file or Foundry agents affects only Copilot Chat. Confirm the audit log entries and the registry state after retirement.",
 "done": "Retired agents are deleted in the registry and the delete events appear in the audit log.",
 "where": "",
 "preview": false,
@@ -7648,35 +7652,35 @@ var WORKSTREAMS = [
 "pri": "Required",
 "phase": "operate",
 "req": "Office Apps Administrator, Security Administrator, or AI Administrator; Deferred release and Frontier aren't available in government clouds",
-"desc": "Admins can't change Targeted release enrollment after November 2026, and Targeted release retires in January 2027. Move early validation users to the Frontier, Standard release, and Deferred release model, for example Deferred release for most users and Standard release for a pilot group. Treat Frontier features as preview. In November 2026, Microsoft is moving release preferences for Frontier, Standard release, and Deferred release to a unified experience, so portal navigation can differ from these steps.",
+"desc": "Commercial tenants can no longer add, remove, or modify Targeted release enrollment (effective November 2026), and Targeted release retires in January 2027. Move early validation users to the Frontier, Standard release, and Deferred release model, for example Deferred release for most users and Standard release for a pilot group. Treat Frontier features as preview. Release preferences for Frontier, Standard release, and Deferred release are managed in the unified Release preferences experience (rolling out since mid-November 2026; the older Copilot Settings path retires once it reaches your tenant).",
 "done": "Release preferences match your documented rings and no runbook depends on Targeted release.",
-"where": "Microsoft 365 admin center → Copilot → Settings → View all → Copilot release preferences: General availability",
+"where": "Microsoft 365 admin center → Settings → Org settings → Organization profile → Release preferences",
 "preview": false,
 "links": [
 [
 "Modern change management for Microsoft 365 - Overview",
-"https://learn.microsoft.com/en-us/microsoft-365/admin/manage/plan-for-change-management"
+"https://learn.microsoft.com/en-us/microsoft-365/change-management/plan-for-change-management"
 ],
 [
 "Plan for the retirement of Targeted release in Microsoft 365",
-"https://learn.microsoft.com/en-us/microsoft-365/admin/manage/targeted-release-retirement"
+"https://learn.microsoft.com/en-us/microsoft-365/change-management/targeted-release-retirement"
 ],
 [
 "Configure new Standard and Deferred release options for Microsoft 365",
-"https://learn.microsoft.com/en-us/microsoft-365/admin/manage/configure-release-options"
+"https://learn.microsoft.com/en-us/microsoft-365/change-management/configure-release-options"
 ],
 [
 "Get started with the Microsoft Frontier program",
-"https://learn.microsoft.com/en-us/microsoft-365/admin/manage/get-started-frontier"
+"https://learn.microsoft.com/en-us/microsoft-365/change-management/get-started-frontier"
 ]
 ],
 "steps": [
-"Review Targeted release users under Settings → Org settings → Organization profile → Release preferences.",
-"Go to Copilot → Settings → View all → Copilot release preferences: General availability.",
+"Review existing Targeted release users under Settings → Org settings → Organization profile → Release preferences.",
+"Open Settings → Org settings → Organization profile → Release preferences (or fall back to Copilot → Settings → View all → Copilot release preferences: General availability only if the unified experience hasn't reached your tenant yet).",
 "For a ring model, choose Deferred release and add validation, support, and pilot groups to Standard release.",
 "Keep exceptions within 10,000 users; each member of an added security group counts.",
-"Set Copilot Frontier to Specific users and groups for a small evaluation group.",
-"Update runbooks that reference Targeted release, and notify support, security, and pilot owners before November 2026."
+"Set Frontier to Specific users and groups for a small evaluation group.",
+"Update runbooks that reference Targeted release, and notify support, security, and pilot owners before Targeted release retires in January 2027."
 ],
 "ord": 60,
 "rollback": "Change the release preference or exception groups back on the same settings page; changes can take up to 24 hours. Users moved to Deferred release might lose features not yet available there.",
@@ -7722,7 +7726,7 @@ var WORKSTREAMS = [
 "pri": "Recommended",
 "phase": "operate",
 "req": "Global or Billing Administrator to activate usage-based billing and set billing methods; an Azure subscription for pay-as-you-go",
-"desc": "Agent 365 is licensed per user, but Copilot Credits, Windows 365 for Agents, model providers, and other connected services bill by usage. Cost management in the Microsoft 365 admin center is the central place to turn on usage-based services, set spending policies, limits, and alerts, and review consumption by policy, user, group, agent, and service. At Ignite 2026, Microsoft expanded it to cover Copilot Cowork, Copilot Code, GitHub Copilot CLI, Copilot Studio, Copilot Managed Runtime, Autopilot, and the Work IQ APIs, with limits at the user, group, organization, or resource level, model controls, and delegated budgets for business leaders. Windows 365 for Agents now bills in Copilot Credits for new customers. Keep managing Copilot Studio environment capacity and agent limits in the Power Platform admin center.",
+"desc": "Agent 365 is licensed per user, but Copilot Credits, Windows 365 for Agents, model providers, and other connected services bill by usage. Cost management in the Microsoft 365 admin center is the central place to turn on usage-based services, set spending policies, limits, and alerts, and review consumption by policy, user, group, agent, and service. At Ignite 2026, Microsoft expanded it to cover Copilot Cowork, Copilot Code, GitHub Copilot CLI, Copilot Studio, Copilot Managed Runtime, Autopilot, and the Work IQ APIs, with limits at the user, group, organization, or resource level, model controls, and delegated budgets for business leaders. Windows 365 for Agents now bills in Copilot Credits for new customers. Copilot Studio environment and agent spending policies in Cost management are opt-in; existing Power Platform admin center controls continue to apply until a Microsoft 365 spending policy covers that scope.",
 "done": "Spending policies with limits and alerts cover the usage-based services you allow, finance has read-only access, and spend is reviewed monthly against budget with an owner for each overage.",
 "where": "Microsoft 365 admin center → Copilot → Cost management",
 "preview": false,
@@ -7775,9 +7779,9 @@ var WORKSTREAMS = [
 "Treat each spending policy as an access control as well as a budget: anyone in scope of a policy that selects Cowork can use Cowork, however low the limit, so control access with policy scope.",
 "Add spending policies for specific groups or services, each with its own billing method, where departments fund their own usage.",
 "Give finance and program leads read-only access with AI Reader, Global Reader, or another supported reader role.",
-"Each month, review the Overview and Consumption tabs by policy, user, group, agent, and service, and act on credit requests and users near their limits. To feed FinOps or chargeback tools, use the Copilot Cost Management API.",
+"Each month, review the Overview and Consumption tabs by policy, user, group, agent, and service, and act on credit requests and users near their limits. To evaluate programmatic reporting, test the Copilot Cost Management API (in /beta — not supported in production; reports Copilot Credits only, not currency or invoices).",
 "Point managers to the Consumption Dashboard in Viva Insights for team-level spend.",
-"In the Power Platform admin center, review Copilot Studio credit consumption under Licensing → Copilot Studio, and set monthly limits for individual agents under Manage Agents.",
+"In the Power Platform admin center, review Copilot Studio credit consumption under Licensing → Copilot Studio, and set monthly limits for individual agents under Manage Agents where not covered by an opt-in Microsoft 365 spending policy. Per-agent monthly limits under Manage Agents don't stop agent flows called by the agent — control agent flow consumption via environment credit allocations and pay-as-you-go billing plans.",
 "Track Windows 365 for Agents spend in Cost management and the Copilot Credits report, and in Azure Cost Management with the Windows365foragents tag for pools that still use a billing plan.",
 "Each month, export the Agents usage report and registry owners to size Agent 365 licenses, and reconcile cost calculator estimates with actual billing."
 ],
@@ -7793,7 +7797,7 @@ var WORKSTREAMS = [
 "pri": "Recommended",
 "phase": "operate",
 "req": "",
-"desc": "Run a tabletop for a prompt injection alert on a local agent or suspicious activity by a registered agent. Confirm alert routing, containment such as blocking the agent (a block of a SharePoint or Foundry agent limits it only in Copilot Chat), and evidence capture. Defender threat detection for AI agents is in preview and depends on Agent 365 observability data.",
+"desc": "Run a tabletop for a prompt injection alert on a local agent or suspicious activity by a registered agent. Confirm alert routing, containment such as blocking the agent (a block of a non-upgraded SharePoint .agent file or Foundry agent limits it only in Copilot Chat), and evidence capture. Defender threat detection for AI agents is in preview and depends on Agent 365 observability data.",
 "done": "The tabletop is complete and gaps are logged.",
 "where": "",
 "preview": false,
@@ -7859,19 +7863,19 @@ var WORKSTREAMS = [
 "links": [
 [
 "Track new and changed features in the Microsoft 365 Message center",
-"https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center"
+"https://learn.microsoft.com/en-us/microsoft-365/change-management/message-center"
 ],
 [
 "Working with service communications API in Microsoft Graph",
 "https://learn.microsoft.com/en-us/graph/api/resources/service-communications-api-overview"
 ],
 [
-"Microsoft AI at Work Roadmap",
+"Microsoft Copilot Roadmap",
 "https://www.microsoft.com/en-us/microsoft-365/roadmap"
 ],
 [
 "Modern change management for Microsoft 365 - Overview",
-"https://learn.microsoft.com/en-us/microsoft-365/admin/manage/plan-for-change-management"
+"https://learn.microsoft.com/en-us/microsoft-365/change-management/plan-for-change-management"
 ]
 ],
 "steps": [
@@ -7880,7 +7884,7 @@ var WORKSTREAMS = [
 "Give change managers the Message center reader role instead of a broader admin role.",
 "Each week, filter by Major update, Retirement, and Deferred feature tags, and sort by Act by.",
 "Sync posts to Planner, or read them with the Graph service communications API, to assign and track actions.",
-"Each month, check the Microsoft AI at Work Roadmap for upcoming agent and Copilot features."
+"Each month, check the Microsoft Copilot Roadmap for upcoming agent and Copilot features."
 ],
 "ord": 61,
 "rollback": "Revert Message center preferences, email recipients, and Planner sync to the values recorded in change control. These settings change notifications only.",
@@ -7961,7 +7965,7 @@ var WORKSTREAMS = [
 ],
 [
 "How to use the Agent 365 Business Analytics Cost & forecast page (Frontier)",
-"https://learn.microsoft.com/en-us/a365-business-analytics/cost-forecast"
+"https://learn.microsoft.com/en-us/microsoft-agent-365/business-analytics/cost-forecast"
 ]
 ],
 "steps": [
@@ -7969,7 +7973,7 @@ var WORKSTREAMS = [
 "Group users by expected usage intensity, such as light, medium, and heavy, and model their monthly consumption in the Copilot Credit Estimator.",
 "Use the agent usage estimator for Copilot Studio and Dynamics 365 agents, and the FastTrack cost calculator to compare agent options.",
 "Add a 10 to 20 percent buffer, because actual consumption varies with usage patterns, seasonality, and feature adoption.",
-"Compare billing methods with finance: prepaid capacity packs, or an Azure subscription with pay-as-you-go and optionally a one-year Copilot Credit Pre-purchase Plan. From January 1, 2027 that plan can be bought or renewed only through an Enterprise Agreement or a CSP partner. Customers on a Microsoft Customer Agreement for enterprise can't buy or renew it and can consider the AI Flex Plan instead.",
+"Compare billing methods with finance: prepaid capacity packs, or an Azure subscription with pay-as-you-go and optionally a one-year Copilot Credit Pre-purchase Plan (P3). Starting January 1, 2027, new P3 purchases are available only through eligible Enterprise Agreements (not MCA-E, CSP partners, or direct online), built-in tiered volume discounts no longer apply to new purchases, and renewals end across all channels including EA. Existing commitments remain valid until expiration (unused balance is forfeited), and eligible MCA-E customers can consider the AI Flex Plan instead.",
 "Agree a monthly budget, a cost owner for each service, and the threshold that triggers a review.",
 "After 30 days live, compare the forecast with actual consumption in Cost management and update it."
 ],
@@ -8012,8 +8016,8 @@ var WORKSTREAMS = [
 ],
 "steps": [
 "With privacy, legal, and finance, decide which AI providers each population may use, based on cost, data handling, and regional requirements.",
-"Go to Copilot → Settings → View all, and open AI providers operating as Microsoft subprocessors. Check the current defaults first: Claude models are on by default for most commercial customers outside the EU, EFTA, and UK, where Anthropic starts at No users, and OpenAI operated models are on for all users of eligible commercial customers unless set to No users.",
-"For each provider, choose All users, No users, or specific users and security groups, with up to 999 combined user and group assignments per provider. In the EU, EFTA, and UK, Anthropic can also be limited to Copilot in Microsoft 365 apps, but that option is removed on December 9, 2026. Tenants that have it selected, or never chose an option, then change to All users, so check the setting before that date.",
+"Go to Copilot → Settings → View all, and open AI providers operating as Microsoft subprocessors. Check the current defaults first: Claude models and OpenAI operated models are on by default for most commercial customers unless restricted, while Anthropic models with Data Retention (such as Fable 5.0 and Mythos 5) stay off by default and require explicit independent-processor opt-in.",
+"For each provider, choose All users, No users, or specific users and security groups, with up to 999 combined user and group assignments per provider. For eligible EU Data Boundary tenants (effective December 9, 2026), also choose Models hosted within the EU (Claude Opus 5.5 and Sonnet 5.5; disable flex routing to keep all processing in the EU Data Boundary) or Models hosted within and outside the EU (selected by default if Claude was enabled before December 9, 2026).",
 "Review AI providers operating as independent processors separately. A Global Administrator must accept their terms before anyone can use them.",
 "In the Power Platform admin center, review the matching settings that allow external models in Copilot Studio.",
 "If a Copilot Cowork spending policy uses a model template, make its models match the providers each group may use.",
@@ -8088,7 +8092,7 @@ var WORKSTREAMS = [
 ],
 [
 "Manage costs across multiple tenants",
-"https://learn.microsoft.com/en-us/microsoft-365/admin/multi-tenant/manage-costs-across-multiple-tenants"
+"https://learn.microsoft.com/en-us/microsoft-365/tenant/manage-costs-across-multiple-tenants"
 ],
 [
 "Usage-based billing guidance for CSPs, partner-managed customers, and MACC",
@@ -8120,15 +8124,15 @@ var WORKSTREAMS = [
 "title": "Connect AI spend to business value and report outcomes",
 "pri": "Recommended",
 "phase": "operate",
-"req": "Insights Analyst with global partition access, a manager, or a Global Administrator to open the Consumption Dashboard",
-"desc": "Spend alone doesn't show value. Pair consumption with outcomes: the Consumption Dashboard in Insights shows Copilot Credit use by service, group, usage intensity, and spending policy, and its Cowork view shows which task categories drive usage and their assisted value. It currently covers Cowork and the Work IQ API. Agree value measures with business owners, review them alongside spend every quarter, and decide where to sustain, expand, or improve. Assisted value is a directional estimate, not measured savings, and dashboard credit figures are for reference only; Cost management in the Microsoft 365 admin center is the billing source. For business leaders, Agent 365 Business Analytics (Frontier) brings spend, usage, use cases, and value signals such as assisted hours, success rate, and satisfaction into one app.",
+"req": "At least 50 Microsoft Copilot licenses assigned; Insights Analyst with global partition access, a manager, or a Global Administrator to open the Consumption Dashboard",
+"desc": "Spend alone doesn't show value. Pair consumption with outcomes: the Consumption Dashboard in Insights shows Copilot Credits and GitHub AI Credits consumption across agents, services, users, groups, usage intensity, and spending policies, and its Cowork view shows which task categories drive usage and their assisted value. Agree value measures with business owners, review them alongside spend every quarter, and decide where to sustain, expand, or improve. Assisted value is a directional estimate, not measured savings, and dashboard credit figures are for reference only; Cost management in the Microsoft 365 admin center is the billing source. For business leaders, Agent 365 Business Analytics (Frontier) brings spend, usage, use cases, and value signals such as assisted hours, success rate, and satisfaction into one app.",
 "done": "A quarterly value review compares spend with agreed outcome measures for each priority scenario, and leaders record a sustain, expand, or improve decision for each.",
 "where": "Viva Insights web app → Consumption Dashboard",
 "preview": false,
 "links": [
 [
 "Introduction to Agent 365 Business Analytics (Frontier)",
-"https://learn.microsoft.com/en-us/a365-business-analytics/introduction"
+"https://learn.microsoft.com/en-us/microsoft-agent-365/business-analytics/introduction"
 ],
 [
 "How to use the Consumption Dashboard in Insights",
@@ -8167,27 +8171,27 @@ var WORKSTREAMS = [
 "title": "Set up Agent 365 Business Analytics for business leaders",
 "pri": "Optional",
 "phase": "operate",
-"req": "Frontier program. Global Administrator, AI Administrator, or Viva Insights Administrator for Access management, and Viva Insights Administrator for the Cowork calculators. At launch, analytics for Microsoft services are available to tenants with at least 50 Microsoft 365 Copilot licenses, and availability will expand to tenants with one or more licenses by mid-December. Usage-based billing turned on and spending policies in place. Insights for non-Microsoft services need Agent 365 or E7.",
-"desc": "Agent 365 Business Analytics, a Frontier preview launched at Ignite 2026, is a dedicated app that shows business leaders AI cost, usage, and value in one place, across Microsoft 365 Copilot and usage-based services such as Cowork, agents, GitHub Copilot, and the Work IQ API. It shows what drives cost by service, model, and use case, forecasts cost against a budget, and measures value through assisted hours, AI value, success rate, and satisfaction. Access follows Viva Insights roles and minimum group sizes, and Cowork value metrics stay off until an admin turns them on. Treat AI value as an estimate built on the calculator assumptions you set.",
+"req": "Frontier program. Global Administrator, AI Administrator, or Viva Insights Administrator for Access management; Viva Insights Administrator for Cowork value calculators; both Viva Insights Administrator and Chief officer roles (or Global Administrator) for Copilot value calculators. At least 50 Microsoft 365 Copilot licenses assigned (confirm in your tenant if support for smaller tenants has rolled out). Usage-based billing turned on and spending policies in place. Insights for non-Microsoft services need Agent 365 or E7.",
+"desc": "Agent 365 Business Analytics, a Frontier preview launched at Ignite 2026, is a dedicated app that shows business leaders AI cost, usage, and value in one place, across Microsoft 365 Copilot and usage-based services such as Cowork, agents, GitHub Copilot, and the Work IQ API. It shows what drives cost by service, model, and use case, forecasts cost against a budget, and measures value through assisted hours, AI value, success rate, and satisfaction. Access follows Viva Insights roles and privacy thresholds (minimum team size on Manager access vs. minimum group size under Configurations → Privacy), and Cowork value metrics stay off until an admin turns them on. Treat AI value as an estimate built on the calculator assumptions you set.",
 "done": "Named leaders can open Business Analytics with the right scope, value calculator assumptions are agreed with finance, and the quarterly value review uses it.",
 "where": "Agent 365 Business Analytics app (aka.ms/a365analytics)",
 "preview": true,
 "links": [
 [
 "Introduction to Agent 365 Business Analytics (Frontier)",
-"https://learn.microsoft.com/en-us/a365-business-analytics/introduction"
+"https://learn.microsoft.com/en-us/microsoft-agent-365/business-analytics/introduction"
 ],
 [
 "How to use the Agent 365 Business Analytics Cost & forecast page (Frontier)",
-"https://learn.microsoft.com/en-us/a365-business-analytics/cost-forecast"
+"https://learn.microsoft.com/en-us/microsoft-agent-365/business-analytics/cost-forecast"
 ],
 [
 "How to make configurations in Agent 365 Business Analytics (Frontier)",
-"https://learn.microsoft.com/en-us/a365-business-analytics/manage/configurations"
+"https://learn.microsoft.com/en-us/microsoft-agent-365/business-analytics/manage/configurations"
 ],
 [
 "How to use the A365 Business Analytics Cowork plugin and MCP server (Frontier)",
-"https://learn.microsoft.com/en-us/a365-business-analytics/advanced/cowork-plugin"
+"https://learn.microsoft.com/en-us/microsoft-agent-365/business-analytics/advanced/cowork-plugin"
 ],
 [
 "What's new in Microsoft Agent 365: Ignite 2026",
@@ -8197,14 +8201,14 @@ var WORKSTREAMS = [
 "steps": [
 "Confirm the tenant is in the Frontier program and meets the Copilot license prerequisite.",
 "Turn on billing for usage-based services in the Microsoft 365 admin center, and confirm spending policies cover the services leaders will review.",
-"In Manage → Access management, review who has access by default, such as the top three organization levels, managers of large enough teams, and Global Administrators, and adjust the access policies.",
-"Turn on consumption insights for the business leaders who need cost data, because they're on by default only for general managers.",
+"In Manage → Access management, review who has access by default (top three organization levels, managers meeting the minimum team size on Manager access, and Global Administrators) and adjust access policies or privacy thresholds (minimum team size vs. minimum group size under Configurations → Privacy).",
+"Turn on Cost insights for leaders who need spend data: edit Chief Officer access to enable Access to Cost insights for company-wide spend, and edit Manager access to enable Scoped access to Cost insights for team-scoped spend.",
 "With finance, agree the assumptions under Configurations → Metric calculators, set the currency and average hourly rate on the Value calculator, and turn on Cowork value metrics only after finance agrees, because calculator changes apply tenant-wide and to historical trends.",
 "Set reporting budget targets on the Cost & forecast page; they don't change spending policies or limits.",
 "Use the Overview, Use cases, and Cost & forecast pages in the quarterly value review, and optionally offer leaders the A365 Analytics plugin for Cowork."
 ],
 "ord": 88,
-"rollback": "Remove a person's access by editing the access policy on Access management, or turn off value metrics and consumption insights. Reporting settings don't affect spending policies.",
+"rollback": "Remove a person's access, turn off Scoped access to Cost insights, or disable Manager access on Manage → Access management, or turn off value metrics. Reporting settings don't affect spending policies.",
 "step": 11,
 "deep": "14 Agent usage, adoption, cost & business value, 14f"
 }
@@ -8219,7 +8223,7 @@ var WORKSTREAMS = [
 "on": false,
 "summary": "Turn on if you route agent traffic through a gateway or run agents on Cloud PCs",
 "why": "Optional controls for teams that route agent model and tool traffic through a gateway, or run computer-using agents on managed Cloud PCs. Neither is an Agent 365 requirement, and Windows 365 for Agents is purchased and billed separately.",
-"tip": "The AI Gateway tier governs only traffic you route through it. It's in public preview with no SLA, in East US 2 and Sweden Central only.",
+"tip": "AI Gateway (Microsoft.ApiManagement/aigateways) governs only traffic you explicitly route through it. Private Link and virtual network integration remain in preview (private endpoints require approval), the content safety policy isn't supported on the new resource type, and existing API Management AI Gateway tier resources are permanently removed on January 15, 2027.",
 "tasks": [
 {
 "n": 1,
@@ -8421,9 +8425,9 @@ var WORKSTREAMS = [
 ]
 ],
 "steps": [
-"Go to Devices → Provision Cloud PCs → Provisioning policies (Agents) → Create policy.",
-"Choose an always-available count from 1 to 200 and a geography, plus a billing plan only if the pool still uses one.",
-"Add only approved agents, and select a gallery image or a tested custom image.",
+"Go to Devices → Provision Cloud PCs → Provisioning policies (Agents) → Create policy (single-page form: General, Image, Configuration, Scope tags, Assignments, Review + create).",
+"In General, select Cloud PC type: Non-persistent, choose a Cloud PC pool size (always-available count from 1 to 200) and a geography, plus a billing plan only if the pool still uses one.",
+"Select a gallery image or tested custom image under Image, and assign only approved agent users under Assignments → Add Agent user.",
 "Link an assigned security group owned by Windows 365, or an Autopilot device preparation policy for required apps.",
 "Add scope tags so only the owning admin team can manage the pool.",
 "Create the policy and allow 20 to 30 minutes for provisioning."
@@ -8512,7 +8516,7 @@ var WORKSTREAMS = [
 "pri": "Optional",
 "phase": "operate",
 "req": "",
-"desc": "Description, billing, capacity, agent, and scope tag changes apply immediately, while name, image, Windows settings, and device grouping changes need reprovisioning, which deletes and recreates the Cloud PCs. You can't change geography. Deleting a provisioning policy permanently deletes its Cloud PCs, so review active work first.",
+"desc": "Description, billing, capacity, agent, and scope tag changes apply immediately (except when a pool status is Failed due to an invalid billing policy, in which case you must update the billing policy and reprovision — all other updates fail until a valid billing policy is in place), while name, image, Windows settings, and device grouping changes need reprovisioning, which deletes and recreates the Cloud PCs. You can't change geography. Deleting a provisioning policy permanently deletes its Cloud PCs, so review active work first.",
 "done": "A change and retirement procedure is documented.",
 "where": "",
 "preview": false,
@@ -8527,7 +8531,7 @@ var WORKSTREAMS = [
 ]
 ],
 "steps": [
-"Classify each change: description, billing policy, count, agents, and scope tags apply immediately.",
+"Classify each change: description, billing policy, count, agents, and scope tags apply immediately (unless the pool status is Failed from an invalid billing policy, which requires updating the billing policy and reprovisioning).",
 "Plan reprovisioning for name, image, Windows settings, and device grouping changes.",
 "When you reprovision, set the percentage of Cloud PCs to keep available, and schedule outside peak agent work.",
 "To change geography, create a new policy, move agents to it, then delete the old policy.",
@@ -8546,7 +8550,7 @@ var WORKSTREAMS = [
 "req": "Virtual network in the gateway region; permissions to create private endpoints and private DNS zones",
 "desc": "Use inbound Private Link so clients reach the gateway on a private IP, and outbound virtual network integration so the gateway reaches private backends. The two directions are configured separately. Disable public network access only after private connectivity and DNS are confirmed. The AI Gateway tier in API Management is being replaced by a new AI Gateway resource type: existing tier resources work until January 15, 2027, and private endpoints on the new resource type are in public preview and need approval, so request access before you migrate. You can't change the virtual network and subnet after a gateway is created.",
 "done": "Clients resolve the gateway to a private IP, private backends respond, and public access matches your decision.",
-"where": "AI Gateway tier → Networking",
+"where": "AI Gateway resource (Microsoft.ApiManagement/aigateways) → Networking (select outbound VNet/subnet at creation)",
 "preview": true,
 "links": [
 [
@@ -8562,7 +8566,7 @@ var WORKSTREAMS = [
 "Prepare separate subnets: one for private endpoints and a dedicated outbound subnet, at least /27, delegated to Microsoft.Web/serverFarms.",
 "Allow outbound HTTPS to the Storage and AzureKeyVault service tags on the outbound subnet's network security group.",
 "On Networking → Inbound, create a private endpoint, link the private DNS zone, and approve the connection.",
-"On Networking → Outbound, select Private routing and choose the virtual network and subnet.",
+"Configure outbound virtual network integration and select the virtual network and subnet during Microsoft.ApiManagement/aigateways creation (you can't change them afterward; Networking → Outbound applies only when viewing or migrating a legacy tier instance before January 15, 2027).",
 "Test name resolution and a request from a client inside the virtual network.",
 "Set Public network access to Disable after private access works, if no client needs public access."
 ],
@@ -10989,7 +10993,7 @@ function viewHelp() {
         <li><b>Foundation</b> tasks are the licenses, roles, scope, and prerequisites every pillar relies on.</li>
       </ul>
       <p>Version 1.1 replaced the earlier Observe, Govern, and Secure pillars. A plan saved with Observe turned off opens with Management turned off, and Governance and Security keep your earlier choices. Some tasks moved to match the new model: for example, audit and retention now sit in Governance, data security posture and risk triage in Security, and usage, spend, and adoption reporting in Business Value.</p>
-      <p>Version 1.2 (November 2026) reflects the Microsoft Ignite 2026 announcements. It adds eight tasks: Agent 365 Business Analytics for business leaders, agent activity sync to Azure Monitor, agent use cases in Agent Map, the Agent 365 Admin plugin in Copilot, Intune compliance and Execution Container boundaries for local agents, Global Secure Access network discovery and MCP controls, and DLP for Microsoft and key local agents. It also updates existing tasks: usage insights for Microsoft agents without an Agent 365 license, local agent discovery and runtime protection now generally available in Defender, plugin and skill governance now generally available, dynamic agent risk, Entra Agent ID for connected platforms and local agents, expanded Cost management, and Copilot Credits billing for Windows 365 for Agents. Saved plans and task IDs carry over unchanged. Guide references were rechecked against the published Customer implementation guide, so each one opens its matching step, and four more tasks now link to a step.</p>
+      <p>Version 1.2 (November 2026) reflects the Microsoft Ignite 2026 announcements. It adds eight tasks: Agent 365 Business Analytics for business leaders, agent activity sync to Azure Monitor, agent use cases in Agent Map, the Agent 365 Admin plugin in Copilot, Intune compliance and Execution Container boundaries for local agents, Global Secure Access network discovery and MCP controls, and DLP for Microsoft and key local agents. It also updates existing tasks: usage insights for Microsoft agents without an Agent 365 license, local agent discovery GA in Defender (while Learn still documents runtime protection as Preview), plugin and skill governance now generally available, dynamic agent risk, Entra Agent ID for connected platforms and local agents, expanded Cost management, and Copilot Credits billing for Windows 365 for Agents. Saved plans and task IDs carry over unchanged. Guide references were rechecked against the published Customer implementation guide, so each one opens its matching step, and four more tasks now link to a step.</p>
       <p>The <a href="${L.playbook[1]}" target="_blank" rel="noopener noreferrer">${L.playbook[0]}</a> describes an observability process with three stages that run continuously. Tasks that support a stage carry it in whichever pillar they sit, so you can group All tasks by observability stage.</p>
       <table class="ref"><thead><tr><th>Stage</th><th>What it answers</th></tr></thead><tbody>${STAGES.map(function (x) { return html`<tr><td>${x.name}</td><td>${x.blurb}</td></tr>`; })}</tbody></table>
       <p>The playbook also names the teams that run an observability program. The Team filter maps each task's admin role to one of them: ${TEAMS.map(function (x) { return x.name; }).join(", ")}.</p>
@@ -11003,7 +11007,7 @@ function viewHelp() {
       <h2>How each agent gets into Agent 365</h2>
       <table class="ref"><thead><tr><th>Route</th><th>Applies to</th><th>Admin effort</th></tr></thead><tbody>
         <tr><td>Native registration</td><td>Microsoft-built agents, Agent Builder, Copilot Studio, SharePoint agents, and supported Microsoft Foundry agents</td><td>None. The platform registers them.</td></tr>
-        <tr><td>Connected platforms (formerly registry sync; agent observability data collection is a Frontier preview)</td><td>Agents on Amazon Bedrock, Google Vertex AI, Salesforce Agentforce, Databricks Genie, Anthropic Claude Managed Agents, Oracle Generative AI Agents, and Snowflake Cortex</td><td>A one-time read-only connection per platform. Sync is manual. Entra Agent ID and secretless authentication are rolling out in preview.</td></tr>
+        <tr><td>Connected platforms (public preview; formerly registry sync)</td><td>Agents on 11 platforms: Amazon Bedrock, Google (Vertex AI &amp; Gemini Enterprise), Claude Managed Agents, Databricks (Genie &amp; Unity Catalog/Gateway), Salesforce Agentforce, ServiceNow, UiPath, Snowflake Cortex, Oracle Generative AI Agents, OpenAI, and SAP (coming soon)</td><td>Guided connection wizard with default Workload identity federation (9 of 11 platforms), automatic first sync + scheduled or on-demand sync, public-preview observability (9 of 11), and Discovered Agent ID (10 of 11).</td></tr>
         <tr><td>Agent 365 SDK and CLI</td><td>Custom pro-code agents. Partner agents vary by partner.</td><td>Blueprint, identity, telemetry, and tools for each agent.</td></tr>
       </tbody></table>
       <h2>What each onboarding depth gives you</h2>
