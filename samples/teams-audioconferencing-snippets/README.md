@@ -4,9 +4,9 @@ type: script
 category: PowerShell
 summary: PowerShell snippets to update Teams Audio Conferencing bridge numbers, dial-out policies, and toll-free dial-in in bulk.
 author: David Whitney
-version: 1.0.0
+version: 1.0.1
 published: "2021-01-27"
-updated: "2022-01-24"
+updated: "2026-12-15"
 tags:
   - teams
   - audio-conferencing
@@ -19,13 +19,14 @@ whatItIs: >-
   A README of short PowerShell snippets, run interactively with the MicrosoftTeams module, for common
   Teams Audio Conferencing configuration. They change the bridge number shown in users' meeting
   invites, disable or limit dial-out from Audio Conferencing meetings with Grant-CsDialOutPolicy, and
-  disable toll-free dial-in for selected users, using a CSV of users.
+  turn off toll-free dial-in for selected users with a Teams Audio Conferencing policy, using a CSV of
+  users.
 whyUseIt:
   - Update meeting invite bridge numbers for many users after changing your default bridge or adding local numbers.
   - Limit or disable call-me and dial-out destinations to control Communication Credits use.
   - Disable toll-free dial-in for specific users while leaving it on for others.
 howToUse: |-
-  1. Install the MicrosoftTeams PowerShell module (2.0.0 or later) and connect to Teams.
+  1. Install the latest MicrosoftTeams PowerShell module and connect to Teams.
   2. Prepare a CSV with a `UserPrincipalName` column for the bulk snippets.
   3. Copy the snippet you need from the README and adjust the values, for example to change the bridge number in meeting invites:
 
@@ -41,7 +42,7 @@ howToUse: |-
      }
      ```
 prerequisites:
-  - "MicrosoftTeams PowerShell module, version 2.0.0 or later"
+  - "Latest MicrosoftTeams PowerShell module"
   - "Users enabled for Teams Audio Conferencing"
   - "CSV with a UserPrincipalName column for the bulk snippets"
 ---
@@ -56,18 +57,18 @@ These snippets are not provided as PowerShell scripts as they are only a few lin
 
 Note we do assume the MicrosoftTeams PowerShell module has been installed and signed in. For assistance, please see the following docs page:
 
-- [Microsoft Teams PowerShell](https://docs.microsoft.com/en-us/MicrosoftTeams/teams-powershell-install)
+- [Microsoft Teams PowerShell](https://learn.microsoft.com/microsoftteams/teams-powershell-install)
 
-After installing the Microsoft Teams module, here's an example of connecting to remote Teams/Skype for Business Online PowerShell:
+After installing the Microsoft Teams module, here's an example of connecting to Teams PowerShell:
 
 ```PowerShell
 Import-Module MicrosoftTeams
 Connect-MicrosoftTeams
 ```
 
-**Note:** Ensure you are running the 2.0.0 (March 2021) or later version of the MicrosoftTeams module. You can verify installed versions with `Get-Module MicrosoftTeams -ListAvailable`, and if needed install the latest update from an elevated PowerShell session with `Update-Module MicrosoftTeams`
+**Note:** Ensure you are running the latest version of the MicrosoftTeams module. You can verify installed versions with `Get-Module MicrosoftTeams -ListAvailable`, and if needed install the latest update from an elevated PowerShell session with `Update-Module MicrosoftTeams`
 
-If you need a quick start creating an input csv for the below examples, download your full list of Skype/Teams users and save off the desired user rows to be the input CSV file from this export:
+If you need a quick start creating an input csv for the below examples, download your full list of Teams users and save off the desired user rows to be the input CSV file from this export:
 
 ```PowerShell
 Get-CsOnlineUser -ResultSize Unlimited | Export-Csv "C:\path\to\allusers.csv"
@@ -75,7 +76,7 @@ Get-CsOnlineUser -ResultSize Unlimited | Export-Csv "C:\path\to\allusers.csv"
 
 ## Update meeting invite bridge number for users
 
-When first enabled for Audio Conferencing, users will be given a default conference bridge number based on their user location and the available bridge numbers in the tenant, and this number is shown in their meeting invites they organize. You may want to change this for some or all users after making updates to your default bridge or acquiring additional local conference bridge numbers. The number included on invites can be [updated manually in the Teams admin center](https://docs.microsoft.com/en-us/microsoftteams/set-the-phone-numbers-included-on-invites-in-teams), or via PowerShell with a CSV input of users.
+When first enabled for Audio Conferencing, users will be given a default conference bridge number based on their user location and the available bridge numbers in the tenant, and this number is shown in their meeting invites they organize. You may want to change this for some or all users after making updates to your default bridge or acquiring additional local conference bridge numbers. The number included on invites can be [updated manually in the Teams admin center](https://learn.microsoft.com/microsoftteams/set-the-phone-numbers-included-on-invites-in-teams), or via PowerShell with a CSV input of users.
 
 **_Input CSV needs a column with name UserPrincipalName._**
 
@@ -90,9 +91,9 @@ foreach ($user in $updatebridgeusers) {
 
 ## Limit call me/dial-out from an Audio Conferencing-enabled Teams meeting
 
-By default, all users can dial out to any destination with the call me at (sometimes referred to as "join with phone") and add PSTN participant feature. This is subject to the included dial out minute pool for [Zone A](https://docs.microsoft.com/en-us/microsoftteams/audio-conferencing-zones) target numbers and [Communication Credits](https://docs.microsoft.com/en-us/microsoftteams/what-are-communications-credits) for non-Zone A target numbers and minute pool overage dial outs. For full details on this, read the ["Dial-Out"/"Call Me At" minutes benefit docs page](https://docs.microsoft.com/en-us/microsoftteams/audio-conferencing-subscription-dial-out).
+By default, all users can dial out to any destination with the call me at (sometimes referred to as "join with phone") and add PSTN participant feature. This is subject to the included dial out minute pool for [Zone A](https://learn.microsoft.com/microsoftteams/audio-conferencing-zones) target numbers and [Communication Credits](https://learn.microsoft.com/microsoftteams/what-are-communications-credits) for non-Zone A target numbers and minute pool overage dial outs. For full details on this, read the ["Dial-Out"/"Call Me At" minutes benefit docs page](https://learn.microsoft.com/microsoftteams/audio-conferencing-subscription-dial-out).
 
-You may want to adjust which destinations your users can dial out to, or disable it outright. To do so in bulk, we must use the `Grant-CsDialOutPolicy` command for each user to limit Communications Credits consumption. See the [Outbound calling restrictions policies docs page](https://docs.microsoft.com/en-us/microsoftteams/outbound-calling-restriction-policies) for full details. Following are a couple examples of using a CSV file input to do so.
+You may want to adjust which destinations your users can dial out to, or disable it outright. To do so in bulk, we must use the `Grant-CsDialOutPolicy` command for each user to limit Communications Credits consumption. See the [Outbound calling restrictions policies docs page](https://learn.microsoft.com/microsoftteams/outbound-calling-restriction-policies) for full details. Following are a couple examples of using a CSV file input to do so.
 
 ### Disable dial out completely from Audio Conferencing-enabled meetings
 
@@ -109,7 +110,7 @@ foreach ($user in $nodialoutusers) {
 If you want to disable this for **all users** who are not already set so, a CSV input is not required and instead we can simply run against all enabled users:
 
 ```PowerShell
-Get-CsOnlineUser -Filter {Enabled -eq $true -and OnlineDialOutPolicy -ne "DialoutCPCDisabledPSTNInternational"} | Grant-CsDialOutPolicy -PolicyName "DialoutCPCDisabledPSTNInternational"
+Get-CsOnlineUser -ResultSize Unlimited | Where-Object { $_.AccountEnabled -and $_.OnlineDialOutPolicy -ne "DialoutCPCDisabledPSTNInternational" } | Grant-CsDialOutPolicy -PolicyName "DialoutCPCDisabledPSTNInternational"
 ```
 
 ### Limit dial out to only Zone A countries from Audio Conferencing-enabled meetings
@@ -126,9 +127,15 @@ foreach ($user in $zoneadialoutusers) {
 
 ## Disable toll-free dial-in for users
 
-By default, all users are allowed to use toll-free bridge numbers and will have them added to their meeting invites assuming they are enabled for Audio Conferencing and a toll-free number suitable for their region is activated in the tenant. Both the acquisition and ongoing use of toll-free dial-in require a positive [Communication Credits](https://docs.microsoft.com/en-us/microsoftteams/what-are-communications-credits) balance.
+By default, all users are allowed to use toll-free bridge numbers and will have them added to their meeting invites assuming they are enabled for Audio Conferencing and a toll-free number suitable for their region is activated in the tenant. Both the acquisition and ongoing use of toll-free dial-in require a positive [Communication Credits](https://learn.microsoft.com/microsoftteams/what-are-communications-credits) balance.
 
-You may want to [disable the use of toll-free dial-in numbers for some users](https://docs.microsoft.com/en-us/microsoftteams/disabling-toll-free-numbers-for-specific-teams-users) while leaving it enabled for others. To do so in bulk requires a PowerShell command run per user. Here's an example of how to do so with a CSV input.
+You may want to [disable the use of toll-free dial-in numbers for some users](https://learn.microsoft.com/microsoftteams/disabling-toll-free-numbers-for-specific-teams-users) while leaving it enabled for others. This is managed with a [Teams Audio Conferencing policy](https://learn.microsoft.com/microsoftteams/audio-conferencing-toll-free-numbers-policy) that has toll-free dial-in turned off, assigned to each user. The `AllowTollFreeDialIn` parameter of `Set-CsOnlineDialInConferencingUser` can only be managed through this policy, so it can no longer be used on its own. Here's an example of how to do so with a CSV input.
+
+First, create a policy that turns toll-free dial-in off. You can skip this step if you already have a suitable custom policy, or want to use the built-in toll-free-off policy listed by `Get-CsTeamsAudioConferencingPolicy`. A policy without phone numbers defined leaves each user's existing toll numbers unchanged.
+
+```PowerShell
+New-CsTeamsAudioConferencingPolicy -Identity "NoTollFree" -AllowTollFreeDialin $false
+```
 
 **_Input CSV needs a column with name UserPrincipalName._**
 
@@ -136,9 +143,11 @@ You may want to [disable the use of toll-free dial-in numbers for some users](ht
 $notollfreeusers = Import-Csv "C:\path\to\notollfreeusers.csv"
 
 foreach ($user in $notollfreeusers) {
-    Set-CsOnlineDialInConferencingUser -Identity $user.UserPrincipalName -AllowTollFreeDialIn $false
+    Grant-CsTeamsAudioConferencingPolicy -Identity $user.UserPrincipalName -PolicyName "NoTollFree"
 }
 ```
+
+**Note:** The policy applies to new meetings the user organizes. Existing and recurring meetings keep their toll-free numbers, and callers who dial them will fail to connect, so use the [Meeting Migration Service](https://learn.microsoft.com/skypeforbusiness/audio-conferencing-in-office-365/setting-up-the-meeting-migration-service-mms) to update them. A user can have only one Audio Conferencing policy assigned at a time.
 
 ## Author
 
