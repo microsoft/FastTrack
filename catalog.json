@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15",
+  "generatedAt": "2026-12-16",
   "count": 60,
   "resources": [
     {
@@ -1601,15 +1601,15 @@
       "preview": "copilot-agent-strategy/agent-365-customer-implementation-guide/preview.webp",
       "download": "copilot-agent-strategy/agent-365-customer-implementation-guide/index.html",
       "downloadName": "microsoft-agent-365-customer-implementation-guide.html",
-      "downloadSize": 2517382,
+      "downloadSize": 2520244,
       "author": [
         "Pratik Bhusal",
         "Manas Biswas",
         "Alejandro Lopez"
       ],
-      "version": "1.5.2",
+      "version": "1.5.3",
       "published": "2026-09-09",
-      "updated": "2026-12-15",
+      "updated": "2026-12-16",
       "whatItIs": "A self-contained, community-built interactive implementation guide for planning and configuring a governed Microsoft Agent 365 baseline. It includes a concise reference and a detailed deployment journey.",
       "whyUseIt": [
         "Review 58 configuration controls across the Microsoft 365, Entra, Purview, Defender, SharePoint, and Intune admin experiences.",

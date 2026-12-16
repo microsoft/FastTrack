@@ -21,6 +21,7 @@ import {
 } from './agent365-content.js';
 import { buildReport, classifyResponse, collectCitations, daysBetween, fetchPage, renderMarkdown } from './agent365-freshness.js';
 import { checkGuide, patchGuide } from './guide-deeplinks.js';
+import { checkGuide as checkPerformance, patchGuide as patchPerformance } from './guide-performance.js';
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -206,6 +207,19 @@ assert(realSync.missingTargets.length === 0,
 const deepLinkCheck = checkGuide(realGuide.source);
 assert(deepLinkCheck.ok, deepLinkCheck.problem);
 assert(patchGuide(realGuide.source) === realGuide.source, 'Applying the deep-link patch to the guide must change nothing.');
+
+// The guide must also carry the load-time patch from tools/catalog-build/guide-performance.js, and the deep-link patch
+// must still apply cleanly on top of it.
+const performanceCheck = checkPerformance(realGuide.source);
+assert(performanceCheck.ok, performanceCheck.problem);
+assert(patchPerformance(realGuide.source) === realGuide.source, 'Applying the performance patch to the guide must change nothing.');
+assert(patchGuide(patchPerformance(realGuide.source)) === patchPerformance(realGuide.source), 'The deep-link patch must leave a performance-patched guide unchanged.');
+{
+  const frameStart = id => realGuide.source.indexOf(`<iframe class="cx-frame" id="${id}"`);
+  assert(frameStart('cxAdvanced') > 0 && frameStart('cxAdvanced') < frameStart('cxSimple'), 'The Detailed view must come first in the file so a #advanced link can start before the Simple view has downloaded.');
+  const frameTag = id => realGuide.source.slice(frameStart(id), realGuide.source.indexOf('srcdoc="', frameStart(id)) + 'srcdoc="'.length);
+  assert(frameTag('cxAdvanced').endsWith('data-srcdoc="') && frameTag('cxSimple').endsWith('data-srcdoc="'), 'Both views must stay in data-srcdoc until they are shown, so a hidden view costs nothing to load.');
+}
 assert(/function guideHref\(deep\)/.test(realChecklist.source), 'The checklist must build its guide links with guideHref().');
 
 // Run the checklist's own link builder and compare it with the expected address for every reference.
