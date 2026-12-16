@@ -1,7 +1,7 @@
 // Opens the Customer Implementation Guide in a real headless browser at a sample of #advanced/<key>
 // addresses and checks that the guide finds each step. This exercises the deep-link script itself, which
-// the offline checks cannot. It skips when no Chromium-based browser is installed unless
-// --require-browser is given.
+// the offline checks cannot. It also checks that only the view being opened is started. It skips when no
+// Chromium-based browser is installed unless --require-browser is given.
 //
 //   node test-guide-deeplinks.js [--require-browser] [--all]
 //   BROWSER_PATH=... node test-guide-deeplinks.js
@@ -61,23 +61,35 @@ const run = promisify(execFile);
 let launches = 0;
 
 // A browser launch occasionally reports nothing under load, so a target only fails after three tries.
-async function open(key, expected) {
-  let result = '';
-  for (let attempt = 1; attempt <= 3 && result !== expected; attempt += 1) {
+async function dump(hash, accept) {
+  let output = '';
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
     launches += 1;
     const args = [
       '--headless=new', '--disable-gpu', '--allow-file-access-from-files', '--virtual-time-budget=6000',
       `--user-data-dir=${join(profile, String(launches))}`, ...(process.env.CI ? ['--no-sandbox'] : []),
-      '--dump-dom', `${base}#advanced/${key}`
+      '--dump-dom', `${base}${hash}`
     ];
     try {
-      const { stdout } = await run(browser, args, { encoding: 'utf8', timeout: 60000, maxBuffer: 256 * 1024 * 1024 });
-      result = /<html[^>]*\sdata-deeplink="([^"]*)"/.exec(stdout)?.[1] ?? '';
+      ({ stdout: output } = await run(browser, args, { encoding: 'utf8', timeout: 60000, maxBuffer: 256 * 1024 * 1024 }));
     } catch {
-      result = '';
+      output = '';
     }
+    if (accept(output)) break;
   }
-  return result;
+  return output;
+}
+
+async function open(key, expected) {
+  const stdout = await dump(`#advanced/${key}`, output => /<html[^>]*\sdata-deeplink="([^"]*)"/.exec(output)?.[1] === expected);
+  return /<html[^>]*\sdata-deeplink="([^"]*)"/.exec(stdout)?.[1] ?? '';
+}
+
+// A view's document stays in data-srcdoc until the view is shown, so the hidden one costs nothing to load.
+function viewStarted(output, id) {
+  const at = output.indexOf(`id="${id}"`);
+  const tag = at < 0 ? '' : output.slice(at, at + 600);
+  return tag.includes(' srcdoc=') && !tag.includes('data-srcdoc=');
 }
 
 const failures = [];
@@ -90,6 +102,10 @@ try {
       if (result !== expected) failures.push(`#advanced/${key}: expected "${expected}" but the guide reported "${result || 'nothing'}"`);
     }
   }));
+  const detailedOnly = await dump(`#advanced/${targets[0]}`, output => viewStarted(output, 'cxAdvanced'));
+  if (!viewStarted(detailedOnly, 'cxAdvanced') || viewStarted(detailedOnly, 'cxSimple')) failures.push('A #advanced address must start only the Detailed view.');
+  const simpleOnly = await dump('#simple', output => viewStarted(output, 'cxSimple'));
+  if (!viewStarted(simpleOnly, 'cxSimple') || viewStarted(simpleOnly, 'cxAdvanced')) failures.push('The Simple address must start only the Simple view.');
 } finally {
   rmSync(profile, { recursive: true, force: true });
 }
@@ -97,4 +113,4 @@ if (failures.length) {
   console.error(`The guide's deep links do not work in ${browser}:\n- ${failures.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`The guide opened ${targets.length} deep-link targets and reported a missing step correctly (${browser}).`);
+console.log(`The guide opened ${targets.length} deep-link targets, reported a missing step correctly, and started only the view it opened (${browser}).`);

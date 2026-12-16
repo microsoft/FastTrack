@@ -2,6 +2,15 @@
 
 All notable changes to the Microsoft Agent 365 Customer Implementation Guide are documented here.
 
+## 1.5.3 - 2026-12-16
+
+Faster loading, most noticeably when the Enablement Checklist opens a step in the Detailed view. The guide's content is unchanged.
+
+- **Only the view you open is loaded.** The guide embeds the Simple and Detailed views, and both used to load on every visit even though only one shows. Now the other view loads when you select its tab (or hover or focus it), so a Detailed link no longer waits on the Simple view's inline screenshots.
+- **Detailed links start sooner.** The Detailed view now comes first in the file and starts as soon as it has downloaded, so a `#advanced/<step>` link renders and jumps to its step while the rest of the file is still arriving.
+- **Loading message.** The page shows "Loading the guide…" until the view is ready, instead of a blank panel.
+- **Lighter Detailed view.** The browser skips layout of task cards that are off-screen until you scroll to them. Printing and search still cover every task.
+
 ## 1.5.2 - 2026-12-15
 
 Comprehensive content review against Microsoft Learn on 2026-12-15 for issue `#609` (all 14 moved links across Guide and Checklist and all Learn pages updated since 2026-11-30), aligned with Enablement Checklist 1.3.2.
