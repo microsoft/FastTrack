@@ -16,7 +16,7 @@
 ## Checklist
 
 - [ ] No private, customer-specific, or unlicensed content, and no secrets
-- [ ] README front matter is valid: `npm ci --prefix tools/catalog-build && npm run check --prefix tools/catalog-build`
+- [ ] README front matter is valid: `npm ci --prefix tools/catalog-build && npm run check --prefix tools/catalog-build` (do not commit `catalog.json`, `sitemap.xml`, `feed.xml`, or `r/`; the site is built when this merges)
 - [ ] `version` and `updated` were bumped (and `published` was preserved)
 - [ ] Installation and usage steps were tested
 - [ ] Files over 5 MB were avoided (link large media instead)

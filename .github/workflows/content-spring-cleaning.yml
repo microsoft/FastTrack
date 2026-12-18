@@ -36,6 +36,19 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tools/catalog-build/package-lock.json
+
+      - name: Build catalog
+        working-directory: tools/catalog-build
+        run: |
+          npm ci
+          npm run build
+
       - name: Scan for stale content and open review issue
         env:
           GH_TOKEN: ${{ github.token }}
