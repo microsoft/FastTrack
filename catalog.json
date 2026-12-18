@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16",
-  "count": 60,
+  "generatedAt": "2026-12-18",
+  "count": 61,
   "resources": [
     {
       "name": "Add-EngageGroupAdmins",
@@ -1674,6 +1674,51 @@
       "url": "https://github.com/microsoft/FastTrack/tree/master/copilot-agent-strategy/agent-365-technical-advisory",
       "source": "copilot-agent-strategy/agent-365-technical-advisory/README.md",
       "permalink": "r/microsoft-agent-365-technical-advisory/"
+    },
+    {
+      "name": "Microsoft Copilot plugins library",
+      "title": "Microsoft Copilot plugins library",
+      "slug": "microsoft-copilot-plugins-library",
+      "type": "strategy",
+      "subcategory": "Interactive",
+      "category": "Interactive",
+      "description": "Compare five Microsoft Copilot plugins and connectors, with setup steps, example prompts, troubleshooting, and governance guidance.",
+      "summary": "Compare five Microsoft Copilot plugins and connectors, with setup steps, example prompts, troubleshooting, and governance guidance.",
+      "tags": [
+        "copilot",
+        "plugins",
+        "connectors",
+        "microsoft-365"
+      ],
+      "artifact": "interactive",
+      "format": "interactive",
+      "featured": false,
+      "status": "active",
+      "interactiveKind": "guide",
+      "preview": "copilot-agent-strategy/microsoft-copilot-plugins-library/preview.webp",
+      "download": "copilot-agent-strategy/microsoft-copilot-plugins-library/index.html",
+      "downloadName": "microsoft-copilot-plugins-library.html",
+      "downloadSize": 513312,
+      "author": [
+        "Georgi Nunev"
+      ],
+      "version": "1.0.0",
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "whatItIs": "A self-contained guide for Microsoft 365 administrators and users covering the Planner Plugin, Microsoft Learn connector, Power Platform Admin, Microsoft Dataverse, and Microsoft Engage.",
+      "whyUseIt": [
+        "Compare the tools and choose one for a specific task.",
+        "Find administrator enablement steps and instructions for users to connect.",
+        "Try example prompts and look up common problems and governance controls."
+      ],
+      "howToUse": "1. Open `index.html` in a modern browser.\n2. Choose a tool from the catalogue or the tool bar.\n3. Use **Enablement** for administrator setup and **User setup** for connection steps.\n4. Browse **Use cases** for example prompts and consult **Troubleshooting** or **Governance** before rollout.",
+      "prerequisites": [
+        "A modern browser to read the guide; no sign-in or installation is required.",
+        "Check the linked Microsoft documentation for the licensing, permissions, and availability of each tool before enabling it."
+      ],
+      "url": "https://github.com/microsoft/FastTrack/tree/master/copilot-agent-strategy/microsoft-copilot-plugins-library",
+      "source": "copilot-agent-strategy/microsoft-copilot-plugins-library/README.md",
+      "permalink": "r/microsoft-copilot-plugins-library/"
     },
     {
       "name": "Migrate-CopilotStudioAgents",
