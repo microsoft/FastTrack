@@ -5,12 +5,21 @@ name: Deploy Pages
 # merged contribution goes live without any follow-up pull request.
 #
 # Requires Settings > Pages > Source = "GitHub Actions".
+#
+# Published content: the whole repository tree is copied into _site, minus .git/,
+# .github/, .vscode/ and node_modules/. That is intentional: it keeps every existing
+# download and resource URL working (for example /scripts/<name>/<file>). Anything added
+# to the repository becomes public on the site, so keep non-public files out of master.
+#
+# Recovery: a failed run leaves the previous site live. Fix forward on master, or revert
+# the offending commit, then re-run this workflow from master (Actions > Deploy Pages >
+# Run workflow).
 
 on:
   push:
     branches:
       - master
-  workflow_dispatch: # Allow maintainers to republish on demand.
+  workflow_dispatch: # Allow maintainers to republish on demand (master only, see the job condition).
 
 permissions:
   contents: read
@@ -23,7 +32,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.repository == 'microsoft/FastTrack'
+    if: github.repository == 'microsoft/FastTrack' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -54,6 +63,8 @@ jobs:
             ./ _site/
           test -s _site/catalog.json
           test -s _site/index.html
+      - name: Verify staged site
+        run: node tools/catalog-build/verify-site.js _site --staged
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

@@ -49,7 +49,7 @@ The catalog is generated from README front matter. You never commit generated fi
 
 1. **Check locally.** From `tools/catalog-build`, run `npm ci` once, then `npm run check`. It validates your metadata, builds the catalog, and runs the repository tests, and it lists every file and field that needs fixing. Run it before you open the pull request.
 2. **Open a pull request** with only your resource files. A pull-request workflow runs the same `npm run check`.
-3. **Merge publishes.** After merge to `master`, the **Deploy Pages** workflow builds `catalog.json`, a shareable page for every resource under `r/`, `sitemap.xml`, and `feed.xml`, then publishes the site. Nothing is committed back to the repository.
+3. **Merge publishes.** After merge to `master`, the **Deploy Pages** workflow builds `catalog.json`, a shareable page for every resource under `r/`, `sitemap.xml`, and `feed.xml`, verifies the assembled site, then publishes it. Nothing is committed back to the repository. Maintainer setup, verification, and rollback notes are in [`tools/catalog-build/README.md`](tools/catalog-build/README.md#publishing-changes).
 4. The catalog site fetches `catalog.json` at runtime. Resources with `status: archived` are hidden by default but stay reachable.
 
 `catalog.json`, `sitemap.xml`, `feed.xml`, and `r/` are ignored by Git. If you run `npm run build` to preview the site locally, those files appear in your working tree but never show up in your commit.

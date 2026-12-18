@@ -173,8 +173,14 @@ assert(deployRuns.includes('npm run build') && !deployRuns.includes('git push') 
 assert(['configure-pages', 'upload-pages-artifact', 'deploy-pages'].every(action =>
   deployUses.some(uses => uses.startsWith(`actions/${action}@`))),
   'Pages deployment must configure, upload, and deploy the built site.');
-assert(deployJob.if.includes('microsoft/FastTrack') && deployJob.environment.name === 'github-pages',
-  'Pages deployment must run only on the upstream repository and use the github-pages environment.');
+assert(deployJob.if.includes('microsoft/FastTrack') && deployJob.if.includes("github.ref == 'refs/heads/master'") &&
+  deployJob.environment.name === 'github-pages',
+  'Pages deployment must run only on master of the upstream repository and use the github-pages environment.');
+const assembleIndex = deployJob.steps.findIndex(step => step.name === 'Assemble site');
+const verifyIndex = deployJob.steps.findIndex(step => (step.run ?? '').includes('verify-site.js _site --staged'));
+const uploadIndex = deployJob.steps.findIndex(step => (step.uses ?? '').startsWith('actions/upload-pages-artifact@'));
+assert(assembleIndex >= 0 && verifyIndex > assembleIndex && uploadIndex > verifyIndex,
+  'The staged site must be verified after it is assembled and before it is uploaded.');
 assert(!workflowSource.includes('BRANCH="traffic-data/$DATE"'),
   'The workflow must not create date-named daily PR branches.');
 
