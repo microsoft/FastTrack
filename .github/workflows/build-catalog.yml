@@ -16,24 +16,10 @@ on:
       - "index.html"
       - "docs/CATALOG-METADATA.md"
       - ".github/workflows/build-catalog.yml"
-  push:
-    branches:
-      - master
-    paths:
-      - "scripts/**"
-      - "samples/**"
-      - "copilot-agent-samples/**"
-      - "copilot-agent-strategy/**"
-      - "copilot-analytics-samples/**"
-      - "copilot-prompt-samples/**"
-      - "tools/catalog-build/**"
-      - "tools/SimpleGraph/**"
-      - "tools/tenant-pool-draw-control/**"
-      - "assets/**"
-      - "index.html"
-      - "docs/CATALOG-METADATA.md"
-      - ".github/workflows/build-catalog.yml"
-  workflow_dispatch: # Allow maintainers to rebuild/verify the catalog on demand.
+      - ".github/workflows/deploy-pages.yml"
+
+# Validates catalog metadata and the build on pull requests. The catalog itself is
+# generated and published from master by deploy-pages.yml, so contributors never commit it.
 
 permissions:
   contents: read
@@ -41,7 +27,6 @@ permissions:
 
 jobs:
   validate:
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -56,81 +41,3 @@ jobs:
         working-directory: tools/catalog-build
       - run: npm run check
         working-directory: tools/catalog-build
-
-  publish:
-    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.actor != 'github-actions[bot]'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write # Only the publish job may push the rebuilt catalog.
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 20
-          cache: npm
-          cache-dependency-path: tools/catalog-build/package-lock.json
-      - run: npm ci
-        working-directory: tools/catalog-build
-      - run: npm run build
-        working-directory: tools/catalog-build
-      - run: npm run build:stats -- --render-only
-        working-directory: tools/catalog-build
-      - name: Commit generated catalog
-        run: |
-          set -euo pipefail
-
-          git add catalog.json sitemap.xml feed.xml r resource-stats.json traffic-data/clarity-views.json resource-discussions.json
-          if [ -f design-concepts/resource-stats.json ]; then
-            git add design-concepts/resource-stats.json
-          fi
-          if git diff --cached --quiet; then
-            echo "Catalog and resource stats are already current."
-            exit 0
-          fi
-          CHANGED_FILES=$(git diff --cached --name-only)
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: rebuild catalog [skip ci]"
-
-          # Fast path: push straight to the default branch. Another push landing
-          # first is normal on a busy branch, so rebase once and retry.
-          if git push || { git pull --rebase origin "${GITHUB_REF_NAME}" && git push; }; then
-            echo "✅ Catalog pushed to ${GITHUB_REF_NAME}."
-            exit 0
-          fi
-
-          # The default branch requires pull requests and this repo blocks GitHub
-          # Actions from opening them, so the rebuild cannot land from here. Report
-          # what is out of date instead of failing the run or stranding a branch.
-          #
-          # Resource stats, Clarity views, and discussion data are published by the
-          # weekly traffic pull request, and the stats file is stamped with the time
-          # it was rendered, so it differs on every run. Only a difference in the
-          # catalog itself means someone forgot to commit rebuilt output.
-          CATALOG_FILES=$(printf '%s\n' "$CHANGED_FILES" | grep -E '^(catalog\.json|sitemap\.xml|feed\.xml|r/)' || true)
-          if [ -z "$CATALOG_FILES" ]; then
-            echo "::notice::Only resource stats changed. They are published by the weekly traffic pull request."
-            exit 0
-          fi
-          echo "::warning::The catalog rebuild produced changes that were not committed. Rebuild locally and include them in a pull request."
-          CHANGED_COUNT=$(printf '%s\n' "$CHANGED_FILES" | wc -l)
-          {
-            echo "### ⚠️ Generated files are out of date"
-            echo ""
-            echo "The rebuild changed these files, but they could not be pushed to \`${GITHUB_REF_NAME}\`:"
-            echo ""
-            echo '```'
-            printf '%s\n' "$CHANGED_FILES" | sed -n '1,30p'
-            if [ "$CHANGED_COUNT" -gt 30 ]; then
-              echo "... and $((CHANGED_COUNT - 30)) more"
-            fi
-            echo '```'
-            echo ""
-            echo "To publish them, run this from \`tools/catalog-build\` on an up-to-date checkout, then commit the changes in a pull request:"
-            echo ""
-            echo '```'
-            echo "npm ci && npm run build && npm run build:stats -- --render-only"
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"

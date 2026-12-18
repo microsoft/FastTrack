@@ -35,7 +35,7 @@ The [catalog](https://microsoft.github.io/FastTrack/) is the easiest way to sear
 | [`docs/`](docs/) | The [catalog metadata schema](docs/CATALOG-METADATA.md) used by every resource README. |
 | [`copilot-prompt-samples/`](copilot-prompt-samples/) | Archived. See [PnP Copilot Prompts](https://pnp.github.io/copilot-prompts/) for a maintained prompt library. |
 
-`catalog.json`, `r/`, `sitemap.xml`, `feed.xml`, and `index.html` power the [catalog site](https://microsoft.github.io/FastTrack/). The first four are generated from each resource's README front matter, so do not edit them by hand. You can follow new and updated resources through the [Atom feed](https://microsoft.github.io/FastTrack/feed.xml).
+`catalog.json`, `r/`, `sitemap.xml`, `feed.xml`, and `index.html` power the [catalog site](https://microsoft.github.io/FastTrack/). The first four are generated from each resource's README front matter when the site is published, so they are not stored in the repository. You can follow new and updated resources through the [Atom feed](https://microsoft.github.io/FastTrack/feed.xml).
 
 ## Using the resources
 

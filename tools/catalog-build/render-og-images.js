@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { ensureCatalog } from './ensure-catalog.js';
 import { escapeHtml, typeLabel } from './site-pages.js';
 
 // Optional local tool: renders branded 1200x630 social cards (assets/og/<slug>.png),
@@ -100,7 +101,7 @@ function screenshot(browser, html, output, width, height, workDirectory) {
 const browser = findBrowser();
 const workDirectory = mkdtempSync(join(tmpdir(), 'fasttrack-og-'));
 try {
-  const catalog = JSON.parse(readFileSync(join(repositoryRoot, 'catalog.json'), 'utf8'));
+  const catalog = JSON.parse(readFileSync(ensureCatalog(), 'utf8'));
   const defaultCard = cardHtml({
     accent: '#818cf8',
     chip: 'Open-source catalog',

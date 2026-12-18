@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ensureCatalog } from './ensure-catalog.js';
 
 const toolDirectory = dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = join(toolDirectory, '..', '..');
@@ -73,6 +74,7 @@ async function createDiscussion(repositoryId, categoryId, resource) {
   })).createDiscussion.discussion;
 }
 
+ensureCatalog();
 const catalog = readJson(catalogPath);
 const discussionConfig = existsSync(discussionsPath)
   ? readJson(discussionsPath)

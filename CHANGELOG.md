@@ -6,6 +6,12 @@ This file captures only selected high-level milestones.
 
 ## History
 
+### December 2026
+
+#### Catalog and site
+
+* The catalog is now built when the site is published. A new **Deploy Pages** workflow runs `npm run build` on every merge to `master` and deploys the site to GitHub Pages, so `catalog.json`, `r/`, `sitemap.xml`, and `feed.xml` are no longer committed. Contributors run `npm run check` locally, open a pull request with only their resource files, and the catalog updates itself after merge. The Build catalog workflow now only validates pull requests.
+
 ### October 2026
 
 #### New resources

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { ensureCatalog } from './ensure-catalog.js';
 import { renderDownloadPage, renderFeed, renderMarkdown, renderResourcePage, renderSitemap } from './site-pages.js';
 
 // Guards the static resource pages (escaping, status handling, sitemap/feed) and the
@@ -121,7 +122,7 @@ assert(/role', 'dialog'/.test(privacyScript) && /aria-modal/.test(privacyScript)
 const resourcePageScript = readFileSync(join(toolDirectory, '..', '..', 'assets', 'resource-page.js'), 'utf8');
 assert(resourcePageScript.includes("'resource_download'") && resourcePageScript.includes('data-autodownload'), 'The shared script must record the download and start it.');
 
-const catalogResources = JSON.parse(readFileSync(join(toolDirectory, '..', '..', 'catalog.json'), 'utf8')).resources;
+const catalogResources = JSON.parse(readFileSync(ensureCatalog(), 'utf8')).resources;
 const bySlug = slug => catalogResources.find(resource => resource.slug === slug);
 assert(bySlug('agent-365-enablement-checklist')?.downloadName === 'agent-365-enablement-checklist.html', 'The checklist must download as a named single HTML file.');
 assert(bySlug('microsoft-agent-365-technical-advisory')?.downloadName === 'Agent-365-Technical-Advisory.pdf', 'The advisory must download its PDF.');

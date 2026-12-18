@@ -1,6 +1,7 @@
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ensureCatalog } from './ensure-catalog.js';
 import {
   collectClarityTotals,
   combineViews,
@@ -264,6 +265,7 @@ function previousUpvotes(previousStats, knownSlugs) {
   return result;
 }
 
+ensureCatalog();
 const catalog = readJson(catalogPath);
 const knownSlugs = new Set(catalog.resources.map(resource => resource.slug));
 const resourceFolders = catalog.resources

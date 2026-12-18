@@ -1,0 +1,62 @@
+name: Deploy Pages
+
+# Builds the catalog (catalog.json, sitemap.xml, feed.xml, r/) from the resource
+# files on master and publishes the site. Generated files are not committed, so a
+# merged contribution goes live without any follow-up pull request.
+#
+# Requires Settings > Pages > Source = "GitHub Actions".
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch: # Allow maintainers to republish on demand.
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'microsoft/FastTrack'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # Updated dates can fall back to Git history.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tools/catalog-build/package-lock.json
+      - run: npm ci
+        working-directory: tools/catalog-build
+      - run: npm run build
+        working-directory: tools/catalog-build
+      - name: Assemble site
+        run: |
+          set -euo pipefail
+          mkdir _site
+          rsync -a \
+            --exclude '.git/' \
+            --exclude '.github/' \
+            --exclude '.vscode/' \
+            --exclude 'node_modules/' \
+            --exclude '_site/' \
+            ./ _site/
+          test -s _site/catalog.json
+          test -s _site/index.html
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

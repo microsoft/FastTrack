@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ensureCatalog } from './ensure-catalog.js';
 
 // Fails when a resource page or README links to a FastTrack path that does not exist in
 // this repository. Companion resources (for example the Agent 365 guide and checklist)
@@ -21,6 +22,13 @@ const sitePattern = /https:\/\/microsoft\.github\.io\/FastTrack\/([^"'<>\s)\]`\\
 const repoPattern = /https:\/\/github\.com\/microsoft\/FastTrack\/(?:tree|blob)\/master\/([^"'<>\s)\]`\\#?&]*)/g;
 const skippedFiles = new Set(['TEMPLATE-README.md']); // contains placeholder links
 const generatedSitePaths = new Set(['feed.xml', 'sitemap.xml']);
+
+// Resource pages under r/ are generated at publish time, so check them against the catalog.
+let knownSlugs;
+function resourcePageSlugs() {
+  knownSlugs ??= new Set(JSON.parse(readFileSync(ensureCatalog(), 'utf8')).resources.map(resource => resource.slug));
+  return knownSlugs;
+}
 
 function collectFiles(directory, files = []) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
@@ -46,6 +54,7 @@ function clean(value) {
 
 function siteTargetExists(path) {
   if (path === '' || generatedSitePaths.has(path)) return true;
+  if (path === 'r' || path.startsWith('r/')) return resourcePageSlugs().has(path.split('/')[1] ?? '');
   const absolute = join(repositoryRoot, ...path.split('/'));
   if (!existsSync(absolute)) return false;
   return statSync(absolute).isDirectory() ? existsSync(join(absolute, 'index.html')) : true;

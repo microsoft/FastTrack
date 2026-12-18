@@ -7,6 +7,7 @@ const toolDirectory = dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = join(toolDirectory, '..', '..');
 const workflowPath = join(repositoryRoot, '.github', 'workflows', 'traffic-stats.yml');
 const catalogWorkflowPath = join(repositoryRoot, '.github', 'workflows', 'build-catalog.yml');
+const deployWorkflowPath = join(repositoryRoot, '.github', 'workflows', 'deploy-pages.yml');
 const workflowSource = readFileSync(workflowPath, 'utf8');
 const workflow = yaml.load(workflowSource);
 const catalogWorkflow = yaml.load(readFileSync(catalogWorkflowPath, 'utf8'));
@@ -155,20 +156,25 @@ assert(createFailure.includes('::error::') && createFailure.includes('exit 1') &
     step.if.includes("steps.weekly-pr.outcome == 'failure'")),
   'A configured token that still cannot create the weekly PR is unexpected and must fail the run.');
 
-const catalogStats = catalogWorkflow.jobs.publish.steps.find(
-  step => typeof step.run === 'string' && step.run.includes('build:stats')
-);
-assert(catalogStats.run.includes('--render-only') && !catalogStats.env,
-  'Catalog publishing must render persisted stats without collecting short-lived sources.');
-
-const catalogPublish = catalogWorkflow.jobs.publish;
-const catalogCommit = catalogPublish.steps.find(step => step.name === 'Commit generated catalog');
-assert(catalogCommit && !catalogCommit.run.includes('gh pr') && !catalogCommit.run.includes('catalog-refresh') &&
-  catalogCommit.run.includes('::warning::') && !catalogCommit.run.includes('exit 1') &&
-  !('pull-requests' in catalogPublish.permissions),
-  'Catalog publishing must not open pull requests or fail when the direct push is rejected; it must warn instead.');
-assert(catalogCommit.run.includes('CATALOG_FILES') && catalogCommit.run.indexOf('::notice::Only resource stats changed') < catalogCommit.run.indexOf('::warning::'),
-  'Catalog publishing must warn only when the catalog itself changed; a stats-only difference is a notice.');
+const deployWorkflow = yaml.load(readFileSync(deployWorkflowPath, 'utf8'));
+const deployJob = deployWorkflow.jobs.deploy;
+assert(!('publish' in catalogWorkflow.jobs) && !catalogWorkflow.on.push && !catalogWorkflow.on.workflow_dispatch,
+  'Catalog validation must only run on pull requests; publishing belongs to the Pages deployment workflow.');
+assert(deployWorkflow.on.push.branches.includes('master') && deployWorkflow.on.workflow_dispatch !== undefined,
+  'The site must be rebuilt and deployed on every push to master and on demand.');
+assert(deployWorkflow.permissions.pages === 'write' && deployWorkflow.permissions['id-token'] === 'write' &&
+  deployWorkflow.permissions.contents === 'read' && !('pull-requests' in deployWorkflow.permissions),
+  'Pages deployment needs only read access to contents plus Pages and OIDC; it must not push or open pull requests.');
+const deployRuns = deployJob.steps.map(step => step.run ?? '').join('\n');
+const deployUses = deployJob.steps.map(step => step.uses ?? '');
+assert(deployRuns.includes('npm run build') && !deployRuns.includes('git push') && !deployRuns.includes('git commit') &&
+  !deployRuns.includes('gh pr') && !deployRuns.includes('build:stats'),
+  'Pages deployment must build the catalog in the runner and never commit it back or collect traffic data.');
+assert(['configure-pages', 'upload-pages-artifact', 'deploy-pages'].every(action =>
+  deployUses.some(uses => uses.startsWith(`actions/${action}@`))),
+  'Pages deployment must configure, upload, and deploy the built site.');
+assert(deployJob.if.includes('microsoft/FastTrack') && deployJob.environment.name === 'github-pages',
+  'Pages deployment must run only on the upstream repository and use the github-pages environment.');
 assert(!workflowSource.includes('BRANCH="traffic-data/$DATE"'),
   'The workflow must not create date-named daily PR branches.');
 

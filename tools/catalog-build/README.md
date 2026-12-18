@@ -12,9 +12,9 @@ npm run check
 npm run build
 ```
 
-- `npm run check` scans and validates metadata without writing files, renders every resource page in memory, verifies that FastTrack links in resource pages and READMEs resolve to real paths (`npm run check:links`), and runs the unit tests. It exits non-zero and lists every file and invalid field when validation fails.
-- `npm run build` validates, then writes `catalog.json`, `sitemap.xml`, `feed.xml`, and a shareable page for each resource under `r/` at the repository root. These are generated; do not edit them by hand.
-- `npm run og` renders branded social cards (`assets/og/<slug>.png`) for new resources with a local Edge or Chrome. Use `npm run og -- --all` to re-render every card. Cards are committed, so CI does not need a browser.
+- `npm run check` validates metadata, builds the catalog and every resource page, verifies that FastTrack links in resource pages and READMEs resolve to real paths (`npm run check:links`), and runs the unit tests. It exits non-zero and lists every file and invalid field when validation fails. Run it before you open a pull request.
+- `npm run build` validates, then writes `catalog.json`, `sitemap.xml`, `feed.xml`, and a shareable page for each resource under `r/` at the repository root. These are generated and ignored by Git; do not edit or commit them.
+- `npm run og` renders branded social cards (`assets/og/<slug>.png`) for new resources with a local Edge or Chrome. Use `npm run og -- --all` to re-render every card. Cards are committed, so CI does not need a browser. They are optional for contributors; a maintainer can add one after the resource merges.
 - `npm run collect:traffic` collects a GitHub traffic snapshot into `traffic-data/`. See [`traffic-data/README.md`](../../traffic-data/README.md).
 
 The scanner covers `scripts`, `samples`, `tools/SimpleGraph`, `tools/tenant-pool-draw-control`, the supported Copilot agent roots (including `ESS`), `copilot-agent-strategy`, `copilot-analytics-samples`, and top-level prompt Markdown files. It excludes `archive`, `_SAMPLE_Templates`, and `node_modules` paths. Legacy Markdown without front matter is ignored.
@@ -23,13 +23,15 @@ See [`docs/CATALOG-METADATA.md`](../../docs/CATALOG-METADATA.md) for the schema 
 
 ## Publishing changes
 
-GitHub Pages serves the generated files that are committed to `master`, so include them in the pull request that changes a resource or `index.html`.
+Generated files are not committed. A pull request changes only the resource files (and `index.html` or tooling when relevant).
 
-1. From this directory, run `npm run build`.
-2. For a new resource, run `npm run og`, then `npm run build` again. Resource pages link to the social card only if it exists when they are built.
-3. Commit `catalog.json`, `sitemap.xml`, `feed.xml`, `r/`, and any new `assets/og/` card with your change, and open the pull request.
+1. From this directory, run `npm run check` and fix anything it reports.
+2. Open the pull request. The **Build catalog** workflow runs the same check.
+3. After the pull request merges to `master`, the **Deploy Pages** workflow (`.github/workflows/deploy-pages.yml`) runs `npm run build`, copies the repository and the generated files into a site artifact, and deploys it to GitHub Pages. Nothing is pushed back to `master`, so branch protection and the organization's pull-request policy do not get in the way.
 
-After the pull request merges, Pages redeploys on its own. The **Build catalog** run on `master` then rebuilds and checks the generated files. The repository blocks GitHub Actions from pushing to `master` or opening pull requests, so the run does not try. If it reports **Generated files are out of date** in its summary, run the commands above on an up-to-date checkout and open a pull request with the result. That warning only covers the catalog itself (`catalog.json`, `sitemap.xml`, `feed.xml`, and `r/`). Resource stats are stamped with the time they are rendered and are published by the weekly traffic pull request, so a stats-only difference shows as a notice, not a warning.
+To preview the site locally, run `npm run build` and serve the repository root. Scripts that read `catalog.json` (`build:stats`, `og`, `create:vote-discussions`) build it first when it is missing.
+
+Maintainers: the repository's **Settings → Pages → Source** must be **GitHub Actions**. Start **Deploy Pages** from the Actions tab to republish without a new commit.
 
 Daily traffic collection and the weekly traffic pull request are separate. See [`traffic-data/README.md`](../../traffic-data/README.md).
 
