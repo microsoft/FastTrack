@@ -7,9 +7,9 @@ author:
   - "Pratik Bhusal"
   - "Manas Biswas"
   - "Alejandro Lopez"
-version: 1.5.1
+version: 1.5.3
 published: 2026-09-09
-updated: 2026-11-30
+updated: 2026-12-16
 tags:
   - agent-365
   - implementation

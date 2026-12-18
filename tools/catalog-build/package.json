@@ -10,7 +10,7 @@
     "check:downloads": "node test-downloads.js",
     "check:agent365": "node test-agent365-sync.js",
     "sync:agent365": "node agent365-sync.js",
-    "patch:guide": "node guide-deeplinks.js",
+    "patch:guide": "node guide-deeplinks.js && node guide-performance.js",
     "test:guide-deeplinks": "node test-guide-deeplinks.js",
     "freshness:agent365": "node agent365-freshness.js",
     "check:traffic-workflow": "node test-traffic-workflow.js",
@@ -26,6 +26,6 @@
   },
   "devDependencies": {
     "gray-matter": "^4.0.3",
-    "js-yaml": "^5.5.0"
+    "js-yaml": "^5.5.1"
   }
 }

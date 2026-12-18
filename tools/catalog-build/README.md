@@ -43,7 +43,7 @@ The [Enablement Checklist](../../copilot-agent-strategy/agent-365-enablement-che
 
 - Every guide reference in the checklist must name a section or step that exists in the guide, and every reference must include a step code or be section-only. A reference with only a description cannot be linked or verified, and matching one loosely picked the wrong step once.
 - The checklist's `guideHref()` must build the address this check expects for every reference, and the guide must offer that address.
-- The guide must carry the deep-link script exactly as `guide-deeplinks.js` writes it. If the guide is regenerated without it, run `npm run patch:guide` and commit the result. The patch is repeatable, and it fails loudly if the guide's structure changed enough that it no longer applies.
+- The guide must carry the deep-link script exactly as `guide-deeplinks.js` writes it, and the load-time patch exactly as `guide-performance.js` writes it (it loads only the view being shown, starts a Detailed link while the file is still downloading, and lets the browser skip off-screen task cards). If the guide is regenerated without them, run `npm run patch:guide` and commit the result. The patches are repeatable, and they fail loudly if the guide's structure changed enough that they no longer apply.
 - Every guide step and section that the checklist cites must be unchanged since the checklist was last aligned with it. `agent365-sync-state.json` records a fingerprint of each one (its text and links). When you edit a cited step, the check fails and names the checklist tasks that depend on it. Review those tasks against the guide, update whichever is out of date, then run `npm run sync:agent365` and commit the updated state file. The pull request template has a matching checkbox.
 
 It also lists guide steps that no checklist task points at, for information.
@@ -51,7 +51,7 @@ It also lists guide steps that no checklist task points at, for information.
 **Every Monday** (`.github/workflows/agent365-freshness.yml`):
 
 - Reads both files, checks every Microsoft Learn link they cite, and opens or updates one issue labeled `agent-365-freshness` when something needs a look. It reports broken links, links that moved (with the new address), Learn pages that changed after each file was last reviewed, a review older than 30 days, and a guide that is newer than the checklist review. The issue closes itself when everything is clear.
-- A second job opens every address the checklist links to in a real headless browser and checks that the guide finds each step (`npm run test:guide-deeplinks`). Run it locally the same way; it skips if no Edge or Chrome is installed unless you pass `-- --require-browser`.
+- A second job opens every address the checklist links to in a real headless browser and checks that the guide finds each step and starts only the view it opened (`npm run test:guide-deeplinks`). Run it locally the same way; it skips if no Edge or Chrome is installed unless you pass `-- --require-browser`.
 
 Run the report on demand with `npm run freshness:agent365` (add `-- --offline` to skip the Learn requests), or start the workflow from the Actions tab.
 
@@ -64,4 +64,4 @@ Run the report on demand with `npm run freshness:agent365` (add `-- --offline` t
 
 Set these only after you have actually reviewed the content against Microsoft Learn. The guide's README `updated` date is separate on purpose, because it also moves for changes that are not a content review.
 
-**If the guide or checklist is regenerated elsewhere**, carry two things over: the deep-link patch (`npm run patch:guide` applies it to the regenerated guide) and, in the checklist, the `guideHref()` function and the explicit step codes in its guide references. `npm run check` fails until both are back.
+**If the guide or checklist is regenerated elsewhere**, carry two things over: the guide patches (`npm run patch:guide` applies the deep-link script and the load-time patch to the regenerated guide) and, in the checklist, the `guideHref()` function and the explicit step codes in its guide references. `npm run check` fails until both are back.
