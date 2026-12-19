@@ -19,7 +19,7 @@ The README must begin with YAML front matter that follows [the catalog metadata 
 - Keep `summary` at 140 characters or fewer.
 - Write concrete `whatItIs`, `whyUseIt`, and `howToUse` content based on the resource.
 - Use `status: preview` for resources that are not production-ready and `status: archived` for retained historical resources.
-- Never edit `catalog.json` or the site resource list by hand.
+- Never edit or commit `catalog.json`, `sitemap.xml`, `feed.xml`, or `r/`. They are generated when the site is published.
 
 ## Authorship
 
@@ -45,19 +45,20 @@ For every resource change:
 
 ## How the catalog updates
 
-The catalog is generated from README front matter:
+The catalog is generated from README front matter. You never commit generated files.
 
-1. A pull-request workflow runs `npm run check` in `tools/catalog-build` and reports all invalid metadata.
-2. After merge to `master`, the workflow regenerates `catalog.json`, a shareable page for every resource under `r/`, `sitemap.xml`, and `feed.xml`.
-3. The catalog site fetches `catalog.json` at runtime. Resources with `status: archived` are hidden by default but stay reachable.
+1. **Check locally.** From `tools/catalog-build`, run `npm ci` once, then `npm run check`. It validates your metadata, builds the catalog, and runs the repository tests, and it lists every file and field that needs fixing. Run it before you open the pull request.
+2. **Open a pull request** with only your resource files. A pull-request workflow runs the same `npm run check`.
+3. **Merge publishes.** After merge to `master`, the **Deploy Pages** workflow builds `catalog.json`, a shareable page for every resource under `r/`, `sitemap.xml`, and `feed.xml`, verifies the assembled site, then publishes it. Nothing is committed back to the repository. Maintainer setup, verification, and rollback notes are in [`tools/catalog-build/README.md`](tools/catalog-build/README.md#publishing-changes).
+4. The catalog site fetches `catalog.json` at runtime. Resources with `status: archived` are hidden by default but stay reachable.
 
-Contributors update only their resource files. The workflow handles the catalog output.
+`catalog.json`, `sitemap.xml`, `feed.xml`, and `r/` are ignored by Git. If you run `npm run build` to preview the site locally, those files appear in your working tree but never show up in your commit.
 
 ## Making your resource look great
 
 - Add a `preview` screenshot (`preview: preview.webp`, 1600x960) so the resource page and the landing page show it. Keep images under 1 MB.
 - Do not commit videos or files over 5 MB. Link to a hosted video or attach large assets to a GitHub release instead.
-- Social cards (`assets/og/<slug>.png`) are optional and rendered locally with `npm run og` from `tools/catalog-build`. Resources without a card use the default card.
+- Social cards (`assets/og/<slug>.png`) are optional and rendered locally with `npm run og` from `tools/catalog-build`. Resources without a card use the default card, and a maintainer can add one after your pull request merges.
 - The landing page highlights a campaign in a row of related resources. It lists every active resource tagged with the tag set in `HIGHLIGHT` in [`index.html`](index.html) (currently `agent-365`). Add that tag to be included, or archive a resource to drop it. Resources first published in the last 60 days also get a **New** badge automatically.
 
 ## Retiring a resource

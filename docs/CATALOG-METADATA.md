@@ -110,7 +110,7 @@ npm ci --prefix tools\catalog-build
 npm run check --prefix tools\catalog-build
 ```
 
-Validation reports every file and field that must be fixed. The default `npm run build` command writes `catalog.json`, a shareable page per resource under `r/`, `sitemap.xml`, and `feed.xml` at the repository root. Do not edit those generated files by hand.
+Validation reports every file and field that must be fixed, then builds the catalog to prove it works. The `npm run build` command writes `catalog.json`, a shareable page per resource under `r/`, `sitemap.xml`, and `feed.xml` at the repository root. Those generated files are ignored by Git: do not edit or commit them. The **Deploy Pages** workflow rebuilds and publishes them when your pull request merges.
 
 ## Social cards
 
