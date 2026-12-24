@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-23",
+  "lastRun": "2026-12-24",
   "days": {
     "2026-07-25": {
       "autoreply-agent": {
@@ -4886,39 +4886,66 @@
     "2026-12-23": {
       "agent-365-enablement-checklist": {
         "views": 4,
-        "uniques": 3
+        "uniques": 3,
+        "downloads": 0
+      },
+      "agent-brainstorming-template": {
+        "views": 0,
+        "uniques": 0,
+        "downloads": 0
+      },
+      "agents-cost-calculator": {
+        "views": 0,
+        "uniques": 0
       },
       "autoreply-agent": {
-        "views": 1,
-        "uniques": 1
+        "views": 1
       },
       "copilot-agents-guide": {
         "views": 1,
-        "uniques": 1
+        "uniques": 1,
+        "downloads": 0
       },
       "copilot-analytics-reports-navigator": {
         "views": 1,
         "uniques": 1
       },
+      "export-copilotinteractions": {
+        "views": 0,
+        "uniques": 0
+      },
       "microsoft-agent-365-customer-implementation-guide": {
         "views": 1,
-        "uniques": 1
+        "uniques": 1,
+        "downloads": 0
+      },
+      "microsoft-agent-365-technical-advisory": {
+        "views": 0,
+        "uniques": 0,
+        "downloads": 0
+      },
+      "tenant-pool-draw-control": {
+        "views": 0,
+        "uniques": 0
       },
       "viva-insights-copilot-dashboard": {
-        "views": 1,
-        "uniques": 1
+        "views": 1
       }
     },
     "2026-12-22": {
       "agent-365-enablement-checklist": {
         "views": 12,
-        "uniques": 8
+        "uniques": 7,
+        "downloads": 0
       },
       "agent-brainstorming-template": {
-        "views": 2
+        "views": 2,
+        "uniques": 1,
+        "downloads": 0
       },
       "agents-cost-calculator": {
-        "views": 5
+        "views": 5,
+        "uniques": 5
       },
       "autoreply-agent": {
         "views": 1,
@@ -4926,13 +4953,16 @@
       },
       "copilot-agents-guide": {
         "views": 0,
-        "uniques": 0
+        "uniques": 0,
+        "downloads": 0
       },
       "copilot-analytics-reports-navigator": {
         "views": 1,
         "uniques": 1
       },
       "export-copilotinteractions": {
+        "views": 0,
+        "uniques": 0,
         "downloads": 2
       },
       "export-m365copilotreports": {
@@ -4946,10 +4976,13 @@
       },
       "microsoft-agent-365-customer-implementation-guide": {
         "views": 2,
-        "uniques": 1
+        "uniques": 1,
+        "downloads": 0
       },
       "microsoft-agent-365-technical-advisory": {
-        "views": 1
+        "views": 1,
+        "uniques": 1,
+        "downloads": 0
       },
       "microsoft-copilot-plugins-library": {
         "views": 1
@@ -4961,7 +4994,8 @@
         "views": 1
       },
       "tenant-pool-draw-control": {
-        "views": 1
+        "views": 1,
+        "uniques": 1
       },
       "viva-insights-copilot-dashboard": {
         "views": 0,
@@ -5037,6 +5071,49 @@
       "viva-insights-copilot-dashboard": {
         "views": 0,
         "uniques": 0
+      }
+    },
+    "2026-12-24": {
+      "agent-365-enablement-checklist": {
+        "views": 4,
+        "uniques": 4,
+        "downloads": 0
+      },
+      "agent-brainstorming-template": {
+        "views": 2,
+        "uniques": 2,
+        "downloads": 0
+      },
+      "agents-cost-calculator": {
+        "views": 4,
+        "uniques": 3
+      },
+      "copilot-agents-guide": {
+        "views": 1,
+        "uniques": 1,
+        "downloads": 1
+      },
+      "copilot-analytics-reports-navigator": {
+        "views": 1,
+        "uniques": 1
+      },
+      "export-copilotinteractions": {
+        "views": 0,
+        "uniques": 0
+      },
+      "microsoft-agent-365-customer-implementation-guide": {
+        "views": 2,
+        "uniques": 2,
+        "downloads": 2
+      },
+      "microsoft-agent-365-technical-advisory": {
+        "views": 3,
+        "uniques": 3,
+        "downloads": 0
+      },
+      "tenant-pool-draw-control": {
+        "views": 2,
+        "uniques": 2
       }
     }
   }

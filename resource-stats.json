@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T06:04:07.557Z",
+  "generatedAt": "2026-12-24T06:03:43.761Z",
   "sources": {
     "views": "clarity+github-traffic",
     "downloads": "clarity",
@@ -11,8 +11,8 @@
       "viewsUniques": 1
     },
     "agent-365-enablement-checklist": {
-      "views": 490,
-      "viewsUniques": 325,
+      "views": 494,
+      "viewsUniques": 328,
       "downloads": 63,
       "upvotes": 1,
       "discussion": {
@@ -30,13 +30,13 @@
       }
     },
     "agent-brainstorming-template": {
-      "views": 18,
-      "viewsUniques": 0,
+      "views": 20,
+      "viewsUniques": 3,
       "downloads": 5
     },
     "agents-cost-calculator": {
-      "views": 220,
-      "viewsUniques": 136,
+      "views": 224,
+      "viewsUniques": 144,
       "downloads": 6
     },
     "ai-council": {
@@ -54,20 +54,20 @@
     },
     "autoreply-agent": {
       "views": 112,
-      "viewsUniques": 74
+      "viewsUniques": 73
     },
     "comparedocs": {
       "views": 1,
       "viewsUniques": 0
     },
     "copilot-agents-guide": {
-      "views": 64,
-      "viewsUniques": 22,
-      "downloads": 7
+      "views": 65,
+      "viewsUniques": 23,
+      "downloads": 8
     },
     "copilot-analytics-reports-navigator": {
-      "views": 41,
-      "viewsUniques": 14,
+      "views": 42,
+      "viewsUniques": 15,
       "downloads": 2
     },
     "copilot-interaction-report": {
@@ -171,9 +171,9 @@
       "viewsUniques": 0
     },
     "microsoft-agent-365-customer-implementation-guide": {
-      "views": 201,
-      "viewsUniques": 119,
-      "downloads": 14,
+      "views": 203,
+      "viewsUniques": 121,
+      "downloads": 16,
       "upvotes": 1,
       "discussion": {
         "number": 534,
@@ -181,8 +181,8 @@
       }
     },
     "microsoft-agent-365-technical-advisory": {
-      "views": 208,
-      "viewsUniques": 137,
+      "views": 211,
+      "viewsUniques": 141,
       "downloads": 20,
       "upvotes": 1,
       "discussion": {
@@ -250,8 +250,8 @@
       "viewsUniques": 0
     },
     "tenant-pool-draw-control": {
-      "views": 94,
-      "viewsUniques": 67
+      "views": 96,
+      "viewsUniques": 70
     },
     "update-vivaengagelicensingtoggle": {
       "views": 227,
@@ -267,7 +267,7 @@
     },
     "viva-insights-copilot-dashboard": {
       "views": 144,
-      "viewsUniques": 82,
+      "viewsUniques": 81,
       "upvotes": 1,
       "discussion": {
         "number": 508,
