@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { freshCatalog } from './fresh-catalog.js';
 
 // Fails when a resource page or README links to a FastTrack path that does not exist in
 // this repository. Companion resources (for example the Agent 365 guide and checklist)
@@ -11,9 +12,11 @@ import { fileURLToPath } from 'node:url';
 //   https://github.com/microsoft/FastTrack/(tree|blob)/master/<path>
 // A target is valid when the file exists, or the folder exists (and, for the site URLs,
 // contains an index.html because GitHub Pages serves folders through it).
+// The generated site (r/ pages) is not committed, so it is built first and checked on disk.
 
 const toolDirectory = dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = join(toolDirectory, '..', '..');
+const catalog = JSON.parse(readFileSync(freshCatalog(), 'utf8'));
 
 const skippedDirectories = new Set(['.git', 'node_modules', 'archive', 'traffic-data', 'r', 'assets', '_SAMPLE_Templates']);
 const scannedExtensions = new Set(['.html', '.md']);
@@ -56,6 +59,24 @@ function repoTargetExists(path) {
 }
 
 const broken = [];
+
+// The validator must reject paths that only share a prefix with a real generated page.
+const linked = catalog.resources.find(resource => resource.download);
+const unlinked = catalog.resources.find(resource => !resource.download);
+const expectations = [
+  [`r/${catalog.resources[0].slug}`, true],
+  [`r/${catalog.resources[0].slug}/typo`, false],
+  [`r/${catalog.resources[0].slug}/typo.html`, false],
+  ['r/unknown-slug', false],
+  ...(linked ? [[`r/${linked.slug}/download`, true]] : []),
+  ...(unlinked ? [[`r/${unlinked.slug}/download`, false]] : [])
+];
+for (const [path, expected] of expectations) {
+  if (siteTargetExists(path) !== expected) {
+    broken.push(`link validator self-check: "${path}" should ${expected ? '' : 'not '}resolve`);
+  }
+}
+
 for (const file of collectFiles(repositoryRoot)) {
   const lines = readFileSync(file, 'utf8').split(/\r?\n/);
   lines.forEach((line, index) => {
