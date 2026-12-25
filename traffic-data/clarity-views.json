@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-24",
+  "lastRun": "2026-12-25",
   "days": {
     "2026-07-25": {
       "autoreply-agent": {
@@ -4889,6 +4889,10 @@
         "uniques": 3,
         "downloads": 0
       },
+      "agent-365-lifecycle-atlas": {
+        "views": 0,
+        "uniques": 0
+      },
       "agent-brainstorming-template": {
         "views": 0,
         "uniques": 0,
@@ -5079,23 +5083,23 @@
         "uniques": 4,
         "downloads": 0
       },
+      "agent-365-lifecycle-atlas": {
+        "views": 0,
+        "uniques": 0
+      },
       "agent-brainstorming-template": {
         "views": 2,
-        "uniques": 2,
         "downloads": 0
       },
       "agents-cost-calculator": {
-        "views": 4,
-        "uniques": 3
+        "views": 4
       },
       "copilot-agents-guide": {
         "views": 1,
-        "uniques": 1,
         "downloads": 1
       },
       "copilot-analytics-reports-navigator": {
-        "views": 1,
-        "uniques": 1
+        "views": 1
       },
       "export-copilotinteractions": {
         "views": 0,
@@ -5103,17 +5107,28 @@
       },
       "microsoft-agent-365-customer-implementation-guide": {
         "views": 2,
-        "uniques": 2,
         "downloads": 2
       },
       "microsoft-agent-365-technical-advisory": {
         "views": 3,
-        "uniques": 3,
         "downloads": 0
       },
       "tenant-pool-draw-control": {
-        "views": 2,
-        "uniques": 2
+        "views": 2
+      }
+    },
+    "2026-12-25": {
+      "agent-365-enablement-checklist": {
+        "views": 4,
+        "uniques": 4
+      },
+      "agent-365-lifecycle-atlas": {
+        "views": 1,
+        "uniques": 1
+      },
+      "export-copilotinteractions": {
+        "views": 3,
+        "uniques": 1
       }
     }
   }
