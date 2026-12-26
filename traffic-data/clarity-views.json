@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-25",
+  "lastRun": "2026-12-26",
   "days": {
     "2026-07-25": {
       "autoreply-agent": {
@@ -5092,14 +5092,24 @@
         "downloads": 0
       },
       "agents-cost-calculator": {
-        "views": 4
+        "views": 4,
+        "uniques": 2
+      },
+      "ai-council": {
+        "views": 0,
+        "uniques": 0
       },
       "copilot-agents-guide": {
         "views": 1,
         "downloads": 1
       },
       "copilot-analytics-reports-navigator": {
-        "views": 1
+        "views": 1,
+        "uniques": 1
+      },
+      "delete-engagegroups": {
+        "views": 0,
+        "uniques": 0
       },
       "export-copilotinteractions": {
         "views": 0,
@@ -5114,21 +5124,61 @@
         "downloads": 0
       },
       "tenant-pool-draw-control": {
-        "views": 2
+        "views": 2,
+        "uniques": 2
       }
     },
     "2026-12-25": {
       "agent-365-enablement-checklist": {
-        "views": 4,
-        "uniques": 4
+        "views": 4
       },
       "agent-365-lifecycle-atlas": {
+        "views": 1
+      },
+      "agents-cost-calculator": {
+        "views": 0,
+        "uniques": 0
+      },
+      "ai-council": {
+        "views": 0,
+        "uniques": 0
+      },
+      "copilot-analytics-reports-navigator": {
+        "views": 0,
+        "uniques": 0
+      },
+      "delete-engagegroups": {
+        "views": 0,
+        "uniques": 0
+      },
+      "export-copilotinteractions": {
+        "views": 3
+      },
+      "tenant-pool-draw-control": {
+        "views": 0,
+        "uniques": 0
+      }
+    },
+    "2026-12-26": {
+      "agents-cost-calculator": {
         "views": 1,
         "uniques": 1
       },
-      "export-copilotinteractions": {
-        "views": 3,
+      "ai-council": {
+        "views": 1,
         "uniques": 1
+      },
+      "copilot-analytics-reports-navigator": {
+        "views": 1,
+        "uniques": 1
+      },
+      "delete-engagegroups": {
+        "views": 0,
+        "uniques": 0
+      },
+      "tenant-pool-draw-control": {
+        "views": 2,
+        "uniques": 2
       }
     }
   }
