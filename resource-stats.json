@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T06:02:39.150Z",
+  "generatedAt": "2026-12-27T06:02:39.674Z",
   "sources": {
     "views": "clarity+github-traffic",
     "downloads": "clarity",
@@ -36,12 +36,12 @@
     },
     "agents-cost-calculator": {
       "views": 225,
-      "viewsUniques": 144,
+      "viewsUniques": 143,
       "downloads": 6
     },
     "ai-council": {
       "views": 87,
-      "viewsUniques": 64,
+      "viewsUniques": 63,
       "upvotes": 1,
       "discussion": {
         "number": 501,
@@ -53,8 +53,8 @@
       "viewsUniques": 0
     },
     "autoreply-agent": {
-      "views": 112,
-      "viewsUniques": 73
+      "views": 113,
+      "viewsUniques": 74
     },
     "comparedocs": {
       "views": 1,
@@ -67,7 +67,7 @@
     },
     "copilot-analytics-reports-navigator": {
       "views": 43,
-      "viewsUniques": 16,
+      "viewsUniques": 15,
       "downloads": 2
     },
     "copilot-interaction-report": {
@@ -251,7 +251,7 @@
     },
     "tenant-pool-draw-control": {
       "views": 98,
-      "viewsUniques": 72
+      "viewsUniques": 70
     },
     "update-vivaengagelicensingtoggle": {
       "views": 227,
