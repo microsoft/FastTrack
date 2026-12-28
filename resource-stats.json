@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T06:02:39.674Z",
+  "generatedAt": "2026-12-28T06:04:11.124Z",
   "sources": {
     "views": "clarity+github-traffic",
     "downloads": "clarity",
@@ -54,7 +54,7 @@
     },
     "autoreply-agent": {
       "views": 113,
-      "viewsUniques": 74
+      "viewsUniques": 73
     },
     "comparedocs": {
       "views": 1,
