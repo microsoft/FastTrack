@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-28",
+  "lastRun": "2026-12-29",
   "days": {
     "2026-07-25": {
       "autoreply-agent": {
@@ -5185,10 +5185,145 @@
       }
     },
     "2026-12-27": {
+      "agent-365-enablement-checklist": {
+        "views": 0,
+        "uniques": 0
+      },
+      "agents-cost-calculator": {
+        "views": 0,
+        "uniques": 0
+      },
+      "ai-council": {
+        "views": 0,
+        "uniques": 0
+      },
       "autoreply-agent": {
-        "views": 1
+        "views": 1,
+        "uniques": 1
+      },
+      "copilot-analytics-reports-navigator": {
+        "views": 0,
+        "uniques": 0
+      },
+      "export-copilotinteractions": {
+        "views": 0,
+        "uniques": 0
+      },
+      "get-groupsmembersmanagers": {
+        "views": 0,
+        "uniques": 0
+      },
+      "get-m365copilotreadiness": {
+        "views": 0,
+        "uniques": 0
+      },
+      "microsoft-agent-365-technical-advisory": {
+        "views": 0,
+        "uniques": 0
+      },
+      "purview-audit-copilot-report": {
+        "views": 0,
+        "uniques": 0,
+        "downloads": 0
+      },
+      "teams-rooms-snippets": {
+        "views": 0,
+        "uniques": 0
       }
     },
-    "2026-12-28": {}
+    "2026-12-28": {
+      "agent-365-enablement-checklist": {
+        "views": 0,
+        "uniques": 0
+      },
+      "agents-cost-calculator": {
+        "views": 0,
+        "uniques": 0
+      },
+      "ai-council": {
+        "views": 0,
+        "uniques": 0
+      },
+      "autoreply-agent": {
+        "views": 0,
+        "uniques": 0
+      },
+      "copilot-analytics-reports-navigator": {
+        "views": 0,
+        "uniques": 0
+      },
+      "export-copilotinteractions": {
+        "views": 0,
+        "uniques": 0
+      },
+      "get-groupsmembersmanagers": {
+        "views": 0,
+        "uniques": 0
+      },
+      "get-m365copilotreadiness": {
+        "views": 0,
+        "uniques": 0
+      },
+      "microsoft-agent-365-technical-advisory": {
+        "views": 0,
+        "uniques": 0
+      },
+      "purview-audit-copilot-report": {
+        "views": 0,
+        "uniques": 0,
+        "downloads": 0
+      },
+      "teams-rooms-snippets": {
+        "views": 0,
+        "uniques": 0
+      }
+    },
+    "2026-12-29": {
+      "agent-365-enablement-checklist": {
+        "views": 4,
+        "uniques": 2
+      },
+      "agents-cost-calculator": {
+        "views": 1,
+        "uniques": 1
+      },
+      "ai-council": {
+        "views": 1,
+        "uniques": 1
+      },
+      "autoreply-agent": {
+        "views": 0,
+        "uniques": 0
+      },
+      "copilot-analytics-reports-navigator": {
+        "views": 1,
+        "uniques": 1
+      },
+      "export-copilotinteractions": {
+        "views": 1,
+        "uniques": 1
+      },
+      "get-groupsmembersmanagers": {
+        "views": 1,
+        "uniques": 1
+      },
+      "get-m365copilotreadiness": {
+        "views": 0,
+        "uniques": 0
+      },
+      "microsoft-agent-365-technical-advisory": {
+        "views": 1,
+        "uniques": 1
+      },
+      "purview-audit-copilot-report": {
+        "views": 1,
+        "uniques": 1,
+        "downloads": 1
+      },
+      "teams-rooms-snippets": {
+        "views": 1,
+        "uniques": 1
+      }
+    }
   }
 }

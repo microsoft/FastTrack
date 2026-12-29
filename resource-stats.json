@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T06:04:11.124Z",
+  "generatedAt": "2026-12-29T06:03:05.246Z",
   "sources": {
     "views": "clarity+github-traffic",
     "downloads": "clarity",
@@ -11,8 +11,8 @@
       "viewsUniques": 1
     },
     "agent-365-enablement-checklist": {
-      "views": 498,
-      "viewsUniques": 328,
+      "views": 502,
+      "viewsUniques": 330,
       "downloads": 63,
       "upvotes": 1,
       "discussion": {
@@ -35,13 +35,13 @@
       "downloads": 5
     },
     "agents-cost-calculator": {
-      "views": 225,
-      "viewsUniques": 143,
+      "views": 226,
+      "viewsUniques": 144,
       "downloads": 6
     },
     "ai-council": {
-      "views": 87,
-      "viewsUniques": 63,
+      "views": 88,
+      "viewsUniques": 64,
       "upvotes": 1,
       "discussion": {
         "number": 501,
@@ -54,7 +54,7 @@
     },
     "autoreply-agent": {
       "views": 113,
-      "viewsUniques": 73
+      "viewsUniques": 74
     },
     "comparedocs": {
       "views": 1,
@@ -66,8 +66,8 @@
       "downloads": 8
     },
     "copilot-analytics-reports-navigator": {
-      "views": 43,
-      "viewsUniques": 15,
+      "views": 44,
+      "viewsUniques": 16,
       "downloads": 2
     },
     "copilot-interaction-report": {
@@ -110,8 +110,8 @@
       "viewsUniques": 1
     },
     "export-copilotinteractions": {
-      "views": 35,
-      "viewsUniques": 17,
+      "views": 36,
+      "viewsUniques": 18,
       "downloads": 5
     },
     "export-engagefiles": {
@@ -152,8 +152,8 @@
       "downloads": 3
     },
     "get-groupsmembersmanagers": {
-      "views": 1,
-      "viewsUniques": 0
+      "views": 2,
+      "viewsUniques": 1
     },
     "get-m365copilotreadiness": {
       "views": 21,
@@ -181,8 +181,8 @@
       }
     },
     "microsoft-agent-365-technical-advisory": {
-      "views": 211,
-      "viewsUniques": 138,
+      "views": 212,
+      "viewsUniques": 139,
       "downloads": 20,
       "upvotes": 1,
       "discussion": {
@@ -216,9 +216,9 @@
       "viewsUniques": 7
     },
     "purview-audit-copilot-report": {
-      "views": 688,
-      "viewsUniques": 400,
-      "downloads": 3,
+      "views": 689,
+      "viewsUniques": 401,
+      "downloads": 4,
       "upvotes": 0,
       "discussion": {
         "number": 497,
@@ -246,8 +246,8 @@
       "viewsUniques": 0
     },
     "teams-rooms-snippets": {
-      "views": 1,
-      "viewsUniques": 0
+      "views": 2,
+      "viewsUniques": 1
     },
     "tenant-pool-draw-control": {
       "views": 98,
