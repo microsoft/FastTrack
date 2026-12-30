@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-29",
+  "lastRun": "2026-12-30",
   "days": {
     "2026-07-25": {
       "autoreply-agent": {
@@ -5252,9 +5252,14 @@
         "views": 0,
         "uniques": 0
       },
-      "export-copilotinteractions": {
+      "ess-servicenow-itsm-get-user-requests": {
         "views": 0,
         "uniques": 0
+      },
+      "export-copilotinteractions": {
+        "views": 0,
+        "uniques": 0,
+        "downloads": 0
       },
       "get-groupsmembersmanagers": {
         "views": 0,
@@ -5281,48 +5286,64 @@
     "2026-12-29": {
       "agent-365-enablement-checklist": {
         "views": 4,
-        "uniques": 2
+        "uniques": 1
       },
       "agents-cost-calculator": {
         "views": 1,
         "uniques": 1
       },
       "ai-council": {
-        "views": 1,
-        "uniques": 1
+        "views": 1
       },
       "autoreply-agent": {
+        "views": 0
+      },
+      "copilot-analytics-reports-navigator": {
+        "views": 1
+      },
+      "ess-servicenow-itsm-get-user-requests": {
         "views": 0,
         "uniques": 0
       },
-      "copilot-analytics-reports-navigator": {
+      "export-copilotinteractions": {
+        "views": 1,
+        "uniques": 1,
+        "downloads": 0
+      },
+      "get-groupsmembersmanagers": {
+        "views": 1
+      },
+      "get-m365copilotreadiness": {
+        "views": 0
+      },
+      "microsoft-agent-365-technical-advisory": {
+        "views": 1
+      },
+      "purview-audit-copilot-report": {
+        "views": 1,
+        "downloads": 1
+      },
+      "teams-rooms-snippets": {
+        "views": 1
+      }
+    },
+    "2026-12-30": {
+      "agent-365-enablement-checklist": {
+        "views": 3,
+        "uniques": 2
+      },
+      "agents-cost-calculator": {
+        "views": 1,
+        "uniques": 1
+      },
+      "ess-servicenow-itsm-get-user-requests": {
         "views": 1,
         "uniques": 1
       },
       "export-copilotinteractions": {
         "views": 1,
-        "uniques": 1
-      },
-      "get-groupsmembersmanagers": {
-        "views": 1,
-        "uniques": 1
-      },
-      "get-m365copilotreadiness": {
-        "views": 0,
-        "uniques": 0
-      },
-      "microsoft-agent-365-technical-advisory": {
-        "views": 1,
-        "uniques": 1
-      },
-      "purview-audit-copilot-report": {
-        "views": 1,
         "uniques": 1,
-        "downloads": 1
-      },
-      "teams-rooms-snippets": {
-        "views": 1,
-        "uniques": 1
+        "downloads": 0
       }
     }
   }

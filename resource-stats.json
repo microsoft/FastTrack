@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T06:03:05.246Z",
+  "generatedAt": "2026-12-30T06:03:02.814Z",
   "sources": {
     "views": "clarity+github-traffic",
     "downloads": "clarity",
@@ -11,8 +11,8 @@
       "viewsUniques": 1
     },
     "agent-365-enablement-checklist": {
-      "views": 502,
-      "viewsUniques": 330,
+      "views": 505,
+      "viewsUniques": 331,
       "downloads": 63,
       "upvotes": 1,
       "discussion": {
@@ -35,13 +35,13 @@
       "downloads": 5
     },
     "agents-cost-calculator": {
-      "views": 226,
-      "viewsUniques": 144,
+      "views": 227,
+      "viewsUniques": 145,
       "downloads": 6
     },
     "ai-council": {
       "views": 88,
-      "viewsUniques": 64,
+      "viewsUniques": 63,
       "upvotes": 1,
       "discussion": {
         "number": 501,
@@ -67,7 +67,7 @@
     },
     "copilot-analytics-reports-navigator": {
       "views": 44,
-      "viewsUniques": 16,
+      "viewsUniques": 15,
       "downloads": 2
     },
     "copilot-interaction-report": {
@@ -106,12 +106,12 @@
       "viewsUniques": 1
     },
     "ess-servicenow-itsm-get-user-requests": {
-      "views": 2,
-      "viewsUniques": 1
+      "views": 3,
+      "viewsUniques": 2
     },
     "export-copilotinteractions": {
-      "views": 36,
-      "viewsUniques": 18,
+      "views": 37,
+      "viewsUniques": 19,
       "downloads": 5
     },
     "export-engagefiles": {
@@ -153,7 +153,7 @@
     },
     "get-groupsmembersmanagers": {
       "views": 2,
-      "viewsUniques": 1
+      "viewsUniques": 0
     },
     "get-m365copilotreadiness": {
       "views": 21,
@@ -182,7 +182,7 @@
     },
     "microsoft-agent-365-technical-advisory": {
       "views": 212,
-      "viewsUniques": 139,
+      "viewsUniques": 138,
       "downloads": 20,
       "upvotes": 1,
       "discussion": {
@@ -217,7 +217,7 @@
     },
     "purview-audit-copilot-report": {
       "views": 689,
-      "viewsUniques": 401,
+      "viewsUniques": 400,
       "downloads": 4,
       "upvotes": 0,
       "discussion": {
@@ -247,7 +247,7 @@
     },
     "teams-rooms-snippets": {
       "views": 2,
-      "viewsUniques": 1
+      "viewsUniques": 0
     },
     "tenant-pool-draw-control": {
       "views": 98,
