@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T06:03:02.814Z",
+  "generatedAt": "2026-12-31T06:02:58.007Z",
   "sources": {
     "views": "clarity+github-traffic",
     "downloads": "clarity",
@@ -11,7 +11,7 @@
       "viewsUniques": 1
     },
     "agent-365-enablement-checklist": {
-      "views": 505,
+      "views": 507,
       "viewsUniques": 331,
       "downloads": 63,
       "upvotes": 1,
@@ -35,8 +35,8 @@
       "downloads": 5
     },
     "agents-cost-calculator": {
-      "views": 227,
-      "viewsUniques": 145,
+      "views": 228,
+      "viewsUniques": 146,
       "downloads": 6
     },
     "ai-council": {
@@ -53,8 +53,8 @@
       "viewsUniques": 0
     },
     "autoreply-agent": {
-      "views": 113,
-      "viewsUniques": 74
+      "views": 115,
+      "viewsUniques": 76
     },
     "comparedocs": {
       "views": 1,
@@ -75,8 +75,8 @@
       "viewsUniques": 1
     },
     "copilot-spending-policy-planner": {
-      "views": 17,
-      "viewsUniques": 5,
+      "views": 21,
+      "viewsUniques": 7,
       "downloads": 1
     },
     "copilot-studio-workflow": {
@@ -107,7 +107,7 @@
     },
     "ess-servicenow-itsm-get-user-requests": {
       "views": 3,
-      "viewsUniques": 2
+      "viewsUniques": 1
     },
     "export-copilotinteractions": {
       "views": 37,
@@ -181,8 +181,8 @@
       }
     },
     "microsoft-agent-365-technical-advisory": {
-      "views": 212,
-      "viewsUniques": 138,
+      "views": 215,
+      "viewsUniques": 142,
       "downloads": 20,
       "upvotes": 1,
       "discussion": {
@@ -191,8 +191,8 @@
       }
     },
     "microsoft-copilot-plugins-library": {
-      "views": 3,
-      "viewsUniques": 2
+      "views": 4,
+      "viewsUniques": 3
     },
     "migrate-copilotstudioagents": {
       "views": 5,
