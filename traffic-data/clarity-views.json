@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-31",
+  "lastRun": "2027-01-01",
   "days": {
     "2026-07-25": {
       "autoreply-agent": {
@@ -5362,11 +5362,19 @@
         "uniques": 1,
         "downloads": 0
       },
+      "microsoft-agent-365-customer-implementation-guide": {
+        "views": 0,
+        "uniques": 0
+      },
       "microsoft-agent-365-technical-advisory": {
         "views": 0,
         "uniques": 0
       },
       "microsoft-copilot-plugins-library": {
+        "views": 0,
+        "uniques": 0
+      },
+      "powerclaw-agent": {
         "views": 0,
         "uniques": 0
       }
@@ -5377,18 +5385,19 @@
         "uniques": 1
       },
       "agents-cost-calculator": {
-        "views": 1,
-        "uniques": 1
+        "views": 1
       },
       "autoreply-agent": {
-        "views": 2,
-        "uniques": 2
+        "views": 2
       },
       "copilot-spending-policy-planner": {
-        "views": 4,
-        "uniques": 2
+        "views": 4
       },
       "export-copilotinteractions": {
+        "views": 0,
+        "uniques": 0
+      },
+      "microsoft-agent-365-customer-implementation-guide": {
         "views": 0,
         "uniques": 0
       },
@@ -5397,6 +5406,31 @@
         "uniques": 3
       },
       "microsoft-copilot-plugins-library": {
+        "views": 1
+      },
+      "powerclaw-agent": {
+        "views": 0,
+        "uniques": 0
+      }
+    },
+    "2027-01-01": {
+      "agent-365-enablement-checklist": {
+        "views": 1,
+        "uniques": 1
+      },
+      "export-copilotinteractions": {
+        "views": 1,
+        "uniques": 1
+      },
+      "microsoft-agent-365-customer-implementation-guide": {
+        "views": 2,
+        "uniques": 1
+      },
+      "microsoft-agent-365-technical-advisory": {
+        "views": 1,
+        "uniques": 1
+      },
+      "powerclaw-agent": {
         "views": 1,
         "uniques": 1
       }
