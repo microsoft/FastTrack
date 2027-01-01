@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-25",
+  "lastRun": "2027-01-01",
   "days": {
     "2026-07-25": {
       "autoreply-agent": {
@@ -5092,14 +5092,24 @@
         "downloads": 0
       },
       "agents-cost-calculator": {
-        "views": 4
+        "views": 4,
+        "uniques": 2
+      },
+      "ai-council": {
+        "views": 0,
+        "uniques": 0
       },
       "copilot-agents-guide": {
         "views": 1,
         "downloads": 1
       },
       "copilot-analytics-reports-navigator": {
-        "views": 1
+        "views": 1,
+        "uniques": 1
+      },
+      "delete-engagegroups": {
+        "views": 0,
+        "uniques": 0
       },
       "export-copilotinteractions": {
         "views": 0,
@@ -5114,20 +5124,314 @@
         "downloads": 0
       },
       "tenant-pool-draw-control": {
-        "views": 2
+        "views": 2,
+        "uniques": 2
       }
     },
     "2026-12-25": {
       "agent-365-enablement-checklist": {
-        "views": 4,
-        "uniques": 4
+        "views": 4
       },
       "agent-365-lifecycle-atlas": {
+        "views": 1
+      },
+      "agents-cost-calculator": {
+        "views": 0,
+        "uniques": 0
+      },
+      "ai-council": {
+        "views": 0,
+        "uniques": 0
+      },
+      "autoreply-agent": {
+        "views": 0,
+        "uniques": 0
+      },
+      "copilot-analytics-reports-navigator": {
+        "views": 0,
+        "uniques": 0
+      },
+      "delete-engagegroups": {
+        "views": 0,
+        "uniques": 0
+      },
+      "export-copilotinteractions": {
+        "views": 3
+      },
+      "tenant-pool-draw-control": {
+        "views": 0,
+        "uniques": 0
+      }
+    },
+    "2026-12-26": {
+      "agents-cost-calculator": {
+        "views": 1
+      },
+      "ai-council": {
+        "views": 1
+      },
+      "autoreply-agent": {
+        "views": 0,
+        "uniques": 0
+      },
+      "copilot-analytics-reports-navigator": {
+        "views": 1
+      },
+      "delete-engagegroups": {
+        "views": 0
+      },
+      "tenant-pool-draw-control": {
+        "views": 2
+      }
+    },
+    "2026-12-27": {
+      "agent-365-enablement-checklist": {
+        "views": 0,
+        "uniques": 0
+      },
+      "agents-cost-calculator": {
+        "views": 0,
+        "uniques": 0
+      },
+      "ai-council": {
+        "views": 0,
+        "uniques": 0
+      },
+      "autoreply-agent": {
+        "views": 1,
+        "uniques": 1
+      },
+      "copilot-analytics-reports-navigator": {
+        "views": 0,
+        "uniques": 0
+      },
+      "export-copilotinteractions": {
+        "views": 0,
+        "uniques": 0
+      },
+      "get-groupsmembersmanagers": {
+        "views": 0,
+        "uniques": 0
+      },
+      "get-m365copilotreadiness": {
+        "views": 0,
+        "uniques": 0
+      },
+      "microsoft-agent-365-technical-advisory": {
+        "views": 0,
+        "uniques": 0
+      },
+      "purview-audit-copilot-report": {
+        "views": 0,
+        "uniques": 0,
+        "downloads": 0
+      },
+      "teams-rooms-snippets": {
+        "views": 0,
+        "uniques": 0
+      }
+    },
+    "2026-12-28": {
+      "agent-365-enablement-checklist": {
+        "views": 0,
+        "uniques": 0
+      },
+      "agents-cost-calculator": {
+        "views": 0,
+        "uniques": 0
+      },
+      "ai-council": {
+        "views": 0,
+        "uniques": 0
+      },
+      "autoreply-agent": {
+        "views": 0,
+        "uniques": 0
+      },
+      "copilot-analytics-reports-navigator": {
+        "views": 0,
+        "uniques": 0
+      },
+      "ess-servicenow-itsm-get-user-requests": {
+        "views": 0,
+        "uniques": 0
+      },
+      "export-copilotinteractions": {
+        "views": 0,
+        "uniques": 0,
+        "downloads": 0
+      },
+      "get-groupsmembersmanagers": {
+        "views": 0,
+        "uniques": 0
+      },
+      "get-m365copilotreadiness": {
+        "views": 0,
+        "uniques": 0
+      },
+      "microsoft-agent-365-technical-advisory": {
+        "views": 0,
+        "uniques": 0
+      },
+      "purview-audit-copilot-report": {
+        "views": 0,
+        "uniques": 0,
+        "downloads": 0
+      },
+      "teams-rooms-snippets": {
+        "views": 0,
+        "uniques": 0
+      }
+    },
+    "2026-12-29": {
+      "agent-365-enablement-checklist": {
+        "views": 4,
+        "uniques": 1
+      },
+      "agents-cost-calculator": {
+        "views": 1,
+        "uniques": 1
+      },
+      "ai-council": {
+        "views": 1
+      },
+      "autoreply-agent": {
+        "views": 0,
+        "uniques": 0
+      },
+      "copilot-analytics-reports-navigator": {
+        "views": 1
+      },
+      "copilot-spending-policy-planner": {
+        "views": 0,
+        "uniques": 0
+      },
+      "ess-servicenow-itsm-get-user-requests": {
+        "views": 0,
+        "uniques": 0
+      },
+      "export-copilotinteractions": {
+        "views": 1,
+        "uniques": 1,
+        "downloads": 0
+      },
+      "get-groupsmembersmanagers": {
+        "views": 1
+      },
+      "get-m365copilotreadiness": {
+        "views": 0
+      },
+      "microsoft-agent-365-technical-advisory": {
+        "views": 1,
+        "uniques": 1
+      },
+      "microsoft-copilot-plugins-library": {
+        "views": 0,
+        "uniques": 0
+      },
+      "purview-audit-copilot-report": {
+        "views": 1,
+        "downloads": 1
+      },
+      "teams-rooms-snippets": {
+        "views": 1
+      }
+    },
+    "2026-12-30": {
+      "agent-365-enablement-checklist": {
+        "views": 3,
+        "uniques": 1
+      },
+      "agents-cost-calculator": {
+        "views": 1,
+        "uniques": 1
+      },
+      "autoreply-agent": {
+        "views": 0,
+        "uniques": 0
+      },
+      "copilot-spending-policy-planner": {
+        "views": 0,
+        "uniques": 0
+      },
+      "ess-servicenow-itsm-get-user-requests": {
+        "views": 1
+      },
+      "export-copilotinteractions": {
+        "views": 1,
+        "uniques": 1,
+        "downloads": 0
+      },
+      "microsoft-agent-365-customer-implementation-guide": {
+        "views": 0,
+        "uniques": 0
+      },
+      "microsoft-agent-365-technical-advisory": {
+        "views": 0,
+        "uniques": 0
+      },
+      "microsoft-copilot-plugins-library": {
+        "views": 0,
+        "uniques": 0
+      },
+      "powerclaw-agent": {
+        "views": 0,
+        "uniques": 0
+      }
+    },
+    "2026-12-31": {
+      "agent-365-enablement-checklist": {
+        "views": 2,
+        "uniques": 1
+      },
+      "agents-cost-calculator": {
+        "views": 1
+      },
+      "autoreply-agent": {
+        "views": 2
+      },
+      "copilot-spending-policy-planner": {
+        "views": 4
+      },
+      "export-copilotinteractions": {
+        "views": 0,
+        "uniques": 0
+      },
+      "microsoft-agent-365-customer-implementation-guide": {
+        "views": 0,
+        "uniques": 0
+      },
+      "microsoft-agent-365-technical-advisory": {
+        "views": 3,
+        "uniques": 3
+      },
+      "microsoft-copilot-plugins-library": {
+        "views": 1
+      },
+      "powerclaw-agent": {
+        "views": 0,
+        "uniques": 0
+      }
+    },
+    "2027-01-01": {
+      "agent-365-enablement-checklist": {
         "views": 1,
         "uniques": 1
       },
       "export-copilotinteractions": {
-        "views": 3,
+        "views": 1,
+        "uniques": 1
+      },
+      "microsoft-agent-365-customer-implementation-guide": {
+        "views": 2,
+        "uniques": 1
+      },
+      "microsoft-agent-365-technical-advisory": {
+        "views": 1,
+        "uniques": 1
+      },
+      "powerclaw-agent": {
+        "views": 1,
         "uniques": 1
       }
     }
