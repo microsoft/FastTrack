@@ -1,5 +1,5 @@
 {
-  "lastRun": "2027-01-01",
+  "lastRun": "2027-01-02",
   "days": {
     "2026-07-25": {
       "autoreply-agent": {
@@ -5391,7 +5391,8 @@
         "views": 2
       },
       "copilot-spending-policy-planner": {
-        "views": 4
+        "views": 4,
+        "uniques": 2
       },
       "export-copilotinteractions": {
         "views": 0,
@@ -5411,6 +5412,10 @@
       "powerclaw-agent": {
         "views": 0,
         "uniques": 0
+      },
+      "teams-audio-conferencing-snippets": {
+        "views": 0,
+        "uniques": 0
       }
     },
     "2027-01-01": {
@@ -5418,19 +5423,37 @@
         "views": 1,
         "uniques": 1
       },
+      "copilot-spending-policy-planner": {
+        "views": 0,
+        "uniques": 0
+      },
       "export-copilotinteractions": {
-        "views": 1,
-        "uniques": 1
+        "views": 1
       },
       "microsoft-agent-365-customer-implementation-guide": {
-        "views": 2,
-        "uniques": 1
+        "views": 2
       },
       "microsoft-agent-365-technical-advisory": {
+        "views": 1
+      },
+      "powerclaw-agent": {
+        "views": 1
+      },
+      "teams-audio-conferencing-snippets": {
+        "views": 0,
+        "uniques": 0
+      }
+    },
+    "2027-01-02": {
+      "agent-365-enablement-checklist": {
         "views": 1,
         "uniques": 1
       },
-      "powerclaw-agent": {
+      "copilot-spending-policy-planner": {
+        "views": 0,
+        "uniques": 0
+      },
+      "teams-audio-conferencing-snippets": {
         "views": 1,
         "uniques": 1
       }

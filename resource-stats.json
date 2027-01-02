@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T06:03:14.886Z",
+  "generatedAt": "2027-01-02T06:02:34.144Z",
   "sources": {
     "views": "clarity+github-traffic",
     "downloads": "clarity",
@@ -11,8 +11,8 @@
       "viewsUniques": 1
     },
     "agent-365-enablement-checklist": {
-      "views": 508,
-      "viewsUniques": 332,
+      "views": 509,
+      "viewsUniques": 333,
       "downloads": 63,
       "upvotes": 1,
       "discussion": {
@@ -76,7 +76,7 @@
     },
     "copilot-spending-policy-planner": {
       "views": 21,
-      "viewsUniques": 5,
+      "viewsUniques": 7,
       "downloads": 1
     },
     "copilot-studio-workflow": {
@@ -111,7 +111,7 @@
     },
     "export-copilotinteractions": {
       "views": 38,
-      "viewsUniques": 20,
+      "viewsUniques": 19,
       "downloads": 5
     },
     "export-engagefiles": {
@@ -172,7 +172,7 @@
     },
     "microsoft-agent-365-customer-implementation-guide": {
       "views": 205,
-      "viewsUniques": 120,
+      "viewsUniques": 119,
       "downloads": 16,
       "upvotes": 1,
       "discussion": {
@@ -182,7 +182,7 @@
     },
     "microsoft-agent-365-technical-advisory": {
       "views": 216,
-      "viewsUniques": 143,
+      "viewsUniques": 142,
       "downloads": 20,
       "upvotes": 1,
       "discussion": {
@@ -200,7 +200,7 @@
     },
     "powerclaw-agent": {
       "views": 1671,
-      "viewsUniques": 983,
+      "viewsUniques": 982,
       "upvotes": 1,
       "discussion": {
         "number": 479,
@@ -236,6 +236,10 @@
     "simplegraph": {
       "views": 1,
       "viewsUniques": 0
+    },
+    "teams-audio-conferencing-snippets": {
+      "views": 1,
+      "viewsUniques": 1
     },
     "teams-phone-system-snippets": {
       "views": 2,
